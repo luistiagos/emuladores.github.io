@@ -5,6 +5,7 @@
   // URLs oficiais (fonte unica alinhada aos guias do agente)
   // =========================================================================
   var URLS = {
+    storeDeveloper: "https://storedeveloper.microsoft.com",
     driveEmuladores: "https://drive.google.com/drive/folders/1S1pbVRdG67DFR7x4Fv3ROJgTwM_jMe5G",
     xbsx2Sse4: "https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle",
     biosPs2: "https://drive.google.com/drive/folders/1w2UpDUtbJbUsEIOFiry1aadF8rAl6B7F",
@@ -274,7 +275,10 @@
     steps.push({
       badge: "Modo Desenvolvedor",
       title: "Ative o Modo Desenvolvedor no Xbox",
-      sub: "É o modo oficial e gratuito da Microsoft que permite rodar os emuladores sem alterar nem danificar o seu videogame. Siga os prints na ordem abaixo:",
+      sub: "É o modo oficial e gratuito da Microsoft que permite rodar os emuladores sem alterar nem danificar o seu videogame. Siga as fotos na ordem abaixo (toque em qualquer imagem para ampliar):",
+      actions: [
+        { label: "Abrir site da Microsoft para conta grátis (storedeveloper.microsoft.com)", href: URLS.storeDeveloper, style: "btn-blue" }
+      ],
       visual: {
         file: "dev-mode-conta-gratuita.svg",
         alt: "Escolha sempre a conta Individual Gratuita",
@@ -296,12 +300,12 @@
           print: {
             file: "p1-codigo-tv.jpg",
             alt: "Código de ativação aparecendo na tela da TV",
-            caption: "Exemplo de como o código aparece na TV. O seu terá letras/números diferentes — anote ou deixe visível."
+            caption: "Exemplo de como o código aparece na TV. O seu terá letras e números diferentes — anote ou deixe visível."
           }
         },
         {
           where: deviceWhere,
-          text: "No seu <strong>" + deviceLabel + "</strong>, abra o site da Microsoft (veja no 1º vídeo abaixo) usando a mesma conta do seu Xbox e escolha a opção <strong>Desenvolvedor individual (Livre / Grátis)</strong>.",
+          text: "No seu <strong>" + deviceLabel + "</strong>, clique no botão azul lá em cima para abrir o site da Microsoft (<code>storedeveloper.microsoft.com</code>), entre com o <strong>mesmo e-mail e senha do seu Xbox</strong> e clique na opção <strong>Desenvolvedor individual (Livre / Grátis)</strong>.",
           danger: "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa' (Taxa única de US$ 99). Clique sempre no quadrado da ESQUERDA (<strong>Desenvolvedor individual — Livre</strong>)!",
           print: {
             file: "p1-conta-individual-gratis.jpg",
@@ -311,7 +315,8 @@
         },
         {
           where: deviceWhere,
-          text: "Depois de confirmar o cadastro, entre em <strong>Manage Xbox devices</strong> (Gerenciar dispositivos do Xbox) e clique no botão <strong>+</strong> no canto direito para abrir <strong>Enter activation code</strong>.",
+          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Gerenciar dispositivos do Xbox</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong>.",
+          note: "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no <strong>2º vídeo</strong> logo abaixo — ele mostra clique por clique!",
           print: {
             file: "p1-gerenciar-dispositivos-mais.jpg",
             alt: "Tela Manage Xbox devices clicando no botão + e Enter activation code",
@@ -334,7 +339,7 @@
           print: {
             file: "p1-mudar-e-reiniciar.jpg",
             alt: "Botão verde Mudar e reiniciar no Xbox",
-            caption: "Clique no botão verde <strong>Mudar e reiniciar</strong> e aguarde o console abrir na tela escura do Dev Home."
+            caption: "Clique no botão verde <strong>Mudar e reiniciar</strong> e aguarde o console abrir na tela escura do Modo Desenvolvedor (Dev Home)."
           }
         }
       ],
@@ -342,11 +347,11 @@
         { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
         { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
       ],
-      checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Dev Home</strong> (com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita).",
+      checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Modo Desenvolvedor (Dev Home)</strong> — com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita.",
       helps: [
         {
           q: "O site pediu cartão de crédito ou cobrou US$ 19 / US$ 99",
-          a: "<p>Você entrou na opção de <strong>Empresa</strong>. Volte ao início do cadastro em <code>storedeveloper.microsoft.com</code> e escolha <strong>Desenvolvedor individual (Livre / gratuita)</strong>, usando a mesma conta Microsoft do seu Xbox.</p>"
+          a: "<p>Você entrou na opção de <strong>Empresa</strong>. Volte ao início em <a href=\"" + URLS.storeDeveloper + "\" target=\"_blank\" rel=\"noopener\">storedeveloper.microsoft.com</a> e escolha <strong>Desenvolvedor individual (Livre / gratuita)</strong>, usando a mesma conta Microsoft do seu Xbox.</p>"
         },
         {
           q: "A foto do documento (RG/selfie) deu erro 'Ops! Algo deu errado'",
@@ -381,7 +386,7 @@
     if (!isUsb && jogo === "retroarch") {
       storageHelps.push({
         q: "O meu Xbox só deixa reservar menos de 18 GB (ex.: máximo 12 GB)",
-        a: "<p>Não tem problema! Reserve o espaço que o console deixar (ex.: 10 GB) e depois use um <strong>pendrive/HD externo</strong> ou baixe <strong>jogos avulsos</strong> no portal <code>/acesso</code> (em vez do pacote de 10 GB inteiro).</p>"
+        a: "<p>Não tem problema! Reserve o espaço que o console deixar (ex.: 10 GB) e depois use um <strong>pendrive/HD externo</strong> ou baixe <strong>jogos individuais</strong> no nosso portal de jogos (<code>emulators.digitalstoregames.com/acesso</code>), em vez do pacote de 10 GB inteiro.</p>"
       });
     }
 
@@ -571,25 +576,25 @@
     var emuName, emuFileDesc, emuActions;
     if (jogo === "xenia") {
       emuName = "Xenia Canary (Xbox 360)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + " (não precisa baixar os outros arquivos da pasta).";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar Xbox360.appx", href: URLS.driveEmuladores }
       ];
     } else if (jogo === "retroarch") {
       emuName = "RetroArch (Jogos Clássicos)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo do <strong>RetroArch</strong> (<code>.msixbundle</code> ou <code>.appx</code>) no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo do <strong>RetroArch</strong> (termina com <code>.msixbundle</code> ou <code>.appx</code>) no seu " + deviceLabel + ".";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar o RetroArch", href: URLS.driveEmuladores }
       ];
     } else if (isOne) {
-      emuName = "XBSX2 SSE4 (PlayStation 2 — exclusivo Xbox One)";
-      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto a versão especial <strong>XBSX2 SSE4</strong> (a versão comum fecha sozinha no Xbox One).";
+      emuName = "XBSX2 (PlayStation 2 — versão especial Xbox One)";
+      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto a versão certa do <strong>XBSX2</strong> para Xbox One (a versão comum fecha sozinha no Xbox One).";
       emuActions = [
-        { label: "Baixar XBSX2 SSE4 (exclusivo Xbox One)", href: URLS.xbsx2Sse4, style: "btn-blue" }
+        { label: "Baixar XBSX2 para Xbox One (versão correta)", href: URLS.xbsx2Sse4, style: "btn-blue" }
       ];
     } else {
       emuName = "XBSX2 (PlayStation 2 — Xbox Series)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo do <strong>XBSX2</strong> padrão para Xbox Series no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo do <strong>XBSX2</strong> para Xbox Series no seu " + deviceLabel + ".";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar o XBSX2", href: URLS.driveEmuladores }
       ];
@@ -721,7 +726,7 @@
         steps.push({
           badge: "Jogos Xbox 360 · PC + Pendrive/HD",
           title: "Prepare o pendrive e baixe jogos pelo Xbox 360 Companion",
-          sub: "O programa Xbox 360 Companion faz TUDO automaticamente para você: formata o pendrive/HD em NTFS, aplica as permissões do Xbox One/Series e baixa os jogos já prontos para jogar!",
+          sub: "O programa Xbox 360 Companion faz TUDO automaticamente para você: prepara o pendrive/HD no formato certo do Xbox (NTFS), libera o acesso do console e baixa os jogos já prontos para jogar!",
           actions: [
             { label: "Baixar Xbox 360 Companion (Windows)", href: URLS.xboxCompanion }
           ],
@@ -729,7 +734,7 @@
             {
               where: "pc",
               text: "Clique no botão verde acima para baixar e abrir o <strong>Xbox 360 Companion</strong>. Na tela inicial do programa, clique no card da direita <strong>Preparar Pendrive / HD</strong> (<em>Iniciar preparação do pendrive/HD</em>).",
-              note: "💡 Se o Windows mostrar uma janela azul (<em>SmartScreen</em>), clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.",
+              note: "💡 Se aparecer uma tela azul dizendo <strong>'O Windows protegeu o computador'</strong>, é normal porque o programa é nosso: clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.",
               print: {
                 file: "xc-01-tela-inicial.jpg",
                 alt: "Tela inicial do Xbox 360 Companion mostrando Preparar Pendrive / HD à direita",
@@ -762,7 +767,7 @@
               print: {
                 file: "xc-04-preparando-barra.jpg",
                 alt: "Barra de progresso Preparando para Xbox One / Series",
-                caption: "Aguarde concluir — o programa formata em NTFS e aplica todas as permissões sozinho."
+                caption: "Aguarde concluir — o programa coloca no formato certo do Xbox e libera as permissões sozinho."
               }
             },
             {
@@ -803,7 +808,8 @@
             },
             {
               where: "pc",
-              text: "Acompanhe na aba <strong>Fila de tarefas</strong> até o jogo chegar em <strong>100% / Pronto</strong>. Quando terminar, clique em <strong>Ejetar com segurança</strong> no Windows (ou no botão do programa) antes de desconectar o pendrive/HD do PC!",
+              text: "Acompanhe na aba <strong>Fila de tarefas</strong> até o jogo chegar em <strong>100% / Pronto</strong>. Quando terminar, ejete o pendrive/HD com segurança antes de puxar do computador!",
+              note: "💡 Para ejetar com segurança no Windows: clique no íconezinho de pendrive perto do relógio (canto inferior direito da tela) e clique em <strong>Ejetar</strong> (ou use o botão <em>Ejetar pendrive/HD com segurança</em> do programa).",
               print: {
                 file: "xc-10-fila-download.jpg",
                 alt: "Aba Fila de tarefas mostrando progresso do download do jogo",
@@ -823,16 +829,16 @@
               }
             },
             {
-              q: "Prefiro baixar um jogo avulso pelo navegador sem o Companion",
-              a: "<p>Você pode baixar jogos individuais (escolha a plataforma <strong>Xbox 360 RGH</strong>) pelo nosso portal:</p><p><a class=\"btn btn-blue\" href=\"" + URLS.acesso + "\" target=\"_blank\" rel=\"noopener\">Abrir portal /acesso</a></p>"
+              q: "Prefiro baixar um jogo individual pelo navegador sem o Companion",
+              a: "<p>Você pode baixar jogos individuais (escolha a plataforma <strong>Xbox 360 RGH</strong>) pelo nosso portal de jogos:</p><p><a class=\"btn btn-blue\" href=\"" + URLS.acesso + "\" target=\"_blank\" rel=\"noopener\">Abrir portal de jogos da loja</a></p>"
             },
             {
-              q: "Um jogo não abriu no Companion nem no /acesso (contingência)",
-              a: "<p>Use a planilha alternativa de jogos Xbox 360 RGH:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir planilha Xbox 360 RGH</a></p>"
+              q: "Não encontrei ou não abriu um jogo no Companion nem no portal (link reserva)",
+              a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva de jogos Xbox 360</a></p>"
             },
             {
-              q: "Documento escrito de referência do Xbox 360",
-              a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir Google Docs (Xbox 360)</a></p>"
+              q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
+              a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
             }
           ]
         });
@@ -887,27 +893,27 @@
           helps: [
             {
               q: "O Xenia não enxergou a pasta ou deu erro de permissão no pendrive/HD",
-              a: "<p>O Xbox 360 Companion já prepara tudo. Só se o Xenia ainda não conseguir ler a unidade, abra o Companion de novo e use a opção de corrigir permissões (ou rode o fallback <strong>XboxMediaUSB v2.2</strong> no PC):</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2 (fallback)</a></p>"
+              a: "<p>O Xbox 360 Companion já prepara tudo. Só se o Xenia ainda não conseguir ler o pendrive, abra o Companion de novo e use a opção de corrigir permissões (ou use a ferramenta alternativa <strong>XboxMediaUSB v2.2</strong> no PC):</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta alternativa XboxMediaUSB v2.2</a></p>"
             }
           ]
         });
       } else {
         // RAMO: XENIA SEM PENDRIVE (PC memoria interna OU Celular)
         var extractTool = isPc
-          ? "Extraia o arquivo baixado no Windows (clique com o botão direito em cima dele &rarr; <strong>Extrair tudo</strong>) até ver a pasta contendo o arquivo <code>default.xex</code>."
-          : "No celular Android, extraia o arquivo baixado usando o aplicativo gratuito <strong>ZArchiver</strong> (da Play Store) até ver a pasta contendo <code>default.xex</code>.";
+          ? "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). Clique com o botão direito em cima dele no Windows &rarr; <strong>Extrair tudo</strong> (para abrir a pasta do jogo) até encontrar o arquivo chamado <code>default.xex</code>."
+          : "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). No <strong>Android</strong>, abra o app gratuito <strong>ZArchiver</strong> (da Play Store), toque no arquivo e escolha <strong>Extrair aqui</strong>. No <strong>iPhone</strong>, abra o app <strong>Arquivos</strong> e toque no arquivo <code>.zip</code> para extrair até ver a pasta com <code>default.xex</code>.";
 
         steps.push({
           badge: "Jogos Xbox 360 · Memória Interna",
-          title: "Baixe o jogo, extraia e envie pelo Device Portal",
-          sub: "Como você vai usar a memória interna do Xbox, vamos baixar pelo portal /acesso e enviar pelo navegador (Device Portal).",
+          title: "Baixe o jogo, extraia e envie pelo navegador",
+          sub: "Como você vai usar a memória interna do Xbox, vamos baixar o jogo no nosso portal e enviar pela página do Xbox (Device Portal).",
           actions: [
-            { label: "Abrir portal de jogos Xbox 360 (/acesso)", href: URLS.acesso }
+            { label: "Abrir portal de jogos Xbox 360 da loja", href: URLS.acesso }
           ],
           items: [
             {
               where: deviceWhere,
-              text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe o jogo desejado na plataforma <strong>Xbox 360 (RGH)</strong>."
+              text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe o jogo desejado escolhendo a plataforma <strong>Xbox 360 (RGH)</strong>."
             },
             {
               where: deviceWhere,
@@ -915,7 +921,7 @@
             },
             {
               where: deviceWhere,
-              text: "Abra a aba do <strong>Xbox Device Portal</strong> &rarr; menu lateral <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e envie a pasta do jogo usando o botão <strong>Choose file / Upload</strong>.",
+              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; menu da esquerda <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e envie a pasta do jogo usando o botão <strong>Choose file / Upload</strong>.",
               print: {
                 file: "p7-retroarch-upload-roms.jpg",
                 alt: "Tela File Explorer do Device Portal com botão Upload",
@@ -938,8 +944,8 @@
           checkpoint: "O jogo abriu no Xenia! (Se um jogo específico travar, teste outro título para confirmar o emulador.)",
           helps: [
             {
-              q: "O link do jogo não abriu no /acesso (contingência)",
-              a: "<p>Use a planilha alternativa de jogos Xbox 360 RGH:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir planilha alternativa Xbox 360 RGH</a></p>"
+              q: "O link do jogo não abriu no portal (lista reserva)",
+              a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva Xbox 360</a></p>"
             },
             {
               q: "Consegui um PC + pendrive/HD e quero ir pelo caminho mais fácil",
@@ -947,8 +953,8 @@
                  renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } }])
             },
             {
-              q: "Documento escrito de referência do Xbox 360",
-              a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir Google Docs (Xbox 360)</a></p>"
+              q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
+              a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
             }
           ]
         });
@@ -995,7 +1001,7 @@
           helps: [
             {
               q: "O RetroArch não enxergou meu pendrive/HD no Xbox",
-              a: "<p>Use o <strong>XboxMediaUSB v2.2</strong> no computador (selecione seu pendrive e clique em <em>Set permissions to drive</em>) para liberar o acesso do Xbox em NTFS:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2</a></p>",
+              a: "<p>Use a ferramenta gratuita <strong>XboxMediaUSB v2.2</strong> no computador (selecione seu pendrive na direita e clique em <em>Add permissions to drive</em>) para liberar a leitura do pendrive no Xbox:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta XboxMediaUSB v2.2</a></p>",
               print: {
                 file: "p7-retroarch-xboxmediausb.jpg",
                 alt: "Tela do programa XboxMediaUSB aplicando permissões no USB",
@@ -1008,23 +1014,25 @@
         // RAMO: RETROARCH + MEMORIA INTERNA (PC ou Celular)
         steps.push({
           badge: "Jogos Clássicos · Memória Interna",
-          title: "Baixe o pacote de 10 GB e envie pelo Device Portal",
-          sub: "Vamos subir o pacote de jogos clássicos direto para a pasta roms dentro do RetroArch pelo navegador.",
+          title: "Baixe o pacote de 10 GB e envie pela página do Xbox",
+          sub: "Vamos colocar os jogos clássicos direto na pasta roms dentro do RetroArch usando o navegador.",
           actions: [
-            { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb }
+            { label: "Baixar Pacote Completo de Jogos Clássicos (10 GB) — link direto", href: URLS.roms10gb }
           ],
           items: [
             {
               where: deviceWhere,
-              text: "Clique no botão verde acima para baixar direto o <code>roms10gb.zip</code> (7,4 GB — já inclui PS1 no formato certo)."
+              text: "Clique no botão verde acima para baixar direto o pacote <code>roms10gb.zip</code> (7,4 GB — já inclui Super Nintendo, Mega Drive, N64, PS1 e outros prontos)."
             },
             {
               where: deviceWhere,
-              text: "Abra a aba do <strong>Xbox Device Portal</strong> no seu " + deviceLabel + " &rarr; clique no menu lateral esquerdo em <strong>File Explorer</strong>."
+              text: isPc
+                ? "Extraia o arquivo baixado no Windows (botão direito em cima de <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong>) para abrir as pastas dos consoles (<code>snes</code>, <code>megadrive</code>, <code>psx</code>...)."
+                : "Extraia o arquivo <code>roms10gb.zip</code> no seu celular (no Android use o app gratuito <strong>ZArchiver</strong> &rarr; <strong>Extrair aqui</strong>; no iPhone toque no arquivo pelo app <strong>Arquivos</strong>) para abrir as pastas dos consoles."
             },
             {
               where: deviceWhere,
-              text: "Entre nesta sequência de pastas: <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong>. Se não existir a pasta <code>roms</code>, clique em <strong>Create New Folder</strong> e crie com o nome <code>roms</code>.",
+              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; clique no menu da esquerda em <strong>File Explorer</strong> &rarr; entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong>. Se não existir a pasta <code>roms</code>, clique em <strong>Create New Folder</strong> e crie com o nome <code>roms</code>.",
               print: {
                 file: "p7-retroarch-file-explorer.jpg",
                 alt: "Device Portal File Explorer criando pasta ROMs dentro de LocalState",
@@ -1033,11 +1041,11 @@
             },
             {
               where: deviceWhere,
-              text: "Já dentro da pasta <code>roms</code>, clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>) e depois no botão verde <strong>Upload</strong> para enviar os jogos.",
+              text: "Já dentro da pasta <code>roms</code>, clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>) e depois no botão verde <strong>Upload</strong> para enviar os jogos extraídos.",
               print: {
                 file: "p7-retroarch-upload-roms.jpg",
                 alt: "Botão verde Upload e Escolher arquivo dentro da pasta ROMs no Device Portal",
-                caption: "Escolha o arquivo e clique no botão verde <strong>Upload</strong>."
+                caption: "Escolha os jogos extraídos e clique no botão verde <strong>Upload</strong>."
               }
             }
           ],
@@ -1049,16 +1057,16 @@
             body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro é um limite do navegador em alguns Xbox One.<br><br>" +
                   "<strong>Siga exatamente esta ordem:</strong><br>" +
                   "1) <strong>1ª opção (recomendada):</strong> passe o <code>roms10gb.zip</code> por um <strong>pendrive ou HD externo</strong>.<br>" +
-                  "2) <strong>2ª opção (só se não tiver pendrive/HD):</strong> baixe jogos avulsos menores pelo portal <strong>/acesso</strong> e suba um por vez.",
+                  "2) <strong>2ª opção (só se não tiver pendrive/HD):</strong> baixe jogos individuais menores pelo nosso <strong>portal de jogos</strong> e envie um por vez.",
             actions: [
-              { label: "1º Fallback: Mudar para caminho Pendrive / HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } },
-              { label: "2º Fallback (sem pendrive): Baixar jogos avulsos no /acesso", style: "btn-secondary", href: URLS.acesso }
+              { label: "1ª Alternativa (mais fácil): Mudar para caminho Pendrive / HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } },
+              { label: "2ª Alternativa (sem pendrive): Baixar jogos individuais no portal", style: "btn-secondary", href: URLS.acesso }
             ]
           },
           checkpoint: "As pastas dos consoles (<code>snes</code>, <code>megadrive</code>, <code>psx</code>, <code>n64</code>...) já estão extraídas dentro de <code>LocalState/roms</code>.",
           helps: [
             {
-              q: "Subi apenas 1 jogo avulso solto dentro da pasta roms",
+              q: "Enviei apenas 1 jogo individual solto dentro da pasta roms",
               a: "<p>Você pode abrir direto em <strong>Carregar Conteúdo &rarr; roms &rarr; arquivo do jogo</strong>. Se aparecer <em>No cores available</em>, avance para o próximo passo (Análise Manual).</p>"
             }
           ]
@@ -1068,8 +1076,8 @@
       // PASSO 8 RETROARCH — Analise Manual + Tabela de Nucleos + Atalho sair do jogo
       steps.push({
         badge: "Montar Lista de Jogos",
-        title: "Faça a Análise Manual no RetroArch e escolha o núcleo",
-        sub: "No RetroArch do Xbox os núcleos (emuladores) JÁ VÊM INSTALADOS. Basta fazer a Análise Manual para cada pasta de console — veja os prints passo a passo:",
+        title: "Faça a Análise Manual no RetroArch para os jogos aparecerem",
+        sub: "No RetroArch do Xbox os 'núcleos' (os motores que fazem cada videogame antigo funcionar) JÁ VÊM INSTALADOS. Basta fazer a Análise Manual para cada pasta de console — veja nos prints:",
         visual: {
           file: "retroarch-analise-manual.svg",
           alt: "Caminho Importar Conteúdo, Análise Manual, Diretório, Sistema, Núcleo Padrão e Iniciar Análise",
@@ -1102,7 +1110,7 @@
           },
           {
             where: "xbox",
-            text: "Em <strong>Nome do sistema</strong>, escolha o nome daquele console. Logo abaixo, em <strong>Núcleo padrão</strong>, escolha o núcleo exato da tabela abaixo.",
+            text: "Em <strong>Nome do sistema</strong>, escolha o nome daquele console. Logo abaixo, em <strong>Núcleo padrão</strong>, escolha o nome exato da tabela abaixo.",
             print: {
               file: "p8-retroarch-sistema-nucleo.jpg",
               alt: "Escolhendo Nome do sistema e Núcleo padrão no RetroArch",
@@ -1120,16 +1128,16 @@
           },
           {
             where: "xbox",
-            text: "<strong>Dica de ouro (como sair de um jogo):</strong> vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de atalho &rarr; Ativar Menu (Combo de Comandos)</strong> e marque <strong>Start + Select</strong> (ou <strong>L3 + R3</strong>). Depois salve em <em>Menu Principal → Arquivo de Configuração → Salvar Configuração Atual</em>.",
+            text: "<strong>Dica de ouro (como sair de um jogo para trocar):</strong> vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de atalho &rarr; Ativar Menu (Combo de Comandos)</strong> e marque <strong>Start + Select</strong> (os dois botõezinhos do meio do controle <code>⧉ + ☰</code>) ou <strong>L3 + R3</strong> (apertar os dois analógicos para dentro juntos). Depois salve em <em>Menu Principal → Arquivo de Configuração → Salvar Configuração Atual</em>.",
             print: {
               file: "p8-retroarch-atalho-sair.jpg",
               alt: "Selecionando Start + Select para abrir o menu e sair do jogo no RetroArch",
-              caption: "Escolha <strong>Start + Select</strong> (ou <strong>L3 + R3</strong>) para voltar ao menu sempre que quiser trocar de jogo."
+              caption: "Escolha <strong>Start + Select</strong> (os 2 botõezinhos do meio do controle) ou <strong>L3 + R3</strong> (apertar os 2 analógicos juntos)."
             }
           }
         ],
         table: {
-          headers: ["Console", "Núcleo (Core) para escolher"],
+          headers: ["Videogame", "Núcleo (motor) para escolher"],
           rows: [
             ["Super Nintendo (SNES)", "Snes9x (Current)"],
             ["Mega Drive / Master System", "Genesis Plus GX"],
@@ -1156,7 +1164,7 @@
           },
           {
             q: "Abri um jogo e não sei como voltar para o menu do RetroArch",
-            a: "<p>Configure o atalho no item 5 acima (<strong>Start + Select</strong> ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
+            a: "<p>Configure o atalho no item 5 acima (<strong>Start + Select</strong> — os dois botõezinhos do meio do controle — ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
           }
         ]
       });
@@ -1230,9 +1238,9 @@
       steps.push({
         badge: "Jogos de PlayStation 2",
         title: "Baixe os jogos de PS2 e adicione a pasta no XBSX2",
-        sub: "Baixe os jogos pelo portal /acesso, extraia para .iso ou .chd e aponte a pasta no XBSX2 igual aos prints abaixo:",
+        sub: "Baixe os jogos pelo nosso portal de jogos, abra o arquivo (extrair) e aponte a pasta no XBSX2 igual aos prints abaixo:",
         actions: [
-          { label: "Abrir portal de jogos PS2 (/acesso)", href: URLS.acesso }
+          { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso }
         ],
         visual: isUsb ? {
           file: "usb-midia-nao-formatar.svg",
@@ -1242,11 +1250,13 @@
         items: [
           {
             where: deviceWhere,
-            text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos na plataforma <strong>PlayStation 2</strong>."
+            text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos escolhendo a plataforma <strong>PlayStation 2</strong>."
           },
           {
             where: deviceWhere,
-            text: "Se o jogo vier compactado (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), <strong>extraia</strong> até obter o arquivo <code>.iso</code> ou <code>.chd</code>."
+            text: isPc
+              ? "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), clique com o botão direito nele no Windows &rarr; <strong>Extrair tudo</strong> (ou use WinRAR/7-Zip) até obter o arquivo do jogo (<code>.iso</code> ou <code>.chd</code>)."
+              : "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), extraia antes (no <strong>Android</strong> use o app gratuito <strong>ZArchiver</strong> &rarr; <em>Extrair aqui</em>; no <strong>iPhone</strong> toque no <code>.zip</code> pelo app <strong>Arquivos</strong>) até obter o arquivo <code>.iso</code> ou <code>.chd</code>."
           },
           {
             where: isUsb ? "usb" : deviceWhere,
@@ -1286,8 +1296,8 @@
         checkpoint: "Os jogos de PS2 apareceram na tela inicial do XBSX2 e já abrem normalmente!",
         helps: [
           {
-            q: "Um jogo específico de PS2 não abriu no /acesso (contingência)",
-            a: "<p>Use a planilha alternativa de jogos PS2:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilhaPs2 + "\" target=\"_blank\" rel=\"noopener\">Abrir planilha alternativa PS2</a></p>"
+            q: "Um jogo específico de PS2 não abriu no portal (lista reserva)",
+            a: "<p>Use a planilha reserva de jogos PS2:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilhaPs2 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva PS2</a></p>"
           }
         ]
       });
@@ -1366,7 +1376,7 @@
           {
             value: "one",
             title: "Xbox One (Fat, One S ou One X)",
-            desc: "Geração Xbox One — carrega automaticamente a versão SSE4 quando precisa.",
+            desc: "Geração Xbox One (mais antigo) — ajustamos automaticamente a versão certa para não travar.",
             recommended: false
           }
         ],
@@ -1384,20 +1394,20 @@
         choices: [
           {
             value: "retroarch",
-            title: "Jogos Clássicos (RetroArch)",
-            desc: "Atari, Nintendo, Super Nintendo, Mega Drive, Game Boy, Arcade, N64 e PS1.",
+            title: "Jogos Clássicos (Super Nintendo, Mega Drive, PS1, N64...)",
+            desc: "Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, N64 e PS1 (emulador RetroArch).",
             recommended: false
           },
           {
             value: "xenia",
-            title: "Jogos de Xbox 360 (Xenia)",
-            desc: "Pacote de jogos do Xbox 360 rodando no seu Xbox One/Series.",
+            title: "Jogos de Xbox 360",
+            desc: "Pacote de jogos do Xbox 360 rodando no seu Xbox One/Series (emulador Xenia).",
             recommended: false
           },
           {
             value: "ps2",
-            title: "Jogos de PlayStation 2 (XBSX2)",
-            desc: "Pacote PlayStation 2 ou jogos de PS2 inclusos no Multijogos.",
+            title: "Jogos de PlayStation 2",
+            desc: "Pacote PlayStation 2 ou jogos de PS2 inclusos no Multijogos (emulador XBSX2).",
             recommended: false
           }
         ],
