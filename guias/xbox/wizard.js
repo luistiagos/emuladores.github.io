@@ -75,34 +75,27 @@
 
   function renderVideoClip(clip) {
     if (!clip) return "";
-    var dur = clip.end ? Math.max(10, clip.end - clip.start) : null;
+    var dur = (clip.end && clip.start !== undefined) ? Math.max(1, clip.end - clip.start) : null;
     var durLabel = dur
-      ? (dur >= 60 ? Math.round(dur / 60) + " min" : dur + " seg")
-      : "a partir de " + fmtTime(clip.start);
-    var rangeLabel = fmtTime(clip.start) + (clip.end ? " até " + fmtTime(clip.end) : "");
-    var thumb = "https://i.ytimg.com/vi/" + clip.id + "/hqdefault.jpg";
-    var embedUrl = "https://www.youtube.com/embed/" + clip.id
-      + "?start=" + clip.start
-      + (clip.end ? "&end=" + clip.end : "")
-      + "&autoplay=1&rel=0";
-    var watchUrl = "https://www.youtube.com/watch?v=" + clip.id + "&t=" + clip.start + "s";
+      ? (dur >= 60 ? fmtTime(dur) + " min" : dur + " seg")
+      : "vídeo";
+    var thumb = clip.poster || clip.src.replace(/\.mp4(\?.*)?$/i, ".jpg");
 
     return (
       '<div class="video-card">' +
         '<div class="video-header">' +
           '<span>Vídeo desta etapa: ' + clip.title + '</span>' +
-          '<span class="video-time">' + rangeLabel + ' (' + durLabel + ')</span>' +
+          '<span class="video-time">' + durLabel + '</span>' +
         '</div>' +
         '<div class="video-stage">' +
-          '<button type="button" class="video-poster" data-embed="' + embedUrl + '">' +
+          '<button type="button" class="video-poster" data-video-src="' + clip.src + '" data-video-poster="' + thumb + '">' +
             '<img src="' + thumb + '" alt="Miniatura do vídeo ' + clip.title + '" loading="lazy">' +
             '<div class="video-play-overlay">' +
               '<div class="video-play-circle">&#9654;</div>' +
-              '<span class="video-play-label">Tocar só o trecho desta etapa (' + durLabel + ')</span>' +
+              '<span class="video-play-label">Tocar vídeo desta etapa (' + durLabel + ')</span>' +
             '</div>' +
           '</button>' +
         '</div>' +
-        '<a class="video-ext-link" href="' + watchUrl + '" target="_blank" rel="noopener">Abrir este trecho direto no app do YouTube &nearr;</a>' +
       '</div>'
     );
   }
@@ -186,8 +179,8 @@
         "Assim que confirmar, aperte <strong>Alternar e reiniciar</strong> (<em>Switch and restart</em>) no Xbox e aguarde carregar."
       ],
       videos: [
-        { id: "52yO1shEK8g", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
-        { id: "52yO1shEK8g", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
+        { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
+        { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
       ],
       checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Dev Home</strong> (com <em>Games &amp; Apps</em> à esquerda e <em>Remote Access</em> à direita).",
       helps: [
@@ -248,7 +241,7 @@
         "Confirme e aguarde o Xbox reiniciar novamente no Dev Home."
       ],
       videos: [
-        { id: "SPRt7lwKtkY", start: 860, end: 925, title: "Como abrir Manage dev storage e reservar espaço" }
+        { src: "videos/SPRt7lwKtkY/05-manage-dev-storage-reservar-espaco.mp4", start: 860, end: 925, title: "Como abrir Manage dev storage e reservar espaço" }
       ],
       checkpoint: "O Xbox reiniciou e voltou para a tela <strong>Dev Home</strong> com o espaço já reservado.",
       helps: storageHelps
@@ -273,7 +266,7 @@
         "Volte ao Dev Home e anote o endereço que aparece no canto inferior direito, parecido com <code>https://192.168.X.X:11443</code>."
       ],
       videos: [
-        { id: "52yO1shEK8g", start: 830, end: 935, title: "Ativar Remote Access e localizar o endereço IP" }
+        { src: "videos/52yO1shEK8g/03-ativar-remote-access-ip.mp4", start: 830, end: 935, title: "Ativar Remote Access e localizar o endereço IP" }
       ],
       checkpoint: "A opção <strong>Enable Xbox Device Portal</strong> está marcada e você tem o endereço <code>https://192.168...:11443</code> anotado.",
       helps: [
@@ -319,7 +312,7 @@
       } : null,
       items: step4Items,
       videos: [
-        { id: "SPRt7lwKtkY", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
+        { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
       ],
       checkpoint: "Abriu o painel do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.",
       helps: [
@@ -381,7 +374,7 @@
         "Na tela <em>Dependencies</em>, <strong>não adicione nada</strong> — clique direto em <strong>Start</strong> e aguarde aparecer <strong>Package successfully registered</strong>. Depois clique em <strong>Done</strong>."
       ],
       videos: [
-        { id: "SPRt7lwKtkY", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
+        { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
       ],
       checkpoint: "Apareceu <strong>Package successfully registered</strong> no navegador e o ícone do emulador já aparece na TV em <em>My games &amp; apps</em>.",
       helps: [
@@ -416,7 +409,7 @@
         "Volte ao Dev Home e clique em <strong>Restart console</strong> (reiniciar o Xbox) para aplicar."
       ],
       videos: [
-        { id: "SPRt7lwKtkY", start: 245, end: 295, title: "Apertar View (2 quadradinhos) e mudar de App para Game" }
+        { src: "videos/SPRt7lwKtkY/03-view-mudar-app-para-game.mp4", start: 245, end: 295, title: "Apertar View (2 quadradinhos) e mudar de App para Game" }
       ],
       checkpoint: "O Xbox reiniciou e o emulador está marcado como <strong>Game</strong> e abre normalmente sem tela preta.",
       helps: [
@@ -478,7 +471,7 @@
             "Selecione a letra do seu pendrive/HD (geralmente <code>D:\\</code> ou <code>E:\\</code>), entre na pasta do jogo e clique em <strong><code>default.xex</code></strong>."
           ],
           videos: [
-            { id: "MpMrSTa0Bbo", start: 540, end: 625, title: "Selecionando a pasta do USB e abrindo o jogo no Xenia" }
+            { src: "videos/MpMrSTa0Bbo/01-abrindo-jogo-xenia.mp4", start: 540, end: 625, title: "Selecionando a pasta do USB e abrindo o jogo no Xenia" }
           ],
           checkpoint: "O jogo de Xbox 360 abriu e já está rodando na TV!",
           helps: [
@@ -508,7 +501,7 @@
             "No Xbox, abra o <strong>Xenia</strong>, entre na pasta enviada e selecione o arquivo <strong><code>default.xex</code></strong>."
           ],
           videos: [
-            { id: "MpMrSTa0Bbo", start: 540, end: 625, title: "Como abrir o arquivo do jogo dentro do Xenia" }
+            { src: "videos/MpMrSTa0Bbo/01-abrindo-jogo-xenia.mp4", start: 540, end: 625, title: "Como abrir o arquivo do jogo dentro do Xenia" }
           ],
           checkpoint: "O jogo abriu no Xenia! (Se um jogo específico travar, teste outro título para confirmar o emulador.)",
           helps: [
@@ -549,7 +542,7 @@
             caption: "Sempre escolha Usar para Mídia ao plugar o pendrive/HD no Xbox."
           },
           videos: [
-            { id: "SPRt7lwKtkY", start: 1995, end: 2195, title: "Preparar o pendrive/HD e escolher Mídia no Xbox" }
+            { src: "videos/SPRt7lwKtkY/08-preparar-pendrive-hd-midia.mp4", start: 1995, end: 2195, title: "Preparar o pendrive/HD e escolher Mídia no Xbox" }
           ],
           checkpoint: "A pasta <code>roms</code> extraída está no pendrive/HD e o USB está plugado no Xbox como <strong>Mídia</strong>.",
           helps: [
@@ -575,7 +568,7 @@
             "Clique em <strong>Choose file</strong> / <strong>Upload</strong> para enviar o <code>roms10gb.zip</code> e extraia dentro de <code>roms</code>."
           ],
           videos: [
-            { id: "SPRt7lwKtkY", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
+            { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
           ],
           dangerBox: {
             title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
@@ -630,9 +623,9 @@
         },
         videos: [
           isUsb
-            ? { id: "SPRt7lwKtkY", start: 2205, end: 2320, title: "Análise Manual pelo Pendrive / HD Externo" }
-            : { id: "SPRt7lwKtkY", start: 1383, end: 1545, title: "Análise Manual pela Memória Interna (23:03)" },
-          { id: "SPRt7lwKtkY", start: 535, end: 600, title: "Dica: Configurar botão para sair do jogo e voltar ao menu" }
+            ? { src: "videos/SPRt7lwKtkY/09-analise-manual-pendrive-hd.mp4", start: 2205, end: 2320, title: "Análise Manual pelo Pendrive / HD Externo" }
+            : { src: "videos/SPRt7lwKtkY/07-analise-manual-memoria-interna.mp4", start: 1383, end: 1545, title: "Análise Manual pela Memória Interna (23:03)" },
+          { src: "videos/SPRt7lwKtkY/04-configurar-botao-sair-jogo.mp4", start: 535, end: 600, title: "Dica: Configurar botão para sair do jogo e voltar ao menu" }
         ],
         checkpoint: "O ícone do console apareceu no menu principal do RetroArch com a lista completa de jogos prontos para abrir!",
         helps: [
@@ -666,7 +659,7 @@
           "Selecione a pasta <code>bios</code> que você criou e clique em uma BIOS da lista (ex.: <strong>USA</strong>)."
         ],
         videos: [
-          { id: "eiE5KkCLMVM", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
+          { src: "videos/eiE5KkCLMVM/01-apontando-pasta-bios-xbsx2.mp4", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
         ],
         checkpoint: "A BIOS aparece selecionada na lista em <strong>Settings &rarr; BIOS</strong> sem aviso de erro.",
         helps: [
@@ -701,7 +694,7 @@
           "No <strong>XBSX2</strong>: vá em <strong>Settings</strong> &rarr; <strong>Game List</strong> &rarr; <strong>Add Search Directory</strong> e selecione a pasta onde estão seus jogos de PS2."
         ],
         videos: [
-          { id: "eiE5KkCLMVM", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+          { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
         ],
         checkpoint: "Os jogos de PS2 apareceram na tela inicial do XBSX2 e já abrem normalmente!",
         helps: [
@@ -732,7 +725,7 @@
         "Quando quiser jogar nos emuladores de novo, basta abrir o app <strong>Xbox Dev Mode</strong> no Xbox normal e clicar em <strong>Alternar e reiniciar</strong>!"
       ],
       videos: [
-        { id: "WluFIguGPq4", start: 655, end: 725, title: "Saindo do Modo Dev sem apagar nenhum emulador" }
+        { src: "videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4", start: 655, end: 725, title: "Saindo do Modo Dev sem apagar nenhum emulador" }
       ],
       checkpoint: "Tudo pronto! Bom divertimento com os seus jogos no Xbox!",
       helps: []
@@ -1033,9 +1026,18 @@
     // Bind lazy video posters
     stage.querySelectorAll(".video-poster").forEach(function (poster) {
       poster.addEventListener("click", function () {
-        var embed = poster.getAttribute("data-embed");
+        var src = poster.getAttribute("data-video-src");
+        var posterImg = poster.getAttribute("data-video-poster") || "";
         var parent = poster.parentElement;
-        parent.innerHTML = '<iframe src="' + embed + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        var video = document.createElement("video");
+        video.src = src;
+        if (posterImg) video.poster = posterImg;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        parent.innerHTML = "";
+        parent.appendChild(video);
       });
     });
 
