@@ -73,6 +73,43 @@
     return m + ":" + (s < 10 ? "0" + s : s);
   }
 
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderWhere(where) {
+    if (!where) return "";
+    var map = {
+      xbox: { cls: "where-xbox", label: "📺 Faça na TV (Xbox)" },
+      pc: { cls: "where-pc", label: "💻 Faça no Computador" },
+      phone: { cls: "where-phone", label: "📱 Faça no Celular" },
+      usb: { cls: "where-usb", label: "🔌 Pendrive / HD Externo" }
+    };
+    var info = map[where];
+    if (!info) return "";
+    return '<div><span class="where-pill ' + info.cls + '">' + info.label + '</span></div>';
+  }
+
+  function renderPrint(p) {
+    if (!p || !p.file) return "";
+    var src = p.file.indexOf("img/") === 0 ? p.file : "img/prints/" + p.file;
+    var alt = escapeAttr(p.alt || p.caption || "Print da tela");
+    var capPlain = escapeAttr((p.caption || p.alt || "").replace(/<[^>]*>/g, ""));
+    return (
+      '<div class="micro-print-wrap">' +
+        '<button type="button" class="micro-print-btn" data-zoom-src="' + escapeAttr(src) + '" data-zoom-caption="' + capPlain + '">' +
+          '<img src="' + escapeAttr(src) + '" alt="' + alt + '" loading="lazy">' +
+          '<span class="micro-print-zoom">🔍 Toque para ampliar</span>' +
+        '</button>' +
+        (p.caption ? '<div class="micro-print-caption">' + p.caption + '</div>' : '') +
+      '</div>'
+    );
+  }
+
   function renderVideoClip(clip) {
     if (!clip) return "";
     var dur = (clip.end && clip.start !== undefined) ? Math.max(1, clip.end - clip.start) : null;
@@ -89,7 +126,7 @@
         '</div>' +
         '<div class="video-stage">' +
           '<button type="button" class="video-poster" data-video-src="' + clip.src + '" data-video-poster="' + thumb + '">' +
-            '<img src="' + thumb + '" alt="Miniatura do vídeo ' + clip.title + '" loading="lazy">' +
+            '<img src="' + thumb + '" alt="Miniatura do vídeo ' + escapeAttr(clip.title) + '" loading="lazy">' +
             '<div class="video-play-overlay">' +
               '<div class="video-play-circle">&#9654;</div>' +
               '<span class="video-play-label">Tocar vídeo desta etapa (' + durLabel + ')</span>' +
@@ -102,9 +139,11 @@
 
   function renderVisual(vis) {
     if (!vis) return "";
+    var src = "img/" + vis.file;
+    var capPlain = escapeAttr((vis.caption || vis.alt || "").replace(/<[^>]*>/g, ""));
     return (
       '<div class="visual-box">' +
-        '<img src="img/' + vis.file + '" alt="' + vis.alt + '">' +
+        '<img src="' + escapeAttr(src) + '" alt="' + escapeAttr(vis.alt) + '" data-zoom-src="' + escapeAttr(src) + '" data-zoom-caption="' + capPlain + '">' +
         (vis.caption ? '<div class="visual-caption">' + vis.caption + '</div>' : '') +
       '</div>'
     );
@@ -114,10 +153,37 @@
     if (!items || !items.length) return "";
     var html = '<ol class="micro-list">';
     for (var i = 0; i < items.length; i++) {
-      html += '<li class="micro-item">' +
-        '<div class="micro-num">' + (i + 1) + '</div>' +
-        '<div class="micro-text">' + items[i] + '</div>' +
-      '</li>';
+      var it = items[i];
+      if (typeof it === "string") {
+        html += '<li class="micro-item">' +
+          '<div class="micro-num">' + (i + 1) + '</div>' +
+          '<div class="micro-text">' + it + '</div>' +
+        '</li>';
+      } else {
+        var printsHtml = "";
+        if (it.print) printsHtml += renderPrint(it.print);
+        if (it.prints && it.prints.length) {
+          for (var p = 0; p < it.prints.length; p++) {
+            printsHtml += renderPrint(it.prints[p]);
+          }
+        }
+        var noteHtml = "";
+        if (it.danger) {
+          noteHtml += '<div class="micro-note micro-note-danger">' + it.danger + '</div>';
+        }
+        if (it.note) {
+          noteHtml += '<div class="micro-note">' + it.note + '</div>';
+        }
+        html += '<li class="micro-item">' +
+          '<div class="micro-num">' + (i + 1) + '</div>' +
+          '<div class="micro-text">' +
+            renderWhere(it.where) +
+            '<div>' + it.text + '</div>' +
+            noteHtml +
+            printsHtml +
+          '</div>' +
+        '</li>';
+      }
     }
     html += '</ol>';
     return html;
@@ -140,12 +206,53 @@
 
   function renderHelps(helps) {
     if (!helps || !helps.length) return "";
-    var html = '<div class="help-section"><p class="help-title">Travou nesta tela? Toque para abrir:</p>';
+    var html = '<div class="help-section"><p class="help-title">Travou nesta tela? Toque na dúvida abaixo para abrir:</p>';
     for (var i = 0; i < helps.length; i++) {
-      html += '<details><summary>' + helps[i].q + '</summary>' + helps[i].a + '</details>';
+      var extra = helps[i].print ? renderPrint(helps[i].print) : "";
+      html += '<details><summary>' + helps[i].q + '</summary>' + helps[i].a + extra + '</details>';
     }
     html += '</div>';
     return html;
+  }
+
+  // Lightbox para ampliar qualquer print de tela (ideal no celular)
+  function ensureLightbox() {
+    var lb = document.getElementById("img-lightbox");
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.id = "img-lightbox";
+    lb.className = "img-lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML =
+      '<img id="img-lightbox-pic" src="" alt="">' +
+      '<div id="img-lightbox-caption" class="img-lightbox-caption"></div>' +
+      '<button type="button" id="img-lightbox-close" class="img-lightbox-close">✕ Fechar imagem</button>';
+    document.body.appendChild(lb);
+
+    function closeLb() {
+      lb.classList.remove("open");
+    }
+    lb.addEventListener("click", function (ev) {
+      if (ev.target === lb) closeLb();
+    });
+    document.getElementById("img-lightbox-close").addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && lb.classList.contains("open")) closeLb();
+    });
+    return lb;
+  }
+
+  function openLightbox(src, caption) {
+    if (!src) return;
+    var lb = ensureLightbox();
+    var pic = document.getElementById("img-lightbox-pic");
+    var cap = document.getElementById("img-lightbox-caption");
+    pic.src = src;
+    pic.alt = caption || "Print ampliado";
+    cap.textContent = caption || "";
+    cap.style.display = caption ? "block" : "none";
+    lb.classList.add("open");
   }
 
   // =========================================================================
@@ -157,36 +264,89 @@
     var isUsb = state.usb === "sim";
     var jogo = state.jogo;
     var deviceLabel = isPc ? "computador" : "celular";
+    var deviceWhere = isPc ? "pc" : "phone";
 
     var steps = [];
 
     // -----------------------------------------------------------------------
-    // PASSO 1 — Ativar o Modo Desenvolvedor (comum, focado no aparelho dele)
+    // PASSO 1 — Ativar o Modo Desenvolvedor
     // -----------------------------------------------------------------------
     steps.push({
       badge: "Modo Desenvolvedor",
       title: "Ative o Modo Desenvolvedor no Xbox",
-      sub: "É o modo oficial e gratuito da Microsoft que permite rodar os emuladores sem alterar nem danificar o seu console.",
+      sub: "É o modo oficial e gratuito da Microsoft que permite rodar os emuladores sem alterar nem danificar o seu videogame. Siga os prints na ordem abaixo:",
       visual: {
         file: "dev-mode-conta-gratuita.svg",
         alt: "Escolha sempre a conta Individual Gratuita",
-        caption: "Atenção: escolha sempre a conta Individual (GRÁTIS). Nunca escolha Empresa."
+        caption: "Regra nº 1: escolha sempre a conta Individual (GRÁTIS). Nunca clique em Empresa (que cobra US$ 99)."
       },
       items: [
-        "No seu Xbox, abra a <strong>Microsoft Store</strong>, procure por <code>Xbox Dev Mode</code> e instale gratuitamente.",
-        "Abra o app <strong>Xbox Dev Mode</strong> no Xbox e avance até aparecer um <strong>código de ativação</strong> na tela da TV.",
-        "No seu <strong>" + deviceLabel + "</strong>, assista aos 2 trechos de vídeo abaixo para criar a conta de desenvolvedor <strong>Individual (gratuita)</strong> e digitar o código da TV.",
-        "Assim que confirmar, aperte <strong>Alternar e reiniciar</strong> (<em>Switch and restart</em>) no Xbox e aguarde carregar."
+        {
+          where: "xbox",
+          text: "No seu Xbox normal, abra a loja <strong>Microsoft Store</strong>, pesquise por <code>Xbox Dev Mode</code> e instale gratuitamente.",
+          print: {
+            file: "p1-xbox-dev-mode-app.jpg",
+            alt: "App Xbox Dev Mode na loja do Xbox",
+            caption: "Procure o aplicativo verde chamado <strong>Xbox Dev Mode</strong> na loja do Xbox e clique em Instalar."
+          }
+        },
+        {
+          where: "xbox",
+          text: "Abra o app <strong>Xbox Dev Mode</strong> que você acabou de instalar e avance até aparecer um <strong>código grande na tela da TV</strong> (parecido com <code>X35RBP</code>). Deixe a TV parada nessa tela!",
+          print: {
+            file: "p1-codigo-tv.jpg",
+            alt: "Código de ativação aparecendo na tela da TV",
+            caption: "Exemplo de como o código aparece na TV. O seu terá letras/números diferentes — anote ou deixe visível."
+          }
+        },
+        {
+          where: deviceWhere,
+          text: "No seu <strong>" + deviceLabel + "</strong>, abra o site da Microsoft (veja no 1º vídeo abaixo) usando a mesma conta do seu Xbox e escolha a opção <strong>Desenvolvedor individual (Livre / Grátis)</strong>.",
+          danger: "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa' (Taxa única de US$ 99). Clique sempre no quadrado da ESQUERDA (<strong>Desenvolvedor individual — Livre</strong>)!",
+          print: {
+            file: "p1-conta-individual-gratis.jpg",
+            alt: "Tela Selecione o tipo de conta com Desenvolvedor individual Livre",
+            caption: "Clique no quadrado da esquerda: <strong>Desenvolvedor individual (Livre)</strong>."
+          }
+        },
+        {
+          where: deviceWhere,
+          text: "Depois de confirmar o cadastro, entre em <strong>Manage Xbox devices</strong> (Gerenciar dispositivos do Xbox) e clique no botão <strong>+</strong> no canto direito para abrir <strong>Enter activation code</strong>.",
+          print: {
+            file: "p1-gerenciar-dispositivos-mais.jpg",
+            alt: "Tela Manage Xbox devices clicando no botão + e Enter activation code",
+            caption: "Clique no sinal de <strong>+</strong> no canto direito e depois em <strong>Enter activation code</strong>."
+          }
+        },
+        {
+          where: deviceWhere,
+          text: "Digite o código que está aparecendo na tela da sua TV e clique no botão preto <strong>Submit</strong> (Enviar).",
+          print: {
+            file: "p1-digitar-codigo-submit.jpg",
+            alt: "Caixa Enter activation code com botão Submit",
+            caption: "Digite o código exato da sua TV e clique em <strong>Submit</strong>."
+          }
+        },
+        {
+          where: "xbox",
+          text: "Olhe para a TV: assim que aparecer <strong>Console já está ativado</strong>, clique no botão verde <strong>Mudar e reiniciar</strong> (<em>Switch and restart</em>) e aguarde carregar.",
+          note: "⏳ Na primeira vez, o Xbox pode demorar alguns minutos reiniciando. <strong>Não desligue da tomada!</strong>",
+          print: {
+            file: "p1-mudar-e-reiniciar.jpg",
+            alt: "Botão verde Mudar e reiniciar no Xbox",
+            caption: "Clique no botão verde <strong>Mudar e reiniciar</strong> e aguarde o console abrir na tela escura do Dev Home."
+          }
+        }
       ],
       videos: [
         { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
         { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
       ],
-      checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Dev Home</strong> (com <em>Games &amp; Apps</em> à esquerda e <em>Remote Access</em> à direita).",
+      checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Dev Home</strong> (com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita).",
       helps: [
         {
-          q: "O site pediu cartão de crédito ou cobrou US$ 19 / R$ 99",
-          a: "<p>Você entrou na opção de <strong>Empresa</strong>. Volte ao início do cadastro em <code>storedeveloper.microsoft.com</code> e escolha <strong>Individual (gratuita)</strong>, usando a mesma conta Microsoft do seu Xbox.</p>"
+          q: "O site pediu cartão de crédito ou cobrou US$ 19 / US$ 99",
+          a: "<p>Você entrou na opção de <strong>Empresa</strong>. Volte ao início do cadastro em <code>storedeveloper.microsoft.com</code> e escolha <strong>Desenvolvedor individual (Livre / gratuita)</strong>, usando a mesma conta Microsoft do seu Xbox.</p>"
         },
         {
           q: "A foto do documento (RG/selfie) deu erro 'Ops! Algo deu errado'",
@@ -194,10 +354,10 @@
         },
         {
           q: "Na página 'Gerenciar dispositivos do Xbox' não aparece onde digitar o código",
-          a: "<p>Clique no sinal de <strong>+</strong> no canto direito da página. Só depois disso aparece o campo <em>Enter activation code</em>.</p>"
+          a: "<p>Clique no sinal de <strong>+</strong> no canto direito da página (como no print do item 4 acima). Só depois disso aparece a opção <em>Enter activation code</em>.</p>"
         },
         {
-          q: "Ficou vários minutos carregando depois do Switch and restart",
+          q: "Ficou vários minutos carregando depois do Mudar e reiniciar",
           a: "<p><strong>Não desligue da tomada!</strong> Na primeira entrada no Modo Dev, o Xbox demora mesmo alguns minutos para preparar o sistema.</p>"
         }
       ]
@@ -215,7 +375,7 @@
     var storageHelps = [
       {
         q: "Não encontrei o botão Menu no controle",
-        a: "<p>Olhe a ilustração acima: é o botão redondo pequeno com <strong>3 risquinhos horizontais (☰)</strong>, que fica logo à direita do botão luminoso Xbox.</p>"
+        a: "<p>Olhe a ilustração no topo desta tela: é o botão redondo pequeno com <strong>3 risquinhos horizontais (☰)</strong>, que fica logo à direita do botão luminoso do Xbox.</p>"
       }
     ];
     if (!isUsb && jogo === "retroarch") {
@@ -228,22 +388,36 @@
     steps.push({
       badge: "Espaço do Modo Dev",
       title: "Reserve o espaço do Modo Dev AGORA",
-      sub: "Faça este passo ANTES de instalar qualquer emulador — alterar o espaço depois apaga os emuladores instalados.",
+      sub: "Faça este passo ANTES de instalar qualquer emulador — se mudar esse espaço depois, o Xbox apaga os emuladores já instalados.",
       visual: {
         file: "controle-menu-storage.svg",
         alt: "Botão Menu de três linhas e barra Manage dev storage",
-        caption: "O número do meio é o espaço do Modo Dev. O da direita é o que sobra para o Xbox normal."
+        caption: "No controle, aperte o botão Menu (☰ — 3 risquinhos), que fica à direita do botão luminoso Xbox."
       },
       items: [
-        "Na tela do <strong>Dev Home</strong> na TV, aperte o botão <strong>Menu (☰ — 3 linhas)</strong> no controle.",
-        "Escolha a opção <strong>Manage dev storage</strong>.",
-        "Arraste a barra até reservar " + storageAmount,
-        "Confirme e aguarde o Xbox reiniciar novamente no Dev Home."
+        {
+          where: "xbox",
+          text: "Na tela escura do <strong>Dev Home</strong> na TV, aperte o botão <strong>Menu (☰ — 3 risquinhos)</strong> no controle e clique em <strong>Manage dev storage</strong>.",
+          print: {
+            file: "p2-menu-manage-dev-storage.jpg",
+            alt: "Menu lateral no Dev Home com Manage dev storage destacado em verde",
+            caption: "Quando apertar o botão <strong>☰</strong> no controle, abre esse menu na esquerda — clique em <strong>Manage dev storage</strong>."
+          }
+        },
+        {
+          where: "xbox",
+          text: "Arraste a barra para a direita até reservar " + storageAmount + " Depois aperte o botão <strong>Save</strong> (Salvar) e aguarde o Xbox reiniciar.",
+          print: {
+            file: "p2-barra-dev-storage.jpg",
+            alt: "Barra Dev storage com botão Save",
+            caption: "Ajuste o número na barra e clique no botão <strong>Save</strong> logo abaixo."
+          }
+        }
       ],
       videos: [
         { src: "videos/SPRt7lwKtkY/05-manage-dev-storage-reservar-espaco.mp4", start: 860, end: 925, title: "Como abrir Manage dev storage e reservar espaço" }
       ],
-      checkpoint: "O Xbox reiniciou e voltou para a tela <strong>Dev Home</strong> com o espaço já reservado.",
+      checkpoint: "O Xbox reiniciou e voltou para a tela escura <strong>Dev Home</strong> com o espaço já reservado.",
       helps: storageHelps
     });
 
@@ -252,58 +426,122 @@
     // -----------------------------------------------------------------------
     steps.push({
       badge: "Acesso Remoto",
-      title: "Ligue o Device Portal no Xbox e anote o IP",
-      sub: "É isso que permite ao seu " + deviceLabel + " instalar o emulador direto no Xbox pelo Wi-Fi.",
+      title: "Ligue o Acesso Remoto no Xbox e anote o endereço",
+      sub: "Isso cria um endereço de internet interno para o seu " + deviceLabel + " enviar o emulador direto para o Xbox pelo Wi-Fi da sua casa.",
       visual: {
         file: "dev-home-ip.svg",
         alt: "Tela Dev Home mostrando Remote Access e o endereço https://192.168.X.X:11443",
-        caption: "Ative Enable Xbox Device Portal e anote o endereço completo com https:// e :11443."
+        caption: "Você vai ativar a caixinha Enable Xbox Device Portal e anotar o endereço completo com https:// e :11443."
       },
       items: [
-        "No <strong>Dev Home</strong> na TV, selecione <strong>Remote Access Settings</strong> (no lado direito da tela).",
-        "Marque a caixinha <strong>Enable Xbox Device Portal</strong>.",
-        "Se quiser, clique em <strong>Authentication</strong> e crie um usuário e senha simples (anote para não esquecer) — ou deixe desativado na rede de casa.",
-        "Volte ao Dev Home e anote o endereço que aparece no canto inferior direito, parecido com <code>https://192.168.X.X:11443</code>."
+        {
+          where: "xbox",
+          text: "Na tela do <strong>Dev Home</strong> na TV, leve o cursor até o quadrinho <strong>Remote Access</strong> (canto inferior direito) e clique em <strong>Remote Access Settings</strong>.",
+          print: {
+            file: "p3-remote-access-ip.jpg",
+            alt: "Dev Home mostrando Remote Access Settings no canto inferior direito",
+            caption: "No canto inferior direito da TV, clique no botão <strong>Remote Access Settings</strong>."
+          }
+        },
+        {
+          where: "xbox",
+          text: "Marque a caixinha <strong>Enable Xbox Device Portal</strong> (ela precisa ficar com o visto verde ✅). Depois clique em <strong>Close</strong> lá embaixo.",
+          note: "💡 Não precisa criar senha em <em>Authentication</em> na rede da sua casa — pode deixar desmarcado para ficar mais fácil!",
+          print: {
+            file: "p3-enable-device-portal.jpg",
+            alt: "Caixinha Enable Xbox Device Portal marcada em verde",
+            caption: "Deixe marcada a primeira caixinha: <strong>Enable Xbox Device Portal</strong>."
+          }
+        },
+        {
+          where: "xbox",
+          text: "De volta ao <strong>Dev Home</strong>, olhe novamente o quadrinho <strong>Remote Access</strong> no canto inferior direito e <strong>anote exatamente o endereço que aparece na SUA TV</strong> (parecido com <code>https://192.168.3.11:11443</code> — o número da sua casa será diferente do exemplo!).",
+          note: "⚠️ Anote tudo: o <code>https://</code> (com <strong>S</strong>), os números com os pontinhos e o <code>:11443</code> no final!"
+        }
       ],
       videos: [
         { src: "videos/52yO1shEK8g/03-ativar-remote-access-ip.mp4", start: 830, end: 935, title: "Ativar Remote Access e localizar o endereço IP" }
       ],
-      checkpoint: "A opção <strong>Enable Xbox Device Portal</strong> está marcada e você tem o endereço <code>https://192.168...:11443</code> anotado.",
+      checkpoint: "A caixinha <strong>Enable Xbox Device Portal</strong> está marcada ✅ e você tem o endereço <code>https://192.168...:11443</code> anotado.",
       helps: [
         {
           q: "Não aparece nenhum número 192.168... na tela do Xbox",
-          a: "<p>O Xbox pode estar sem Wi-Fi no Modo Dev. Na tela do Dev Home, vá em <strong>Settings &rarr; Network</strong> e conecte na rede Wi-Fi da sua casa.</p>"
+          a: "<p>O Xbox pode estar sem Wi-Fi no Modo Dev. Na tela do Dev Home, vá na esquerda em <strong>Settings &rarr; Network</strong> e conecte na rede Wi-Fi da sua casa.</p>"
         }
       ]
     });
 
     // -----------------------------------------------------------------------
-    // PASSO 4 — Abrir o Device Portal no navegador (PC OU Celular, nunca os dois!)
+    // PASSO 4 — Abrir o Device Portal no navegador (PC OU Celular)
     // -----------------------------------------------------------------------
     var step4Items = isPc
       ? [
-          "No seu <strong>computador</strong>, confirme que ele está conectado na <strong>mesma rede Wi-Fi (ou cabo do mesmo roteador)</strong> do Xbox.",
-          "Abra o navegador <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong> e clique na barra de endereços lá em cima.",
-          "Digite o endereço exato da tela do Xbox (com <code>https://</code> no começo e <code>:11443</code> no final) e aperte <strong>Enter</strong>.",
-          "Vai aparecer a tela vermelha <strong>'Sua conexão não é particular'</strong> — isso é normal! Clique em <strong>Avançado</strong> e depois em <strong>Ir para 192.168... (não seguro)</strong>."
+          {
+            where: "pc",
+            text: "Confirme que o seu computador está conectado no <strong>mesmo Wi-Fi (ou cabo do mesmo roteador)</strong> que o Xbox."
+          },
+          {
+            where: "pc",
+            text: "Abra o <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>, clique na barra de endereços lá em cima, digite o endereço exato da tela do Xbox (com <code>https://</code> no começo e <code>:11443</code> no final) e aperte <strong>Enter</strong>."
+          },
+          {
+            where: "pc",
+            text: "Vai aparecer uma tela de aviso dizendo <strong>'Sua conexão não é particular'</strong> — <strong>não se assuste, é 100% normal!</strong> Clique em <strong>Avançado</strong> e depois no link <strong>Ir para 192.168... (não seguro)</strong>.",
+            print: {
+              file: "p4-aviso-seguranca-navegador.jpg",
+              alt: "Tela de aviso do navegador clicando em Ir para 192.168 não seguro",
+              caption: "Clique em <strong>Avançado</strong> e depois em <strong>Ir para 192.168... (não seguro)</strong>, igual ao print."
+            }
+          },
+          {
+            where: "pc",
+            text: "Pronto! Vai abrir o painel branco e verde do <strong>Xbox Device Portal</strong> (com <em>My games &amp; apps</em> no meio). <strong>Deixe essa aba aberta</strong> para o próximo passo!",
+            print: {
+              file: "p4-device-portal-aberto.jpg",
+              alt: "Painel do Xbox Device Portal aberto no navegador",
+              caption: "Quando aparecer esta tela com o botão verde <strong>Add</strong> e o menu lateral escuro, deu tudo certo!"
+            }
+          }
         ]
       : [
-          "No seu <strong>celular</strong>, <strong>DESLIGUE os dados móveis (4G/5G)</strong> e deixe ligado <strong>apenas o Wi-Fi</strong> da mesma rede do Xbox.",
-          "Abra o navegador <strong>Chrome</strong> (Android) ou <strong>Safari</strong> (iPhone) e toque na barra de endereços lá em cima — <strong>não</strong> digite na pesquisa do Google.",
-          "Digite o endereço exato da tela do Xbox (com <code>https://</code> no começo e <code>:11443</code> no final) e toque em <strong>Ir</strong>.",
-          "Vai aparecer o aviso <strong>'Sua conexão não é particular'</strong> — isso é normal! Toque em <strong>Avançado</strong> (ou <em>Mostrar detalhes</em>) e depois em <strong>Ir para 192.168... (não seguro)</strong>."
+          {
+            where: "phone",
+            text: "<strong>PASSO MUITO IMPORTANTE:</strong> puxe a barra do celular e <strong>DESLIGUE os dados móveis (4G/5G)</strong>. Deixe ligado <strong>apenas o Wi-Fi</strong> da mesma rede do Xbox!"
+          },
+          {
+            where: "phone",
+            text: "Abra o navegador <strong>Chrome</strong> (Android) ou <strong>Safari</strong> (iPhone) e toque na barra de endereços lá no topo (<strong>não</strong> digite na busca do Google). Digite o endereço da TV com <code>https://</code> no começo e <code>:11443</code> no final e toque em <strong>Ir</strong>."
+          },
+          {
+            where: "phone",
+            text: "Vai aparecer o aviso <strong>'Sua conexão não é particular'</strong> — <strong>é 100% normal e seguro!</strong> Toque em <strong>Avançado</strong> (ou <em>Mostrar detalhes</em>) e depois em <strong>Ir para 192.168... (não seguro)</strong>.",
+            print: {
+              file: "p4-aviso-seguranca-navegador.jpg",
+              alt: "Tela de aviso do navegador clicando em Ir para 192.168 não seguro",
+              caption: "Toque em <strong>Avançado</strong> e depois em <strong>Ir para 192.168... (não seguro)</strong>."
+            }
+          },
+          {
+            where: "phone",
+            text: "Pronto! Vai abrir o painel do <strong>Xbox Device Portal</strong>. <strong>Deixe essa aba aberta</strong> para o próximo passo!",
+            print: {
+              file: "p4-device-portal-aberto.jpg",
+              alt: "Painel do Xbox Device Portal aberto",
+              caption: "Quando aparecer esta tela com <strong>My games &amp; apps</strong> e o menu lateral, deu tudo certo!"
+            }
+          }
         ];
 
     steps.push({
       badge: "Conexão pelo " + (isPc ? "Computador" : "Celular"),
-      title: "Abra o Device Portal no seu " + deviceLabel,
+      title: "Abra a página do Xbox no seu " + deviceLabel,
       sub: isPc
-        ? "Vamos conectar o seu computador ao Xbox pela rede da sua casa."
-        : "Vamos conectar o seu celular ao Xbox pelo Wi-Fi da sua casa (sem usar 4G/5G).",
+        ? "Agora vamos conectar o seu computador ao Xbox pela rede da sua casa."
+        : "Agora vamos conectar o seu celular ao Xbox pelo Wi-Fi da sua casa (com 4G/5G desligado).",
       visual: {
         file: "aviso-nao-seguro.svg",
         alt: "Pular o aviso Sua conexão não é particular clicando em Avançado e Ir para site",
-        caption: "Pular este aviso é 100% seguro: o navegador só avisa porque o site está rodando dentro do seu próprio Xbox."
+        caption: "Pular este aviso é 100% seguro: o navegador só avisa porque essa página está rodando dentro do seu próprio Xbox."
       },
       extraVisual: !isPc ? {
         file: "wifi-mesma-rede.svg",
@@ -314,15 +552,15 @@
       videos: [
         { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
       ],
-      checkpoint: "Abriu o painel do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.",
+      checkpoint: "Abriu o painel branco e verde do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.",
       helps: [
         {
           q: "Deu erro 'Não é possível acessar esse site' ou ficou carregando sem parar",
-          a: "<p>1) Confira se " + (isPc ? "o PC e o Xbox estão no mesmo roteador" : "o <strong>4G/5G está desligado</strong> e o celular está no mesmo Wi-Fi do Xbox") + ".<br>2) Confira se digitou <strong>https://</strong> (com S) e <strong>:11443</strong> no final.<br>3) Confira se o IP na tela do Xbox não mudou ao reiniciar.</p>"
+          a: "<p>1) Confira se " + (isPc ? "o computador e o Xbox estão no mesmo roteador" : "o <strong>4G/5G está desligado</strong> e o celular está no mesmo Wi-Fi do Xbox") + ".<br>2) Confira se digitou <strong>https://</strong> (com S) e <strong>:11443</strong> no final.<br>3) Olhe na TV se o número do IP não mudou ao reiniciar.</p>"
         },
         {
           q: "Pediu usuário e senha ao abrir a página",
-          a: "<p>Digite o usuário e a senha que você criou em <strong>Remote Access Settings &rarr; Authentication</strong> no passo anterior.</p>"
+          a: "<p>Digite o usuário e a senha que você criou em <strong>Remote Access Settings &rarr; Authentication</strong> no passo anterior (ou desative o Authentication lá no Xbox).</p>"
         }
       ]
     });
@@ -333,25 +571,25 @@
     var emuName, emuFileDesc, emuActions;
     if (jogo === "xenia") {
       emuName = "Xenia Canary (Xbox 360)";
-      emuFileDesc = "Na pasta do Google Drive abaixo, baixe o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar Xbox360.appx", href: URLS.driveEmuladores }
       ];
     } else if (jogo === "retroarch") {
       emuName = "RetroArch (Jogos Clássicos)";
-      emuFileDesc = "Na pasta do Google Drive abaixo, baixe o arquivo do <strong>RetroArch</strong> (<code>.msixbundle</code> ou <code>.appx</code>) no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo do <strong>RetroArch</strong> (<code>.msixbundle</code> ou <code>.appx</code>) no seu " + deviceLabel + ".";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar o RetroArch", href: URLS.driveEmuladores }
       ];
     } else if (isOne) {
       emuName = "XBSX2 SSE4 (PlayStation 2 — exclusivo Xbox One)";
-      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul abaixo para baixar direto a versão <strong>XBSX2 SSE4</strong> (a versão comum fecha sozinha no Xbox One).";
+      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto a versão especial <strong>XBSX2 SSE4</strong> (a versão comum fecha sozinha no Xbox One).";
       emuActions = [
         { label: "Baixar XBSX2 SSE4 (exclusivo Xbox One)", href: URLS.xbsx2Sse4, style: "btn-blue" }
       ];
     } else {
       emuName = "XBSX2 (PlayStation 2 — Xbox Series)";
-      emuFileDesc = "Na pasta do Google Drive abaixo, baixe o arquivo do <strong>XBSX2</strong> padrão para Xbox Series no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe o arquivo do <strong>XBSX2</strong> padrão para Xbox Series no seu " + deviceLabel + ".";
       emuActions = [
         { label: "Abrir pasta de Emuladores e baixar o XBSX2", href: URLS.driveEmuladores }
       ];
@@ -360,31 +598,59 @@
     steps.push({
       badge: "Instalar Emulador",
       title: "Instale o " + emuName,
-      sub: "Baixe o arquivo no seu " + deviceLabel + " e envie para o Xbox pelo Device Portal em 3 cliques.",
+      sub: "Você só vai baixar o arquivo no seu " + deviceLabel + " e enviar para o Xbox pela página que acabou de abrir. Veja nos prints como é fácil:",
       actions: emuActions,
       visual: {
         file: "device-portal-add.svg",
         alt: "Instalar emulador no Device Portal clicando em Add, Choose file, Next e Start",
-        caption: "Não precisa extrair arquivo .appx ou .msixbundle — nem colocar nada na tela de Dependencies!"
+        caption: "Resumo rápido: Add → Choose file → Next → Start → Done."
       },
       items: [
-        emuFileDesc + " <strong>Não precisa extrair</strong> arquivos <code>.appx</code> ou <code>.msixbundle</code>.",
-        "Volte à aba do <strong>Xbox Device Portal</strong>, procure a caixa <strong>My games &amp; apps</strong> e clique em <strong>Add</strong>.",
-        "Clique em <strong>Choose file</strong>, escolha o arquivo do emulador que você acabou de baixar e clique em <strong>Next</strong>.",
-        "Na tela <em>Dependencies</em>, <strong>não adicione nada</strong> — clique direto em <strong>Start</strong> e aguarde aparecer <strong>Package successfully registered</strong>. Depois clique em <strong>Done</strong>."
+        {
+          where: deviceWhere,
+          text: emuFileDesc,
+          danger: "<strong>⚠️ NÃO clique duas vezes para abrir nem extrair</strong> esse arquivo <code>.appx</code> ou <code>.msixbundle</code> no seu " + deviceLabel + "! Ele só serve para enviar para o Xbox no passo abaixo."
+        },
+        {
+          where: deviceWhere,
+          text: "Volte na aba do <strong>Xbox Device Portal</strong>, clique no botão verde <strong>Add</strong> (em <em>My games &amp; apps</em>), clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>), selecione o arquivo que você acabou de baixar e clique em <strong>Next</strong>.",
+          print: {
+            file: "p5-device-portal-choose-file.jpg",
+            alt: "Modal Deploy or Install Application com Escolher arquivo e Next",
+            caption: "Clique em <strong>Add</strong> → <strong>Escolher arquivo</strong> (escolha o emulador baixado) → botão verde <strong>Next</strong>."
+          }
+        },
+        {
+          where: deviceWhere,
+          text: "Vai aparecer a tela <em>Choose any necessary dependencies</em>. <strong>NÃO selecione nada nela</strong> — clique direto no botão verde <strong>Start</strong>!",
+          print: {
+            file: "p5-device-portal-dependencies-start.jpg",
+            alt: "Tela de Dependencies vazia com botão verde Start",
+            caption: "Deixe essa caixinha vazia mesmo e clique direto em <strong>Start</strong>."
+          }
+        },
+        {
+          where: deviceWhere,
+          text: "Aguarde a barrinha verde encher até aparecer <strong>Package Successfully Registered</strong> e clique no botão verde <strong>Done</strong>.",
+          print: {
+            file: "p5-device-portal-done.jpg",
+            alt: "Barrinha verde completa com Package Successfully Registered e botão Done",
+            caption: "Quando aparecer <strong>Package Successfully Registered</strong>, clique em <strong>Done</strong> — o emulador já está na sua TV!"
+          }
+        }
       ],
       videos: [
         { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
       ],
-      checkpoint: "Apareceu <strong>Package successfully registered</strong> no navegador e o ícone do emulador já aparece na TV em <em>My games &amp; apps</em>.",
+      checkpoint: "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
       helps: [
         {
           q: "Cliquei no arquivo .appx / .msixbundle no PC e o Windows deu erro de certificado",
-          a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Ele é instalado <strong>dentro do Xbox</strong> usando o botão <strong>Add</strong> do Device Portal no navegador.</p>"
+          a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
         },
         {
-          q: "A tela pediu 'Choose dependency files' — o que eu coloco?",
-          a: "<p><strong>Nada!</strong> O emulador é um arquivo único. Clique direto em <strong>Start</strong>.</p>"
+          q: "A tela pediu 'Choose any necessary dependencies' — o que eu coloco?",
+          a: "<p><strong>Nada!</strong> O emulador é um arquivo único. Clique direto no botão verde <strong>Start</strong> (print do item 3).</p>"
         }
       ]
     });
@@ -394,28 +660,54 @@
     // -----------------------------------------------------------------------
     steps.push({
       badge: "Passo Obrigatório",
-      title: "Entre com seu perfil e mude de 'App' para 'Game'",
-      sub: "Sem mudar para Game, o Xbox limita a memória e o emulador fecha sozinho ou fica em tela preta.",
+      title: "Entre com sua conta e mude de 'App' para 'Game'",
+      sub: "Atenção: se pular este passo, o Xbox limita a memória e o emulador fecha sozinho ou fica em tela preta!",
       visual: {
         file: "controle-view-game.svg",
         alt: "Botão View de dois quadradinhos no controle do Xbox e tela View details mudando App para Game",
-        caption: "Atenção: agora é o botão VIEW (⧉ 2 quadradinhos), à ESQUERDA do botão Xbox."
+        caption: "Agora o botão é o VIEW (⧉ dois quadradinhos), que fica à ESQUERDA do botão luminoso do Xbox."
       },
       items: [
-        "No <strong>Dev Home</strong> na TV, se ainda não tiver conta logada, entre com o <strong>seu perfil normal do Xbox</strong> (isso evita tela preta e erro <code>0x8004090A</code>).",
-        "Coloque o cursor em cima do emulador instalado em <strong>My games &amp; apps</strong>.",
-        "Aperte o botão <strong>View (⧉ — dois quadradinhos)</strong> no controle &rarr; escolha <strong>View details</strong>.",
-        "Em <strong>App type</strong> (ou UWP), mude de <code>App</code> para <strong><code>Game</code></strong>.",
-        "Volte ao Dev Home e clique em <strong>Restart console</strong> (reiniciar o Xbox) para aplicar."
+        {
+          where: "xbox",
+          text: "Na tela do <strong>Dev Home</strong> na TV, olhe na parte direita em <strong>Test accounts</strong>: se ainda não tiver conta com visto verde ✅, clique em <strong>Add existing</strong> e entre com o <strong>seu e-mail e senha normal do Xbox</strong> (isso evita tela preta e erro <code>0x8004090A</code>)."
+        },
+        {
+          where: "xbox",
+          text: "Coloque o cursor verde em cima do emulador em <strong>Games and apps</strong> e aperte o botão <strong>View (⧉ — dois quadradinhos)</strong> no controle, igual à foto abaixo.",
+          print: {
+            file: "p6-controle-botao-view.jpg",
+            alt: "Mão apertando o botão View de dois quadradinhos no controle do Xbox com o emulador selecionado",
+            caption: "Com o emulador selecionado em verde na TV, aperte o botão <strong>⧉ (dois quadradinhos)</strong> indicado pelo dedo na foto."
+          }
+        },
+        {
+          where: "xbox",
+          text: "No menu que abrir, desça até a última opção e clique em <strong>View details</strong>.",
+          print: {
+            file: "p6-menu-view-details.jpg",
+            alt: "Menu aberto no emulador com View details selecionado em verde",
+            caption: "Desça até o final da lista e clique em <strong>View details</strong>."
+          }
+        },
+        {
+          where: "xbox",
+          text: "Na linha <strong>App type</strong> (embaixo), mude de <code>App</code> para <strong><code>Game</code></strong>. Depois volte ao Dev Home e clique em <strong>Restart console</strong> (reiniciar o Xbox) para aplicar!",
+          print: {
+            file: "p6-app-type-game.jpg",
+            alt: "Tela App details com App type alterado para Game em verde",
+            caption: "Deixe exatamente assim: <strong>App type → Game</strong>. Depois reinicie o Xbox pelo botão <em>Restart console</em>."
+          }
+        }
       ],
       videos: [
         { src: "videos/SPRt7lwKtkY/03-view-mudar-app-para-game.mp4", start: 245, end: 295, title: "Apertar View (2 quadradinhos) e mudar de App para Game" }
       ],
-      checkpoint: "O Xbox reiniciou e o emulador está marcado como <strong>Game</strong> e abre normalmente sem tela preta.",
+      checkpoint: "O Xbox reiniciou, sua conta está logada e o emulador está marcado como <strong>Game</strong>.",
       helps: [
         {
           q: "Abri o emulador e deu tela toda preta ou erro 0x8004090A",
-          a: "<p>O Modo Dev inicia sem conta conectada. Faça login com o <strong>seu perfil normal do Xbox</strong> no Dev Home, confirme que o emulador está como <strong>Game</strong> e reinicie o console.</p>"
+          a: "<p>O Modo Dev inicia sem conta conectada. Faça login com o <strong>seu perfil normal do Xbox</strong> em <em>Test accounts → Add existing</em> no Dev Home, confirme que o emulador está como <strong>Game</strong> e reinicie o console.</p>"
         }
       ]
     });
@@ -425,25 +717,114 @@
     // -----------------------------------------------------------------------
     if (jogo === "xenia") {
       if (isPc && isUsb) {
-        // RAMO: XENIA + PC + PENDRIVE/HD (Caminho mais facil — Xbox Companion!)
+        // RAMO: XENIA + PC + PENDRIVE/HD (Xbox 360 Companion com prints reais!)
         steps.push({
           badge: "Jogos Xbox 360 · PC + Pendrive/HD",
-          title: "Baixe os jogos no pendrive/HD usando o Xbox Companion",
-          sub: "O Xbox Companion prepara o pendrive/HD e já baixa os jogos no formato certo (.xex) para o Xenia.",
+          title: "Prepare o pendrive e baixe jogos pelo Xbox 360 Companion",
+          sub: "O programa Xbox 360 Companion faz TUDO automaticamente para você: formata o pendrive/HD em NTFS, aplica as permissões do Xbox One/Series e baixa os jogos já prontos para jogar!",
           actions: [
-            { label: "Baixar Xbox Companion (Windows)", href: URLS.xboxCompanion }
+            { label: "Baixar Xbox 360 Companion (Windows)", href: URLS.xboxCompanion }
           ],
           items: [
-            "No seu computador Windows, clique no botão verde acima para baixar e instalar o <strong>Xbox Companion</strong>.",
-            "Se aparecer aviso azul do Windows (<em>SmartScreen</em>), clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.",
-            "Plugue o pendrive ou HD externo no PC e abra o <strong>Xbox Companion</strong>.",
-            "Escolha o modo <strong>Xbox Desbloqueado RGH</strong> (ele grava os jogos já extraídos com <code>default.xex</code>, que é o formato do Xenia) e baixe os jogos que quiser para o pendrive/HD."
+            {
+              where: "pc",
+              text: "Clique no botão verde acima para baixar e abrir o <strong>Xbox 360 Companion</strong>. Na tela inicial do programa, clique no card da direita <strong>Preparar Pendrive / HD</strong> (<em>Iniciar preparação do pendrive/HD</em>).",
+              note: "💡 Se o Windows mostrar uma janela azul (<em>SmartScreen</em>), clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.",
+              print: {
+                file: "xc-01-tela-inicial.jpg",
+                alt: "Tela inicial do Xbox 360 Companion mostrando Preparar Pendrive / HD à direita",
+                caption: "Na tela inicial, clique no card da direita: <strong>Preparar Pendrive / HD</strong>."
+              }
+            },
+            {
+              where: "pc",
+              text: "Na tela <strong>'Qual é o seu videogame Xbox?'</strong>, clique no card da <strong>DIREITA</strong>: <strong>Se quer para Xbox One ou Xbox Series — clique aqui</strong>.",
+              danger: "<strong>⚠️ CUIDADO:</strong> NÃO clique no card da esquerda (Xbox 360 · FAT32)! Para Xbox One / Series clique sempre no card da <strong>DIREITA (azul)</strong>.",
+              print: {
+                file: "xc-02-escolher-xbox-one-series.jpg",
+                alt: "Tela escolhendo Xbox One ou Xbox Series à direita no Xbox 360 Companion",
+                caption: "Clique no card da direita: <strong>Continuar para Xbox One / Series</strong>."
+              }
+            },
+            {
+              where: "usb",
+              text: "Plugue seu pendrive ou HD externo no PC, confira se ele aparece selecionado em <strong>Dispositivo conectado</strong> (se não aparecer, clique em <em>Atualizar</em>) e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>.",
+              note: "💡 Recomendado usar pendrive/HD de <strong>32 GB ou mais</strong> (cada jogo de Xbox 360 ocupa em média 6 GB a 8 GB). A formatação apaga o que havia antes no pendrive.",
+              print: {
+                file: "xc-03-preparar-pendrive.jpg",
+                alt: "Tela preparando pendrive/HD para Xbox One / Series com botão azul Formatar e preparar",
+                caption: "Escolha seu pendrive/HD e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>."
+              }
+            },
+            {
+              where: "pc",
+              text: "Aguarde a barrinha azul <strong>Preparando para Xbox One / Series...</strong> encher até o fim. Se aparecer uma janela do Windows pedindo permissão de administrador, clique em <strong>Sim</strong>.",
+              print: {
+                file: "xc-04-preparando-barra.jpg",
+                alt: "Barra de progresso Preparando para Xbox One / Series",
+                caption: "Aguarde concluir — o programa formata em NTFS e aplica todas as permissões sozinho."
+              }
+            },
+            {
+              where: "pc",
+              text: "Quando aparecer <strong>Dispositivo pronto para o Xenia!</strong>, clique no botão azul <strong>Adicionar jogos (Xbox One / Series)</strong>.",
+              print: {
+                file: "xc-05-dispositivo-pronto.jpg",
+                alt: "Tela Dispositivo pronto para o Xenia com botão Adicionar jogos",
+                caption: "Clique no botão azul <strong>Adicionar jogos (Xbox One / Series)</strong> para abrir o catálogo."
+              }
+            },
+            {
+              where: "pc",
+              text: "No catálogo de jogos, digite o nome do jogo que você quer na barra <strong>Filtrar títulos...</strong> e clique em cima da capa dele.",
+              print: {
+                file: "xc-07-catalogo-jogos.jpg",
+                alt: "Catálogo de jogos do Xbox 360 Companion com barra de pesquisa",
+                caption: "Pesquise o jogo que deseja e clique na capa dele."
+              }
+            },
+            {
+              where: "pc",
+              text: "Na janelinha que abrir, confira se o botão verde <strong>HD / Pendrive (Xenia)</strong> está selecionado com o seu pendrive abaixo, e clique em <strong>Adicionar à fila</strong>.",
+              print: {
+                file: "xc-08-adicionar-fila.jpg",
+                alt: "Modal escolhendo HD / Pendrive (Xenia) e clicando em Adicionar à fila",
+                caption: "Deixe marcado <strong>HD / Pendrive (Xenia)</strong> (verde) e clique em <strong>Adicionar à fila</strong>."
+              }
+            },
+            {
+              where: "pc",
+              text: "Vai aparecer <strong>Adicionado à fila!</strong> Clique em <strong>Ir para a Fila</strong> (ou clique em <strong>Entendi</strong> se quiser escolher outros jogos antes).",
+              print: {
+                file: "xc-09-adicionado-fila.jpg",
+                alt: "Confirmação Adicionado à fila com botão Ir para a Fila",
+                caption: "Clique em <strong>Ir para a Fila</strong> para ver o andamento do download."
+              }
+            },
+            {
+              where: "pc",
+              text: "Acompanhe na aba <strong>Fila de tarefas</strong> até o jogo chegar em <strong>100% / Pronto</strong>. Quando terminar, clique em <strong>Ejetar com segurança</strong> no Windows (ou no botão do programa) antes de desconectar o pendrive/HD do PC!",
+              print: {
+                file: "xc-10-fila-download.jpg",
+                alt: "Aba Fila de tarefas mostrando progresso do download do jogo",
+                caption: "Espere o download e a gravação chegarem a 100% antes de remover o pendrive/HD."
+              }
+            }
           ],
-          checkpoint: "Os jogos foram baixados para o pendrive/HD pelo Xbox Companion e você ejetou o pendrive/HD com segurança do PC.",
+          checkpoint: "Os jogos terminaram de baixar (100% na Fila) para o pendrive/HD e você ejetou o pendrive/HD com segurança do PC.",
           helps: [
             {
-              q: "Prefiro baixar um jogo avulso sem o Companion",
-              a: "<p>Você pode baixar jogos individuais (escolha plataforma <strong>Xbox 360 RGH</strong>) pelo nosso portal:</p><p><a class=\"btn btn-blue\" href=\"" + URLS.acesso + "\" target=\"_blank\" rel=\"noopener\">Abrir portal /acesso</a></p>"
+              q: "Já preparei esse pendrive antes e apareceu 'Pendrive/HD preparado encontrado!'",
+              a: "<p>Ótimo! Isso significa que o programa já reconheceu seu pendrive pronto para o Xbox One / Series. Não precisa formatar de novo — basta clicar em <strong>Ir para o catálogo de jogos (Xbox One / Series)</strong>!</p>",
+              print: {
+                file: "xc-06-pendrive-ja-preparado.jpg",
+                alt: "Tela Pendrive/HD preparado para Xbox One / Series encontrado",
+                caption: "Quando aparecer esta tela, clique direto em <strong>Ir para o catálogo de jogos (Xbox One / Series)</strong>."
+              }
+            },
+            {
+              q: "Prefiro baixar um jogo avulso pelo navegador sem o Companion",
+              a: "<p>Você pode baixar jogos individuais (escolha a plataforma <strong>Xbox 360 RGH</strong>) pelo nosso portal:</p><p><a class=\"btn btn-blue\" href=\"" + URLS.acesso + "\" target=\"_blank\" rel=\"noopener\">Abrir portal /acesso</a></p>"
             },
             {
               q: "Um jogo não abriu no Companion nem no /acesso (contingência)",
@@ -459,16 +840,45 @@
         steps.push({
           badge: "Abrir no Xenia",
           title: "Plugue o pendrive/HD no Xbox e abra o jogo no Xenia",
-          sub: "Atenção na hora de plugar o USB no Xbox para não formatar seus jogos!",
+          sub: "Atenção máxima na hora de plugar o USB no Xbox para não formatar e apagar seus jogos!",
           visual: {
             file: "usb-midia-nao-formatar.svg",
             alt: "Escolha Usar para Mídia e nunca Formatar para jogos e apps",
-            caption: "Sempre escolha Mídia (Media). Formatar apaga todos os jogos do pendrive/HD."
+            caption: "Sempre escolha Mídia (Media) ou aperte B. Formatar apaga todos os jogos do pendrive/HD!"
           },
           items: [
-            "Plugue o pendrive/HD na porta USB do Xbox (já no Modo Dev). Se o console perguntar como usar, escolha <strong>Mídia</strong> (<em>Media</em>) — <strong>NUNCA</strong> clique em Formatar.",
-            "Abra o <strong>Xenia Canary</strong> em <em>My games &amp; apps</em>.",
-            "Selecione a letra do seu pendrive/HD (geralmente <code>D:\\</code> ou <code>E:\\</code>), entre na pasta do jogo e clique em <strong><code>default.xex</code></strong>."
+            {
+              where: "usb",
+              text: "Plugue o pendrive/HD na porta USB do Xbox (já no Modo Dev). Se o videogame perguntar como usar o dispositivo, escolha <strong>Usar para Mídia</strong> (<em>Media</em>) ou aperte <strong>B</strong>.",
+              danger: "<strong>⚠️ NUNCA clique em 'Formatar dispositivo de armazenamento'</strong> — isso apaga todos os jogos que você acabou de baixar!"
+            },
+            {
+              where: "xbox",
+              text: "Abra o <strong>Xenia Canary</strong> em <em>Games and apps</em>, aperte para abrir a pasta de jogos e escolha a unidade do seu pendrive/HD (geralmente <code>E:</code> ou <code>D:</code>).",
+              print: {
+                file: "p8-xenia-escolher-usb.jpg",
+                alt: "Tela do Xenia escolhendo a pasta no pendrive E:",
+                caption: "Selecione seu pendrive/HD (ex.: <code>E:</code>) e entre na pasta dos jogos (ex.: <code>Games</code> ou <code>360</code>)."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Entre na pasta dos jogos e clique no botão verde <strong>Select</strong> (ou entre na pasta do jogo e clique em <strong><code>default.xex</code></strong>).",
+              print: {
+                file: "p8-xenia-pasta-jogos.jpg",
+                alt: "Pasta de jogos dentro do Xenia com botão Select",
+                caption: "Selecione a pasta dos seus jogos de Xbox 360 e confirme em <strong>Select</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Os seus jogos vão aparecer listados na tela do Xenia — basta selecionar o jogo desejado com o controle e apertar <strong>A</strong> para começar a jogar!",
+              print: {
+                file: "p8-xenia-lista-jogos.jpg",
+                alt: "Lista de jogos aparecendo no Xenia pronta para jogar",
+                caption: "Selecione o jogo na lista e aperte <strong>A</strong> no controle para abrir!"
+              }
+            }
           ],
           videos: [
             { src: "videos/MpMrSTa0Bbo/01-abrindo-jogo-xenia.mp4", start: 540, end: 625, title: "Selecionando a pasta do USB e abrindo o jogo no Xenia" }
@@ -477,28 +887,50 @@
           helps: [
             {
               q: "O Xenia não enxergou a pasta ou deu erro de permissão no pendrive/HD",
-              a: "<p>O Xbox Companion já prepara o USB. Só se o Xenia ainda não conseguir ler a unidade, rode o <strong>XboxMediaUSB v2.2</strong> no PC (fallback) para aplicar as permissões do Xbox em NTFS:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2 (fallback)</a></p>"
+              a: "<p>O Xbox 360 Companion já prepara tudo. Só se o Xenia ainda não conseguir ler a unidade, abra o Companion de novo e use a opção de corrigir permissões (ou rode o fallback <strong>XboxMediaUSB v2.2</strong> no PC):</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2 (fallback)</a></p>"
             }
           ]
         });
       } else {
         // RAMO: XENIA SEM PENDRIVE (PC memoria interna OU Celular)
         var extractTool = isPc
-          ? "Extraia o arquivo baixado no Windows (clique com o botão direito &rarr; <strong>Extrair tudo</strong>) até ver a pasta contendo <code>default.xex</code>."
-          : "No celular Android, extraia o arquivo baixado usando o app gratuito <strong>ZArchiver</strong> até ver a pasta contendo <code>default.xex</code>.";
+          ? "Extraia o arquivo baixado no Windows (clique com o botão direito em cima dele &rarr; <strong>Extrair tudo</strong>) até ver a pasta contendo o arquivo <code>default.xex</code>."
+          : "No celular Android, extraia o arquivo baixado usando o aplicativo gratuito <strong>ZArchiver</strong> (da Play Store) até ver a pasta contendo <code>default.xex</code>.";
 
         steps.push({
           badge: "Jogos Xbox 360 · Memória Interna",
           title: "Baixe o jogo, extraia e envie pelo Device Portal",
-          sub: "Como você vai usar a memória interna do Xbox, vamos baixar pelo portal /acesso e subir pelo Device Portal.",
+          sub: "Como você vai usar a memória interna do Xbox, vamos baixar pelo portal /acesso e enviar pelo navegador (Device Portal).",
           actions: [
             { label: "Abrir portal de jogos Xbox 360 (/acesso)", href: URLS.acesso }
           ],
           items: [
-            "Clique no botão verde acima, entre com o seu e-mail de compra e baixe o jogo desejado na plataforma <strong>Xbox 360 (RGH)</strong>.",
-            extractTool,
-            "Abra o <strong>Device Portal</strong> no navegador &rarr; menu lateral <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e envie a pasta do jogo.",
-            "No Xbox, abra o <strong>Xenia</strong>, entre na pasta enviada e selecione o arquivo <strong><code>default.xex</code></strong>."
+            {
+              where: deviceWhere,
+              text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe o jogo desejado na plataforma <strong>Xbox 360 (RGH)</strong>."
+            },
+            {
+              where: deviceWhere,
+              text: extractTool
+            },
+            {
+              where: deviceWhere,
+              text: "Abra a aba do <strong>Xbox Device Portal</strong> &rarr; menu lateral <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e envie a pasta do jogo usando o botão <strong>Choose file / Upload</strong>.",
+              print: {
+                file: "p7-retroarch-upload-roms.jpg",
+                alt: "Tela File Explorer do Device Portal com botão Upload",
+                caption: "No menu esquerdo clique em <strong>File Explorer</strong>, navegue até <code>LocalState</code> do Xenia e clique em <strong>Upload</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "No Xbox, abra o <strong>Xenia</strong>, entre na pasta enviada e selecione o arquivo <strong><code>default.xex</code></strong> (ou escolha o jogo na lista).",
+              print: {
+                file: "p8-xenia-lista-jogos.jpg",
+                alt: "Lista de jogos no Xenia pronta para jogar",
+                caption: "Selecione o jogo na lista do Xenia e aperte <strong>A</strong> para abrir!"
+              }
+            }
           ],
           videos: [
             { src: "videos/MpMrSTa0Bbo/01-abrindo-jogo-xenia.mp4", start: 540, end: 625, title: "Como abrir o arquivo do jogo dentro do Xenia" }
@@ -511,7 +943,7 @@
             },
             {
               q: "Consegui um PC + pendrive/HD e quero ir pelo caminho mais fácil",
-              a: "<p>Toque no botão abaixo para trocar direto para o caminho com <strong>Xbox Companion + Pendrive/HD</strong>:</p>" +
+              a: "<p>Toque no botão abaixo para trocar direto para o caminho com <strong>Xbox 360 Companion + Pendrive/HD</strong> (muito mais rápido e automático):</p>" +
                  renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } }])
             },
             {
@@ -523,7 +955,7 @@
       }
     } else if (jogo === "retroarch") {
       if (isUsb) {
-        // RAMO: RETROARCH + PENDRIVE/HD (Mais facil e rapido!)
+        // RAMO: RETROARCH + PENDRIVE/HD
         steps.push({
           badge: "Jogos Clássicos · Pendrive / HD",
           title: "Baixe o pacote de 10 GB e extraia no pendrive/HD",
@@ -532,9 +964,24 @@
             { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb }
           ],
           items: [
-            "Clique no botão verde acima para baixar direto o arquivo <code>roms10gb.zip</code> (7,4 GB — já vem com Atari, NES, SNES, Mega Drive, Game Boy, Arcade, N64 e PS1 pronto).",
-            "No computador, <strong>extraia</strong> o <code>roms10gb.zip</code> para uma pasta <code>roms</code> dentro do seu pendrive ou HD externo.",
-            "Plugue o pendrive/HD na porta USB do Xbox. Se aparecer a tela abaixo, escolha <strong>Mídia</strong> (<em>Media</em>) — <strong>NUNCA</strong> clique em Formatar."
+            {
+              where: "pc",
+              text: "Clique no botão verde acima para baixar direto o arquivo <code>roms10gb.zip</code> (7,4 GB — já vem com Atari, NES, SNES, Mega Drive, Game Boy, Arcade, N64 e PS1 prontos)."
+            },
+            {
+              where: "pc",
+              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e coloque as pastas extraídas dentro de uma pasta chamada <code>roms</code> no seu pendrive ou HD externo."
+            },
+            {
+              where: "usb",
+              text: "Plugue o pendrive/HD na porta USB do Xbox (já no Modo Dev). Se o videogame perguntar como usar, escolha <strong>Usar para Mídia</strong> (<em>Media</em>).",
+              danger: "<strong>⚠️ NUNCA clique em Formatar</strong> — formatar apaga todos os jogos do seu pendrive/HD!",
+              print: {
+                file: "p7-retroarch-plugar-usb.jpg",
+                alt: "Plugando o pendrive/HD na porta USB do Xbox",
+                caption: "Plugue o pendrive/HD na porta USB do Xbox e escolha sempre <strong>Mídia</strong> se perguntar."
+              }
+            }
           ],
           visual: {
             file: "usb-midia-nao-formatar.svg",
@@ -548,7 +995,12 @@
           helps: [
             {
               q: "O RetroArch não enxergou meu pendrive/HD no Xbox",
-              a: "<p>Use o <strong>Xbox Companion</strong> (ou o fallback <strong>XboxMediaUSB v2.2</strong> abaixo) no PC para aplicar as permissões do Xbox no pendrive/HD em NTFS:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2 (fallback)</a></p>"
+              a: "<p>Use o <strong>XboxMediaUSB v2.2</strong> no computador (selecione seu pendrive e clique em <em>Set permissions to drive</em>) para liberar o acesso do Xbox em NTFS:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar XboxMediaUSB v2.2</a></p>",
+              print: {
+                file: "p7-retroarch-xboxmediausb.jpg",
+                alt: "Tela do programa XboxMediaUSB aplicando permissões no USB",
+                caption: "No XboxMediaUSB, escolha seu pendrive na direita e clique em <strong>Add permissions to drive</strong>."
+              }
             }
           ]
         });
@@ -557,15 +1009,37 @@
         steps.push({
           badge: "Jogos Clássicos · Memória Interna",
           title: "Baixe o pacote de 10 GB e envie pelo Device Portal",
-          sub: "Vamos subir o pacote de jogos clássicos direto para a pasta roms dentro do RetroArch.",
+          sub: "Vamos subir o pacote de jogos clássicos direto para a pasta roms dentro do RetroArch pelo navegador.",
           actions: [
             { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb }
           ],
           items: [
-            "Clique no botão verde acima para baixar direto o <code>roms10gb.zip</code> (7,4 GB — já inclui PS1 no formato certo).",
-            "Abra o <strong>Device Portal</strong> no seu " + deviceLabel + " &rarr; menu lateral <strong>File Explorer</strong>.",
-            "Entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong> &rarr; pasta <strong><code>roms</code></strong> (se não existir, crie a pasta <code>roms</code>).",
-            "Clique em <strong>Choose file</strong> / <strong>Upload</strong> para enviar o <code>roms10gb.zip</code> e extraia dentro de <code>roms</code>."
+            {
+              where: deviceWhere,
+              text: "Clique no botão verde acima para baixar direto o <code>roms10gb.zip</code> (7,4 GB — já inclui PS1 no formato certo)."
+            },
+            {
+              where: deviceWhere,
+              text: "Abra a aba do <strong>Xbox Device Portal</strong> no seu " + deviceLabel + " &rarr; clique no menu lateral esquerdo em <strong>File Explorer</strong>."
+            },
+            {
+              where: deviceWhere,
+              text: "Entre nesta sequência de pastas: <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong>. Se não existir a pasta <code>roms</code>, clique em <strong>Create New Folder</strong> e crie com o nome <code>roms</code>.",
+              print: {
+                file: "p7-retroarch-file-explorer.jpg",
+                alt: "Device Portal File Explorer criando pasta ROMs dentro de LocalState",
+                caption: "Dentro de <code>LocalState</code> do RetroArch, crie a pasta <code>roms</code> (se não existir) e clique para entrar nela."
+              }
+            },
+            {
+              where: deviceWhere,
+              text: "Já dentro da pasta <code>roms</code>, clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>) e depois no botão verde <strong>Upload</strong> para enviar os jogos.",
+              print: {
+                file: "p7-retroarch-upload-roms.jpg",
+                alt: "Botão verde Upload e Escolher arquivo dentro da pasta ROMs no Device Portal",
+                caption: "Escolha o arquivo e clique no botão verde <strong>Upload</strong>."
+              }
+            }
           ],
           videos: [
             { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
@@ -595,17 +1069,64 @@
       steps.push({
         badge: "Montar Lista de Jogos",
         title: "Faça a Análise Manual no RetroArch e escolha o núcleo",
-        sub: "No RetroArch do Xbox os núcleos JÁ VÊM INSTALADOS. Basta fazer a Análise Manual para cada pasta de console.",
+        sub: "No RetroArch do Xbox os núcleos (emuladores) JÁ VÊM INSTALADOS. Basta fazer a Análise Manual para cada pasta de console — veja os prints passo a passo:",
         visual: {
           file: "retroarch-analise-manual.svg",
           alt: "Caminho Importar Conteúdo, Análise Manual, Diretório, Sistema, Núcleo Padrão e Iniciar Análise",
           caption: "Nunca procure 'Baixar um Núcleo'. Use sempre Importar Conteúdo → Análise Manual."
         },
         items: [
-          "Abra o <strong>RetroArch</strong> no Xbox e vá em <strong>Importar Conteúdo</strong> &rarr; <strong>Análise Manual</strong>.",
-          "Em <strong>Diretório de Conteúdo</strong>, abra a pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>D:\\</code> ou <code>E:\\</code>" : "em <code>LocalState/roms</code>") + ", ex.: <code>snes</code>, <code>megadrive</code>, <code>psx</code>) e clique em <strong>&lt;Analisar Este Diretório&gt;</strong>.",
-          "Em <strong>Nome do Sistema</strong>, escolha o nome daquele console.",
-          "Em <strong>Núcleo Padrão</strong>, escolha exatamente o núcleo da tabela abaixo e desça até <strong>Iniciar Análise</strong>."
+          {
+            where: "xbox",
+            text: "Abra o <strong>RetroArch</strong> no Xbox, desça no menu da esquerda até <strong>Importar conteúdo</strong> e clique em <strong>Análise manual</strong>.",
+            print: {
+              file: "p8-retroarch-importar-manual.jpg",
+              alt: "RetroArch menu Importar conteúdo e Análise manual",
+              caption: "No menu esquerdo, selecione <strong>Importar conteúdo</strong> e depois <strong>Análise manual</strong>."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Clique em <strong>Diretório de conteúdo</strong>, entre na pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>E:\\</code> ou <code>D:\\</code>" : "em <code>LocalState/ROMs</code>") + ", ex.: <code>snes</code>, <code>megadrive</code>, <code>psx</code>) e clique lá no topo em <strong>&lt;Analisar este diretório&gt;</strong>.",
+            print: isUsb
+              ? {
+                  file: "p8-retroarch-diretorio-usb.jpg",
+                  alt: "Selecionando pasta de jogos no pendrive E:/ROMs no RetroArch",
+                  caption: "Abra a pasta do console dentro do seu pendrive/HD e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
+                }
+              : {
+                  file: "p8-retroarch-diretorio-interno.jpg",
+                  alt: "Selecionando pasta de jogos em LocalState/ROMs no RetroArch",
+                  caption: "Entre na pasta do console dentro de <code>LocalState/ROMs</code> e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
+                }
+          },
+          {
+            where: "xbox",
+            text: "Em <strong>Nome do sistema</strong>, escolha o nome daquele console. Logo abaixo, em <strong>Núcleo padrão</strong>, escolha o núcleo exato da tabela abaixo.",
+            print: {
+              file: "p8-retroarch-sistema-nucleo.jpg",
+              alt: "Escolhendo Nome do sistema e Núcleo padrão no RetroArch",
+              caption: "Preencha <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong> conforme a tabela abaixo."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Desça até o final da tela e clique em <strong>Iniciar análise</strong>. Quando aparecer o aviso verde <strong>Análise completa</strong>, o console já vai aparecer na barra lateral com todos os jogos!",
+            print: {
+              file: "p8-retroarch-iniciar-analise.jpg",
+              alt: "Clicando em Iniciar análise e recebendo mensagem verde Análise completa",
+              caption: "Desça até <strong>Iniciar análise</strong> e aperte A — a mensagem verde confirma que deu certo!"
+            }
+          },
+          {
+            where: "xbox",
+            text: "<strong>Dica de ouro (como sair de um jogo):</strong> vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de atalho &rarr; Ativar Menu (Combo de Comandos)</strong> e marque <strong>Start + Select</strong> (ou <strong>L3 + R3</strong>). Depois salve em <em>Menu Principal → Arquivo de Configuração → Salvar Configuração Atual</em>.",
+            print: {
+              file: "p8-retroarch-atalho-sair.jpg",
+              alt: "Selecionando Start + Select para abrir o menu e sair do jogo no RetroArch",
+              caption: "Escolha <strong>Start + Select</strong> (ou <strong>L3 + R3</strong>) para voltar ao menu sempre que quiser trocar de jogo."
+            }
+          }
         ],
         table: {
           headers: ["Console", "Núcleo (Core) para escolher"],
@@ -634,8 +1155,8 @@
             a: "<p><strong>Não clique em 'Download a Core'</strong>. Volte ao menu lateral e faça a <strong>Análise Manual</strong> acima escolhendo o <strong>Núcleo Padrão</strong> na tabela.</p>"
           },
           {
-            q: "Como sair de um jogo e voltar ao menu do RetroArch?",
-            a: "<p>Vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de Atalho &rarr; Combinação de Botões para Alternar Menu</strong>, escolha <strong>L3 + R3</strong> (ou <strong>Start + Select</strong>) e salve em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong> (mostrado no 2º vídeo acima).</p>"
+            q: "Abri um jogo e não sei como voltar para o menu do RetroArch",
+            a: "<p>Configure o atalho no item 5 acima (<strong>Start + Select</strong> ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
           }
         ]
       });
@@ -643,42 +1164,73 @@
       // PASSO 7 PS2 — BIOS (obrigatorio!)
       var biosDest = isUsb
         ? "Crie uma pasta chamada <code>bios</code> no seu <strong>pendrive ou HD externo</strong> e cole os 5 arquivos extraídos dentro dela."
-        : "No <strong>Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>bios</code> e suba os 5 arquivos extraídos lá.";
+        : "No <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>bios</code> e suba os 5 arquivos extraídos lá.";
 
       steps.push({
         badge: "PlayStation 2 · BIOS Obrigatória",
         title: "Coloque os 5 arquivos da BIOS no XBSX2",
-        sub: "Sem a BIOS o PlayStation 2 não abre nenhum jogo (aparece 'Select BIOS' ou tela vermelha).",
+        sub: "A BIOS é o 'sistema' do PlayStation 2 — sem esses 5 arquivos nenhum jogo abre (aparece 'Select BIOS' ou tela vermelha).",
         actions: [
           { label: "Abrir pasta oficial da BIOS PS2 (5 arquivos)", href: URLS.biosPs2 }
         ],
         items: [
-          "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar).",
-          biosDest,
-          "No Xbox, abra o <strong>XBSX2</strong> &rarr; <strong>Settings (Configurações)</strong> &rarr; <strong>BIOS</strong> &rarr; <strong>BIOS Directory</strong>.",
-          "Selecione a pasta <code>bios</code> que você criou e clique em uma BIOS da lista (ex.: <strong>USA</strong>)."
+          {
+            where: deviceWhere,
+            text: "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar)."
+          },
+          {
+            where: isUsb ? "usb" : deviceWhere,
+            text: biosDest
+          },
+          {
+            where: "xbox",
+            text: "No Xbox, abra o <strong>XBSX2</strong> e clique em <strong>Configurações</strong> (<em>Settings</em>).",
+            print: {
+              file: "p7-ps2-configuracoes.jpg",
+              alt: "Tela inicial do XBSX2 com Configurações selecionado",
+              caption: "No menu principal do XBSX2, entre em <strong>Configurações</strong>."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Vá até a aba de <strong>Diretórios</strong> (ícone de pasta) &rarr; clique em <strong>BIOS</strong>, navegue até a pasta <code>bios</code> que você criou e selecione <strong>&lt;Usar esse diretório&gt;</strong>.",
+            print: {
+              file: "p7-ps2-bios-diretorio.jpg",
+              alt: "Selecionando a pasta BIOS PS2 dentro do XBSX2",
+              caption: "Entre na sua pasta da BIOS e clique em <strong>&lt;Usar esse diretório&gt;</strong>."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Confira se o caminho da pasta da BIOS ficou preenchido certinho (como no print abaixo).",
+            print: {
+              file: "p7-ps2-bios-selecionada.jpg",
+              alt: "Caminho da pasta BIOS configurado no XBSX2",
+              caption: "Quando aparecer o caminho da sua pasta embaixo de <strong>BIOS</strong>, está configurado!"
+            }
+          }
         ],
         videos: [
           { src: "videos/eiE5KkCLMVM/01-apontando-pasta-bios-xbsx2.mp4", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
         ],
-        checkpoint: "A BIOS aparece selecionada na lista em <strong>Settings &rarr; BIOS</strong> sem aviso de erro.",
+        checkpoint: "A pasta da BIOS está configurada em <strong>Configurações &rarr; BIOS</strong> sem aviso de erro.",
         helps: [
           {
             q: "A lista de BIOS apareceu vazia dentro do XBSX2",
-            a: "<p>Confira se os arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code>).</p>"
+            a: "<p>Confira se os 5 arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code> ou <code>.rar</code>).</p>"
           }
         ]
       });
 
       // PASSO 8 PS2 — Jogos
       var ps2Copy = isUsb
-        ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> e plugue no Xbox escolhendo <strong>Mídia</strong> (nunca Formatar)."
-        : "Pelo <strong>Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>games</code> e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo.";
+        ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (⚠️ nunca Formatar!)."
+        : "Pelo <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>games</code> e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo.";
 
       steps.push({
         badge: "Jogos de PlayStation 2",
         title: "Baixe os jogos de PS2 e adicione a pasta no XBSX2",
-        sub: "Baixe os jogos pelo portal /acesso, extraia para .iso ou .chd e aponte a pasta no XBSX2.",
+        sub: "Baixe os jogos pelo portal /acesso, extraia para .iso ou .chd e aponte a pasta no XBSX2 igual aos prints abaixo:",
         actions: [
           { label: "Abrir portal de jogos PS2 (/acesso)", href: URLS.acesso }
         ],
@@ -688,10 +1240,45 @@
           caption: "Ao plugar o pendrive/HD no Xbox, escolha sempre Mídia."
         } : null,
         items: [
-          "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos na plataforma <strong>PlayStation 2</strong>.",
-          "Se o jogo vier compactado (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), <strong>extraia</strong> até obter o arquivo <code>.iso</code> ou <code>.chd</code>.",
-          ps2Copy,
-          "No <strong>XBSX2</strong>: vá em <strong>Settings</strong> &rarr; <strong>Game List</strong> &rarr; <strong>Add Search Directory</strong> e selecione a pasta onde estão seus jogos de PS2."
+          {
+            where: deviceWhere,
+            text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos na plataforma <strong>PlayStation 2</strong>."
+          },
+          {
+            where: deviceWhere,
+            text: "Se o jogo vier compactado (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), <strong>extraia</strong> até obter o arquivo <code>.iso</code> ou <code>.chd</code>."
+          },
+          {
+            where: isUsb ? "usb" : deviceWhere,
+            text: ps2Copy
+          },
+          {
+            where: "xbox",
+            text: "No <strong>XBSX2</strong>: vá em <strong>Configurações &rarr; Lista de Jogos &rarr; Adicionar diretório de pesquisa</strong> e navegue até a pasta onde você colocou os jogos de PlayStation 2.",
+            print: {
+              file: "p8-ps2-pasta-jogos.jpg",
+              alt: "Escolhendo a pasta dos jogos de PlayStation 2 no XBSX2",
+              caption: "Encontre a pasta onde você salvou os jogos de PS2."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Dentro da pasta dos jogos, clique lá em cima em <strong>&lt;Usar esse diretório&gt;</strong>.",
+            print: {
+              file: "p8-ps2-usar-diretorio.jpg",
+              alt: "Clicando em Usar esse diretório no XBSX2",
+              caption: "Clique em <strong>&lt;Usar esse diretório&gt;</strong> para o XBSX2 ler todos os jogos da pasta."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Volte para <strong>Lista de Jogos</strong> no menu inicial do XBSX2 — os seus jogos de PS2 já aparecem prontos para clicar e jogar!",
+            print: {
+              file: "p8-ps2-lista-jogos.jpg",
+              alt: "Jogo de PS2 aparecendo na Lista de Jogos do XBSX2",
+              caption: "Pronto! Clique no jogo na <strong>Lista de Jogos</strong> e bom divertimento!"
+            }
+          }
         ],
         videos: [
           { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
@@ -712,17 +1299,41 @@
     steps.push({
       badge: "Obrigatório saber antes de sair",
       title: "Como voltar ao Xbox normal SEM APAGAR NADA",
-      sub: "Você pode ir e voltar entre o Xbox normal e os emuladores quando quiser — só cuide desta única caixinha!",
+      sub: "Você pode ir e voltar entre o Xbox normal (seus jogos originais) e os emuladores quantas vezes quiser — só preste muita atenção na tela abaixo!",
       visual: {
         file: "leave-dev-mode-desmarcar.svg",
         alt: "Deixe desmarcada a caixinha Delete side loaded games and apps",
-        caption: "Deixe a caixinha VAZIA (sem visto). Se ficar marcada, o Xbox apaga tudo do Modo Dev!"
+        caption: "Se o seu Xbox estiver em Inglês: deixe a caixinha VAZIA (sem visto). Se estiver em Português: clique em DESABILITAR E MANTER ARMAZENAMENTO (print abaixo)."
       },
       items: [
-        "Na tela do <strong>Dev Home</strong>, clique em <strong>Leave Dev Mode</strong> (Sair do Modo Desenvolvedor).",
-        "<strong>DESMARQUE</strong> a caixinha <strong><code>Delete side loaded games and apps</code></strong> — ela precisa ficar vazia.",
-        "Confirme para reiniciar no Xbox normal.",
-        "Quando quiser jogar nos emuladores de novo, basta abrir o app <strong>Xbox Dev Mode</strong> no Xbox normal e clicar em <strong>Alternar e reiniciar</strong>!"
+        {
+          where: "xbox",
+          text: "Na tela escura do <strong>Dev Home</strong>, clique no botão <strong>Leave Dev Mode</strong> (Sair do Modo Desenvolvedor).",
+          print: {
+            file: "p9-leave-dev-mode-botao.jpg",
+            alt: "Tela Dev Home mostrando o botão Leave Dev Mode",
+            caption: "Em <em>Quick actions</em>, clique em <strong>Leave Dev Mode</strong> (botão de baixo à direita)."
+          }
+        },
+        {
+          where: "xbox",
+          text: "<strong>ATENÇÃO MÁXIMA NESTA TELA:</strong><br>• Em <strong>Português</strong>: clique no botão da esquerda <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>.<br>• Em <strong>Inglês</strong>: <strong>DESMARQUE</strong> a caixinha <code>Delete side loaded games and apps</code> (ela precisa ficar vazia) antes de confirmar.",
+          danger: "<strong>⚠️ PERIGO:</strong> NUNCA clique em <strong>DESABILITAR E EXCLUIR</strong> (nem deixe a caixinha marcada) — isso apaga todos os emuladores instalados!",
+          print: {
+            file: "p9-desabilitar-manter-armazenamento.jpg",
+            alt: "Tela Desabilitar modo de desenvolvedor com DESABILITAR E MANTER ARMAZENAMENTO em verde",
+            caption: "Clique SEMPRE no botão da esquerda: <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>!"
+          }
+        },
+        {
+          where: "xbox",
+          text: "Quando quiser voltar a jogar nos emuladores outro dia, basta abrir o app <strong>Xbox Dev Mode</strong> no seu Xbox normal e clicar no botão verde <strong>Mudar e reiniciar</strong>!",
+          print: {
+            file: "p9-voltar-modo-dev.jpg",
+            alt: "Botão verde Mudar e reiniciar no app Xbox Dev Mode",
+            caption: "Para voltar aos emuladores: abra o app <strong>Xbox Dev Mode</strong> → clique em <strong>Mudar e reiniciar</strong>."
+          }
+        }
       ],
       videos: [
         { src: "videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4", start: 655, end: 725, title: "Saindo do Modo Dev sem apagar nenhum emulador" }
@@ -744,7 +1355,7 @@
         stepLabel: "Pergunta 1 de 4",
         pct: 10,
         title: "Qual é o seu console Xbox?",
-        sub: "Cada modelo usa a versão exata do emulador para não travar.",
+        sub: "Escolha o modelo do seu videogame para mostrarmos os prints e arquivos exatos para ele.",
         choices: [
           {
             value: "series",
@@ -769,7 +1380,7 @@
         stepLabel: "Pergunta 2 de 4",
         pct: 30,
         title: "Quais jogos você quer instalar agora?",
-        sub: "Escolha um pacote por vez para seguir um passo a passo curto e sem confusão.",
+        sub: "Escolha um pacote por vez para seguir um passo a passo curto, com fotos de cada tela e sem confusão.",
         choices: [
           {
             value: "retroarch",
@@ -1038,6 +1649,13 @@
         video.preload = "metadata";
         parent.innerHTML = "";
         parent.appendChild(video);
+      });
+    });
+
+    // Bind zoom lightbox on all prints and illustrations
+    stage.querySelectorAll("[data-zoom-src]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        openLightbox(el.getAttribute("data-zoom-src"), el.getAttribute("data-zoom-caption"));
       });
     });
 

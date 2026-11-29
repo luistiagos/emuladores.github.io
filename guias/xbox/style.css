@@ -415,6 +415,175 @@ body {
   color: #fff;
 }
 
+/* Where-to-act badges for complete beginners */
+.where-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+}
+
+.where-xbox {
+  background: rgba(22, 163, 74, 0.18);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #86efac;
+}
+
+.where-pc {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
+.where-phone {
+  background: rgba(147, 51, 234, 0.2);
+  border-color: rgba(192, 132, 252, 0.45);
+  color: #e9d5ff;
+}
+
+.where-usb {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+/* Inline real screenshots inside each numbered micro-step */
+.micro-print-wrap {
+  margin-top: 10px;
+  background: #090d13;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.micro-print-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #000;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.micro-print-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.18s ease, opacity 0.15s ease;
+}
+
+.micro-print-btn:hover img {
+  opacity: 0.92;
+}
+
+.micro-print-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(11, 15, 20, 0.86);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.micro-print-caption {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  background: #0e141d;
+  border-top: 1px solid var(--border);
+}
+
+.micro-print-caption strong {
+  color: #fff;
+}
+
+.micro-note {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 0.89rem;
+  line-height: 1.45;
+  border-left: 3px solid var(--amber);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fef3c7;
+}
+
+.micro-note-danger {
+  border-left-color: var(--red);
+  background: rgba(239, 68, 68, 0.13);
+  color: #fee2e2;
+}
+
+.visual-box img {
+  cursor: zoom-in;
+}
+
+/* Fullscreen image zoom lightbox */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(4, 7, 12, 0.94);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 12px;
+}
+
+.img-lightbox.open {
+  display: flex;
+}
+
+.img-lightbox img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+  background: #000;
+}
+
+.img-lightbox-caption {
+  max-width: 720px;
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.img-lightbox-close {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.img-lightbox-close:hover {
+  background: var(--green-hover);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
