@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etapa 5 — Jogos Clássicos no RetroArch (Xbox One / Series)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">&larr; Todos os passos</a>
+      <span class="badge">Etapa 5 de 7 · RetroArch</span>
+    </div>
+
+    <div class="hero">
+      <h1>Jogos Clássicos no RetroArch</h1>
+      <p>Atari, Nintendo, Super Nintendo, Mega Drive, Game Boy, Arcade/Fliperama, Nintendo 64 e PlayStation 1 no Xbox One / Series.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Baixe o pacote de jogos (10 GB)</h2>
+      <p>Clique no botão abaixo para baixar direto o pacote compatível com o Xbox (já inclui PS1 no formato pronto):</p>
+      <a class="btn" href="https://huggingface.co/datasets/luisluis123/lemusets/resolve/main/roms10gb.zip" target="_blank" rel="noopener">Baixar Pacote Completo de ROMs (10 GB)</a>
+      <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=SPRt7lwKtkY&t=812s" target="_blank" rel="noopener">Assistir vídeo de configuração do RetroArch (13:32)</a>
+    </div>
+
+    <div class="card">
+      <h2>2. Colocar os jogos no Xbox</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p><strong>Pela memória interna (Device Portal):</strong> abra o <strong>Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong> &rarr; pasta <strong><code>roms</code></strong> (se não existir, crie).</p>
+            <p>Envie o <code>roms10gb.zip</code> e extraia dentro da pasta <code>roms</code> (é necessário ter pelo menos <strong>18 GB</strong> reservados no <em>Dev Storage</em>).</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p><strong>Ou pelo pendrive / HD externo (mais rápido e sem limite de upload):</strong> extraia o <code>roms10gb.zip</code> para dentro de um pendrive/HD externo e conecte no USB do Xbox (se o Xbox perguntar, escolha <strong>Mídia</strong>, nunca formatar para jogos).</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="alert alert-danger">
+        <strong>Deu erro "Espaço insuficiente no disco (0x80070070)" ou "File move failed" ao subir o arquivo de 10 GB?</strong>
+        <strong>NÃO mexa no <em>Manage dev storage</em> e NÃO reinstale o RetroArch!</strong> (Alterar o espaço apaga os emuladores). Esse erro é um limite temporário do navegador do Device Portal em alguns consoles Xbox One.<br><br>
+        <strong>Faça nesta ordem:</strong><br>
+        1) <strong>1ª opção (recomendada):</strong> passe o <code>roms10gb.zip</code> extraído usando um <strong>pendrive ou HD externo</strong>.<br>
+        2) <strong>2ª opção (só se não tiver pendrive/HD):</strong> baixe os jogos avulsos que quiser jogar pelo portal <a href="https://emulators.digitalstoregames.com/acesso/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;"><strong>/acesso</strong></a> e suba individualmente pelo Device Portal.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Montar a lista de jogos no RetroArch (Análise Manual)</h2>
+      <p>No Xbox, abra o <strong>RetroArch</strong> e faça a <strong>Análise Manual</strong> para cada pasta de console:</p>
+      <a class="btn btn-blue" href="https://www.youtube.com/watch?v=SPRt7lwKtkY&t=1383s" target="_blank" rel="noopener">Ver exatamente a Análise Manual no vídeo (23:03)</a>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>No menu lateral do RetroArch, vá em <strong>Importar Conteúdo</strong> &rarr; <strong>Análise Manual</strong>.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>Em <strong>Diretório de Conteúdo</strong>, entre na pasta do console (ex.: <code>snes</code>, <code>megadrive</code>, <code>psx</code>, <code>n64</code>) e escolha <strong>&lt;Analisar Este Diretório&gt;</strong>.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>Em <strong>Nome do Sistema</strong>, escolha o nome daquele console.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p>Em <strong>Núcleo Padrão</strong>, escolha o núcleo certo na tabela abaixo.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <p>Desça até <strong>Iniciar Análise</strong>. Quando terminar, o console aparece na barra principal com todos os jogos prontos para abrir!</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="alert alert-warn">
+        <strong>Nunca procure "Baixar um Núcleo" (Download a Core)</strong>
+        No RetroArch do Xbox os núcleos <strong>já vêm instalados</strong>. Se aparecer "No cores available" ao tentar abrir um jogo solto, use sempre o caminho acima: <strong>Importar Conteúdo &rarr; Análise Manual</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Tabela rápida de Núcleos (Cores) por console</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Console</th>
+              <th>Núcleo (Core) para escolher</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Super Nintendo (SNES)</strong></td><td>Snes9x (Current)</td></tr>
+            <tr><td><strong>Mega Drive / Master System</strong></td><td>Genesis Plus GX</td></tr>
+            <tr><td><strong>Nintendinho (NES)</strong></td><td>FCEUmm ou Nestopia UE</td></tr>
+            <tr><td><strong>PlayStation 1 (PS1 / PSX)</strong></td><td>SwanStation ou PCSX ReARMed</td></tr>
+            <tr><td><strong>Nintendo 64 (N64)</strong></td><td>Mupen64Plus-Next</td></tr>
+            <tr><td><strong>Game Boy Advance (GBA)</strong></td><td>mGBA</td></tr>
+            <tr><td><strong>Game Boy / Color (GB/GBC)</strong></td><td>Gambatte</td></tr>
+            <tr><td><strong>Arcade / Fliperama / Neo Geo</strong></td><td>FinalBurn Neo (FBNeo)</td></tr>
+            <tr><td><strong>Atari 2600</strong></td><td>Stella</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dicas rápidas</h2>
+      <details>
+        <summary>Como sair de um jogo e voltar ao menu do RetroArch?</summary>
+        <p>No RetroArch, vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de Atalho &rarr; Combinação de Botões para Alternar Menu</strong> e escolha uma combinação prática (ex.: <strong>L3 + R3</strong> ou <strong>Start + Select</strong>). Depois salve em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>
+      </details>
+      <details>
+        <summary>Preciso baixar um jogo específico avulso</summary>
+        <p>Acesse o portal de jogos individuais com o seu e-mail de compra:</p>
+        <a class="btn btn-secondary" href="https://emulators.digitalstoregames.com/acesso/" target="_blank" rel="noopener">Abrir portal de jogos avulsos (/acesso)</a>
+      </details>
+    </div>
+
+    <div class="nav-footer">
+      <a class="btn btn-secondary" href="3-emuladores.html">&larr; Etapa 3: Emuladores</a>
+      <a class="btn" href="7-sair-modo-dev.html">Etapa 7: Sair sem apagar &rarr;</a>
+    </div>
+
+    <p class="whatsapp-note">Travou em algum passo? Mande uma foto da tela no WhatsApp dizendo "Etapa 5 (RetroArch)".</p>
+  </div>
+</body>
+</html>

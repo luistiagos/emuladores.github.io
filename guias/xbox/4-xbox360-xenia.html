@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etapa 4 — Jogos de Xbox 360 no Xenia (Xbox One / Series)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">&larr; Todos os passos</a>
+      <span class="badge">Etapa 4 de 7 · Xbox 360</span>
+    </div>
+
+    <div class="hero">
+      <h1>Jogos de Xbox 360 no Xenia</h1>
+      <p>Escolha abaixo se você tem um <strong>computador com Windows</strong> ou se está fazendo <strong>só pelo celular</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Escolha o seu equipamento</h2>
+      <div class="tabs">
+        <button class="tab-btn active" type="button" onclick="openTab('pc', this)">Tenho PC Windows (Recomendado)</button>
+        <button class="tab-btn" type="button" onclick="openTab('cel', this)">Só tenho Celular</button>
+      </div>
+
+      <div id="tab-pc" class="tab-panel active">
+        <div class="alert alert-ok">
+          <strong>Caminho mais rápido: Xbox Companion + Pendrive/HD</strong>
+          O Xbox Companion prepara o pendrive/HD e baixa os jogos de Xbox 360 já extraídos e prontos para o Xenia abrir.
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p><strong>Baixe e instale o Xbox Companion no PC Windows:</strong></p>
+              <a class="btn" href="https://versions.digitalstoregames.com/xboxcompanion.exe" target="_blank" rel="noopener">Baixar Xbox Companion (Windows)</a>
+              <p>Se aparecer aviso do Windows SmartScreen, clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p><strong>Prepare o pendrive ou HD externo no Companion:</strong> conecte o pendrive/HD no PC, abra o Xbox Companion, escolha o modo <strong>Xbox Desbloqueado RGH</strong> (gera os arquivos em formato <code>.xex</code> que o Xenia lê) e baixe os jogos desejados para o pendrive/HD.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p><strong>Plugue no Xbox One / Series:</strong> conecte o pendrive/HD na porta USB do Xbox (já no Modo Dev).</p>
+              <p>Se o Xbox perguntar como usar o dispositivo, escolha <strong>Mídia</strong> (Media) — <strong>nunca</strong> escolha "Formatar para jogos e apps do Xbox", senão ele apaga seus arquivos.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p><strong>Abra o jogo no Xenia:</strong> abra o <strong>Xenia Canary</strong> em <em>My games &amp; apps</em>, selecione o disco externo (geralmente letra <code>D:\</code> ou <code>E:\</code>), entre na pasta do jogo e clique no arquivo <code>default.xex</code>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3>Outras opções (se preferir ou precisar)</h3>
+        <details>
+          <summary>Opção 2: Baixar jogos avulsos pelo nosso portal /acesso</summary>
+          <p>Se preferir baixar jogos soltos sem o Companion, entre com o seu e-mail de compra na área de jogos avulsos (escolha <strong>Xbox 360 RGH</strong>):</p>
+          <a class="btn btn-blue" href="https://emulators.digitalstoregames.com/acesso/" target="_blank" rel="noopener">Abrir portal de jogos avulsos (/acesso)</a>
+        </details>
+        <details>
+          <summary>O Xenia não enxergou o pendrive/HD? (Fallback XboxMediaUSB)</summary>
+          <p>O Xbox Companion já prepara o USB. Só se o Xenia ainda não conseguir ler a unidade externa no Xbox One/Series, use o <strong>XboxMediaUSB v2.2</strong> no PC para aplicar as permissões do Xbox no pendrive/HD (NTFS):</p>
+          <a class="btn btn-secondary" href="https://drive.google.com/file/d/1YRs0n0KOzTV89c4AGgvx-WmxLbYLoGX8/view?usp=drive_link" target="_blank" rel="noopener">Baixar XboxMediaUSB v2.2 (fallback)</a>
+        </details>
+      </div>
+
+      <div id="tab-cel" class="tab-panel">
+        <div class="alert alert-info">
+          <strong>Sem computador (direto pelo celular)</strong>
+          Você baixa cada jogo pelo portal <strong>/acesso</strong>, extrai com o app <strong>ZArchiver</strong> e envia ao Xbox pelo <strong>Device Portal</strong>.
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p><strong>Baixe o jogo no portal /acesso:</strong> entre com o seu e-mail de compra e escolha o jogo de <strong>Xbox 360 (RGH)</strong>.</p>
+              <a class="btn" href="https://emulators.digitalstoregames.com/acesso/" target="_blank" rel="noopener">Abrir portal de jogos (/acesso)</a>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p><strong>Extraia o arquivo baixado:</strong> no celular Android, use o app gratuito <strong>ZArchiver</strong> para extrair o jogo (você verá uma pasta contendo o arquivo <code>default.xex</code>).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p><strong>Envie para o Xbox pelo Device Portal:</strong> abra o <strong>Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e suba os arquivos do jogo (ou use um pendrive com adaptador OTG).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p><strong>Abra no Xenia:</strong> no Xbox, abra o <strong>Xenia</strong>, entre na pasta onde colocou o jogo e selecione <code>default.xex</code>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Material complementar e contingência (somente Xbox 360)</h2>
+      <details>
+        <summary>Documento completo de referência (Xbox 360 no One/Series)</summary>
+        <p>Se quiser consultar o documento escrito completo da instalação do Xbox 360:</p>
+        <a class="btn btn-secondary" href="https://docs.google.com/document/d/1QKzwoX7ki1Qqc2zbpmZemgjn1LTjZsXJXClL2ZAWXWw" target="_blank" rel="noopener">Abrir Google Docs (Xbox 360)</a>
+      </details>
+      <details>
+        <summary>Contingência: link de jogo não abriu no /acesso</summary>
+        <p>Somente se um jogo específico falhar no <code>/acesso</code>, use a planilha alternativa de jogos Xbox 360 RGH:</p>
+        <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1_oZkM9hn-W9Oc-be1dvObBVqjuX_bG2qNcLU24K0BGM/edit?gid=0#gid=0" target="_blank" rel="noopener">Abrir planilha alternativa Xbox 360 RGH</a>
+      </details>
+    </div>
+
+    <div class="nav-footer">
+      <a class="btn btn-secondary" href="3-emuladores.html">&larr; Etapa 3: Emuladores</a>
+      <a class="btn" href="7-sair-modo-dev.html">Etapa 7: Sair sem apagar &rarr;</a>
+    </div>
+
+    <p class="whatsapp-note">Travou em algum passo? Mande uma foto da tela no WhatsApp dizendo "Etapa 4 (Xenia)".</p>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(function (el) { el.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function (el) { el.classList.remove('active'); });
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

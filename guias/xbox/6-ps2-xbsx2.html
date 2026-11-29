@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etapa 6 — Jogos de PlayStation 2 no XBSX2 (Xbox One / Series)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">&larr; Todos os passos</a>
+      <span class="badge">Etapa 6 de 7 · PlayStation 2</span>
+    </div>
+
+    <div class="hero">
+      <h1>Jogos de PlayStation 2 (XBSX2 + BIOS)</h1>
+      <p>O PlayStation 2 roda no emulador <strong>XBSX2</strong> (separado do RetroArch) e precisa da pasta com os arquivos de <strong>BIOS</strong> para abrir os jogos.</p>
+    </div>
+
+    <div class="card">
+      <h2>Antes de começar: confira a versão do XBSX2</h2>
+      <div class="alert alert-warn">
+        <strong>Xbox One (Fat / One S / One X) usa versão especial SSE4!</strong>
+        Se o seu console é <strong>Xbox One</strong> e o XBSX2 fecha sozinho ou não instala, instale a versão SSE4 abaixo (no Xbox Series S/X usa a versão padrão da Etapa 3):
+      </div>
+      <a class="btn btn-blue" href="https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle" target="_blank" rel="noopener">Baixar XBSX2 SSE4 (exclusivo Xbox One)</a>
+    </div>
+
+    <div class="card">
+      <h2>1. Instalar a BIOS do PlayStation 2 (obrigatório)</h2>
+      <a class="btn" href="https://drive.google.com/drive/folders/1w2UpDUtbJbUsEIOFiry1aadF8rAl6B7F" target="_blank" rel="noopener">Abrir pasta oficial da BIOS PS2 (5 arquivos)</a>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p><strong>Baixe os 5 arquivos da BIOS</strong> pelo botão acima (se baixar em <code>.zip</code>, extraia os arquivos).</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p><strong>Coloque a BIOS no Xbox ou pendrive:</strong><br>
+               &bull; <strong>Memória interna:</strong> pelo Device Portal &rarr; <em>File Explorer</em> &rarr; <em>LocalAppData</em> &rarr; pasta do <strong>XBSX2</strong> &rarr; <em>LocalState</em> &rarr; crie a pasta <code>bios</code> e suba os 5 arquivos dentro dela.<br>
+               &bull; <strong>Pendrive / HD externo:</strong> crie uma pasta <code>bios</code> no pendrive/HD e coloque os 5 arquivos lá.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p><strong>Indique a pasta no XBSX2:</strong> abra o <strong>XBSX2</strong> no Xbox &rarr; <strong>Settings (Configurações)</strong> &rarr; <strong>BIOS</strong> &rarr; <strong>BIOS Directory</strong> &rarr; selecione a pasta <code>bios</code> e escolha a BIOS que aparecer na lista (ex.: <code>USA</code> ou <code>Japan/Europe</code>).</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. Baixar e adicionar os jogos de PS2</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p><strong>Baixe os jogos de PlayStation 2 no portal /acesso:</strong> entre com o seu e-mail de compra e selecione a plataforma <strong>PlayStation 2</strong>.</p>
+            <a class="btn" href="https://emulators.digitalstoregames.com/acesso/" target="_blank" rel="noopener">Abrir portal de jogos PS2 (/acesso)</a>
+            <p>Se o jogo vier compactado (<code>.zip</code> / <code>.rar</code> / <code>.7z</code>), extraia para obter o arquivo <code>.iso</code> ou <code>.chd</code>.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p><strong>Coloque os jogos numa pasta <code>ps2</code>:</strong> no pendrive/HD externo (recomendado para jogos grandes) ou em <code>LocalState/games</code> pelo Device Portal.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p><strong>Adicione a pasta no XBSX2:</strong> abra o <strong>XBSX2</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Game List</strong> &rarr; <strong>Add Search Directory</strong> &rarr; aponte para a pasta onde colocou os jogos de PS2.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="alert alert-ok">
+        <strong>Como saber que deu certo</strong>
+        Os jogos de PS2 aparecem listados na tela inicial do <strong>XBSX2</strong>. É só clicar no jogo para iniciar!
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Contingência</h2>
+      <details>
+        <summary>Um jogo específico de PS2 não abriu no portal /acesso</summary>
+        <p>Somente se o link do jogo falhar no <code>/acesso</code>, use a planilha alternativa de jogos PS2:</p>
+        <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1SdaOx9LdakN34xrfsbETwXThSAvMyYl6xIzzzfBWViA/edit?gid=0#gid=0" target="_blank" rel="noopener">Abrir planilha alternativa de PS2</a>
+      </details>
+      <details>
+        <summary>O jogo abriu pedindo "Select BIOS" ou ficou na tela vermelha</summary>
+        <p>Volte ao passo 1 acima: confira se os arquivos da BIOS foram <strong>extraídos</strong> (não podem ficar dentro de um <code>.zip</code>) e se a pasta <code>bios</code> foi selecionada em <strong>Settings &rarr; BIOS &rarr; BIOS Directory</strong>.</p>
+      </details>
+    </div>
+
+    <div class="nav-footer">
+      <a class="btn btn-secondary" href="3-emuladores.html">&larr; Etapa 3: Emuladores</a>
+      <a class="btn" href="7-sair-modo-dev.html">Etapa 7: Sair sem apagar &rarr;</a>
+    </div>
+
+    <p class="whatsapp-note">Travou em algum passo? Mande uma foto da tela no WhatsApp dizendo "Etapa 6 (PS2)".</p>
+  </div>
+</body>
+</html>
