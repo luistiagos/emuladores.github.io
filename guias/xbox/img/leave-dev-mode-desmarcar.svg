@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Tela Leave Dev Mode mostrando a caixinha Delete side loaded games and apps DESMARCADA">
+  <rect width="720" height="340" rx="16" fill="#0f1722"/>
+  <rect x="34" y="22" width="652" height="296" rx="14" fill="#18202c" stroke="#ef4444" stroke-width="3"/>
+  <text x="360" y="64" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">Leave Dev Mode (Sair do Modo Dev)</text>
+  <text x="360" y="92" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">CUIDADO CRÍTICO: olhe esta caixinha antes de confirmar!</text>
+
+  <!-- Checkbox row HIGHLIGHTED -->
+  <rect x="74" y="118" width="572" height="74" rx="12" fill="#11281d" stroke="#22c55e" stroke-width="3"/>
+  <!-- Empty UNCHECKED box -->
+  <rect x="98" y="137" width="36" height="36" rx="6" fill="#09130e" stroke="#4ade80" stroke-width="3"/>
+  <text x="152" y="154" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800">Delete side loaded games and apps</text>
+  <text x="152" y="177" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">DEIXE VAZIA / DESMARCADA ASSIM! (Sem visto dentro)</text>
+
+  <!-- Arrow pointing to empty checkbox -->
+  <path d="M116,222 L116,184" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="108,190 124,190 116,178" fill="#4ade80"/>
+  <text x="140" y="220" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Se ficar marcada, o Xbox apaga todos os emuladores e jogos!</text>
+
+  <!-- Confirm button -->
+  <rect x="220" y="246" width="280" height="46" rx="10" fill="#16a34a"/>
+  <text x="360" y="275" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Depois de desmarcar → Confirmar</text>
+</svg>

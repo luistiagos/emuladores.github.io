@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-label="Menu do RetroArch mostrando Importar Conteúdo e Análise Manual">
+  <rect width="720" height="350" rx="16" fill="#0f1722"/>
+  <rect x="20" y="18" width="680" height="314" rx="12" fill="#131c2b" stroke="#334155" stroke-width="2"/>
+  <text x="44" y="54" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">RetroArch — Caminho da Análise Manual</text>
+
+  <!-- 5 clear steps -->
+  <rect x="44" y="74" width="380" height="40" rx="8" fill="#11281d" stroke="#22c55e" stroke-width="2"/>
+  <text x="60" y="99" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. Importar Conteúdo  →  Análise Manual</text>
+
+  <rect x="44" y="122" width="380" height="40" rx="8" fill="#1b2638" stroke="#3b82f6"/>
+  <text x="60" y="147" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. Diretório de Conteúdo → pasta do console</text>
+
+  <rect x="44" y="170" width="380" height="40" rx="8" fill="#1b2638" stroke="#3b82f6"/>
+  <text x="60" y="195" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Nome do Sistema → ex.: Super Nintendo</text>
+
+  <rect x="44" y="218" width="380" height="40" rx="8" fill="#1b2638" stroke="#3b82f6"/>
+  <text x="60" y="243" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4. Núcleo Padrão → escolher na tabela abaixo</text>
+
+  <rect x="44" y="266" width="380" height="44" rx="8" fill="#16a34a"/>
+  <text x="234" y="293" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">5. Iniciar Análise  ✔</text>
+
+  <!-- Right warning box -->
+  <rect x="446" y="74" width="232" height="236" rx="12" fill="#2b1418" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="562" y="108" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">NUNCA USE ESTA OPÇÃO:</text>
+  <rect x="466" y="124" width="192" height="44" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="562" y="151" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" text-decoration="line-through">Baixar um Núcleo</text>
+  <text x="466" y="198" fill="#fee2e2" font-family="Segoe UI, Arial, sans-serif" font-size="13">No Xbox, todos os núcleos</text>
+  <text x="466" y="218" fill="#fee2e2" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">JÁ VÊM INSTALADOS!</text>
+  <text x="466" y="250" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="13">Se aparecer "No cores</text>
+  <text x="466" y="270" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="13">available", use a</text>
+  <text x="466" y="290" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">Análise Manual à esquerda.</text>
+</svg>

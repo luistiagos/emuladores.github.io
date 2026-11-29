@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="Ao conectar pendrive ou HD no Xbox escolha Usar para Mídia e nunca Formatar">
+  <rect width="720" height="330" rx="16" fill="#0f1722"/>
+  <rect x="28" y="22" width="664" height="286" rx="14" fill="#18202c" stroke="#334155" stroke-width="2.5"/>
+  <text x="360" y="64" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">Como você quer usar este dispositivo USB?</text>
+  <text x="360" y="90" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Tela que aparece no Xbox assim que você pluga o pendrive ou HD externo</text>
+
+  <!-- Option 1: Midia (YES) -->
+  <rect x="52" y="118" width="292" height="162" rx="12" fill="#11281d" stroke="#22c55e" stroke-width="3"/>
+  <rect x="70" y="134" width="186" height="26" rx="13" fill="#16a34a"/>
+  <text x="163" y="152" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">CLIQUE SEMPRE NESTA ✔</text>
+  <text x="70" y="196" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">Usar para Mídia</text>
+  <text x="70" y="222" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">(ou "Media" em inglês)</text>
+  <text x="70" y="254" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="13">Mantém todos os seus jogos intactos</text>
+
+  <!-- Option 2: Formatar (NO!) -->
+  <rect x="376" y="118" width="292" height="162" rx="12" fill="#2b1418" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <rect x="394" y="134" width="194" height="26" rx="13" fill="#dc2626"/>
+  <text x="491" y="152" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">NUNCA CLIQUE AQUI ✖</text>
+  <text x="394" y="196" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">Formatar para jogos</text>
+  <text x="394" y="220" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">e apps do Xbox</text>
+  <text x="394" y="254" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">APAGA TUDO do pendrive/HD!</text>
+</svg>

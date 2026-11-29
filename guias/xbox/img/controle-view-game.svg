@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Botão View de dois quadradinhos no controle do Xbox e tela View details mudando App para Game">
+  <rect width="720" height="360" rx="16" fill="#0f1722"/>
+
+  <!-- Left: Controller highlighting VIEW (2 squares) -->
+  <rect x="22" y="22" width="320" height="316" rx="14" fill="#16202e" stroke="#2c3b50"/>
+  <text x="182" y="50" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">1. Aperte VIEW no controle</text>
+
+  <path d="M88,165 C88,110 125,95 182,95 C239,95 276,110 276,165 L286,238 C288,258 270,270 252,260 L226,232 L138,232 L112,260 C94,270 76,258 78,238 Z" fill="#232d3b" stroke="#475569" stroke-width="2.5"/>
+  <circle cx="182" cy="126" r="16" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+  <text x="182" y="132" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">X</text>
+
+  <!-- VIEW button (HIGHLIGHTED!) -->
+  <circle cx="152" cy="158" r="19" fill="rgba(34,197,94,0.25)" stroke="#22c55e" stroke-width="3"/>
+  <circle cx="152" cy="158" r="11" fill="#16a34a"/>
+  <rect x="146" y="153" width="6.5" height="6.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+  <rect x="150.5" y="156.5" width="6.5" height="6.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+
+  <!-- Menu button (dimmed) -->
+  <circle cx="212" cy="158" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="207" y1="155" x2="217" y2="155" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="207" y1="158" x2="217" y2="158" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="207" y1="161" x2="217" y2="161" stroke="#64748b" stroke-width="1.5"/>
+
+  <circle cx="126" cy="156" r="16" fill="#111827" stroke="#475569" stroke-width="2"/>
+  <circle cx="238" cy="144" r="7" fill="#334155"/><circle cx="252" cy="158" r="7" fill="#334155"/>
+  <circle cx="238" cy="172" r="7" fill="#334155"/><circle cx="224" cy="158" r="7" fill="#334155"/>
+  <circle cx="212" cy="198" r="15" fill="#111827" stroke="#475569" stroke-width="2"/>
+
+  <rect x="52" y="280" width="260" height="44" rx="10" fill="#11281d" stroke="#22c55e" stroke-width="2"/>
+  <text x="182" y="300" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Botão VIEW (⧉ 2 quadradinhos)</text>
+  <text x="182" y="317" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="12">Fica à ESQUERDA do botão Xbox</text>
+
+  <!-- Right: View Details -> Game -->
+  <rect x="360" y="22" width="338" height="316" rx="14" fill="#16202e" stroke="#2c3b50"/>
+  <text x="529" y="50" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">2. View details → Game</text>
+
+  <rect x="384" y="74" width="290" height="58" rx="10" fill="#111822" stroke="#334155"/>
+  <text x="402" y="99" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Com o cursor em cima do emulador:</text>
+  <text x="402" y="120" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Clique em  "View details"</text>
+
+  <rect x="384" y="148" width="290" height="90" rx="10" fill="#11281d" stroke="#22c55e" stroke-width="3"/>
+  <text x="402" y="174" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Mude "App type" (ou UWP):</text>
+  <rect x="402" y="186" width="90" height="36" rx="8" fill="#2b1418" stroke="#ef4444"/>
+  <text x="447" y="209" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-decoration="line-through">App</text>
+  <text x="514" y="210" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">→</text>
+  <rect x="536" y="186" width="120" height="36" rx="8" fill="#16a34a"/>
+  <text x="596" y="209" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Game ✔</text>
+
+  <rect x="384" y="254" width="290" height="64" rx="10" fill="#1d2736" stroke="#3b82f6" stroke-width="2"/>
+  <text x="402" y="280" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">3. Por fim: Restart console</text>
+  <text x="402" y="302" fill="#dbeafe" font-family="Segoe UI, Arial, sans-serif" font-size="13">Reinicie no Dev Home para ativar o modo Game!</text>
+</svg>

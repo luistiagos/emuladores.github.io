@@ -3,96 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guias de Instalação — Xbox One e Xbox Series</title>
+  <title>Guia Passo a Passo Interativo — Xbox One e Xbox Series</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <span class="badge">Xbox One · One S · One X · Series S · Series X</span>
-      <h1>Guias Passo a Passo — Xbox One / Series</h1>
-      <p>Siga na ordem. Faça os passos <strong>1, 2 e 3</strong> primeiro e depois abra apenas o guia dos jogos que fazem parte do seu pacote.</p>
+    <div class="wiz-header">
+      <div class="wiz-brand">Guia Interativo · Xbox One / Series</div>
+      <button id="btn-reset" class="wiz-reset-btn" type="button" style="display:none;">Recomeçar</button>
     </div>
 
-    <div class="card">
-      <h2>Parte 1 — Preparar o Xbox (obrigatório para todos)</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="1-modo-dev.html">
-          <div class="hub-num">1</div>
-          <div class="hub-info">
-            <div class="hub-title">Ativar o Modo Desenvolvedor</div>
-            <div class="hub-sub">Instalar o app Dev Mode, cadastro gratuito (sem cartão) e alternar o console.</div>
-            <span class="tag tag-all">Todos os pacotes</span>
-          </div>
-        </a>
-
-        <a class="hub-card" href="2-device-portal.html">
-          <div class="hub-num">2</div>
-          <div class="hub-info">
-            <div class="hub-title">Conectar no Device Portal (PC ou Celular)</div>
-            <div class="hub-sub">Reservar espaço, abrir o endereço IP do Xbox no navegador e pular o aviso de segurança.</div>
-            <span class="tag tag-all">Todos os pacotes</span>
-          </div>
-        </a>
-
-        <a class="hub-card" href="3-emuladores.html">
-          <div class="hub-num">3</div>
-          <div class="hub-info">
-            <div class="hub-title">Instalar os Emuladores e mudar para "Game"</div>
-            <div class="hub-sub">Baixar o emulador certo para o seu Xbox, instalar e mudar o tipo de App para Game.</div>
-            <span class="tag tag-all">Todos os pacotes</span>
-          </div>
-        </a>
+    <div id="progress-area" class="progress-wrap" style="display:none;">
+      <div class="progress-meta">
+        <span id="progress-label">Passo 1 de 8</span>
+        <span id="progress-pct">12%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Parte 2 — Colocar os jogos (escolha o do seu pacote)</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="4-xbox360-xenia.html">
-          <div class="hub-num">4</div>
-          <div class="hub-info">
-            <div class="hub-title">Jogos de Xbox 360 (Xenia)</div>
-            <div class="hub-sub">Com computador (Xbox Companion no pendrive/HD) ou direto pelo celular.</div>
-            <span class="tag">Pacote Xbox 360</span>
-          </div>
-        </a>
+    <div id="profile-chips" class="profile-chips" style="display:none;"></div>
 
-        <a class="hub-card" href="5-classicos-retroarch.html">
-          <div class="hub-num">5</div>
-          <div class="hub-info">
-            <div class="hub-title">Jogos Clássicos (RetroArch)</div>
-            <div class="hub-sub">Pacote 10 GB (Atari até PS1/N64), Análise Manual e tabela de núcleos.</div>
-            <span class="tag">Multijogos / Pacotes Retrô</span>
-          </div>
-        </a>
+    <main id="stage" class="stage-card" aria-live="polite">
+      <noscript>
+        <div class="alert alert-warn">
+          <strong>Ative o JavaScript no navegador</strong>
+          Este guia passo a passo interativo precisa do JavaScript ativado para montar o caminho exato do seu aparelho.
+        </div>
+      </noscript>
+    </main>
 
-        <a class="hub-card" href="6-ps2-xbsx2.html">
-          <div class="hub-num">6</div>
-          <div class="hub-info">
-            <div class="hub-title">Jogos de PlayStation 2 (XBSX2 + BIOS)</div>
-            <div class="hub-sub">Instalar a BIOS do PS2 e colocar os jogos para rodar no XBSX2.</div>
-            <span class="tag">Multijogos / Pacote PS2</span>
-          </div>
-        </a>
-      </div>
-    </div>
+    <div id="step-dots" class="step-dots" style="display:none;"></div>
 
-    <div class="card">
-      <h2>Quando terminar de jogar</h2>
-      <div class="hub-grid">
-        <a class="hub-card" href="7-sair-modo-dev.html">
-          <div class="hub-num">7</div>
-          <div class="hub-info">
-            <div class="hub-title">Voltar ao Xbox normal sem apagar nada</div>
-            <div class="hub-sub">Cuidado essencial ao clicar em Leave Dev Mode para não perder emuladores e jogos.</div>
-            <span class="tag tag-all">Leia antes de sair</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <p class="whatsapp-note">Travou em algum passo? Mande uma foto da tela no nosso WhatsApp dizendo o número do passo.</p>
+    <p class="whatsapp-note" id="whatsapp-note">
+      Ficou em dúvida em alguma tela? Tire uma foto e mande no nosso WhatsApp informando o número do passo acima.
+    </p>
   </div>
+
+  <script src="wizard.js"></script>
 </body>
 </html>

@@ -3,113 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Etapa 2 — Reservar espaço e abrir o Device Portal</title>
+  <meta http-equiv="refresh" content="0; url=index.html#target=2">
+  <title>Etapa 2 — Espaço e Device Portal</title>
   <link rel="stylesheet" href="style.css">
+  <script>window.location.replace("index.html#target=2");</script>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <a href="index.html">&larr; Todos os passos</a>
-      <span class="badge">Etapa 2 de 7</span>
+    <div class="stage-card">
+      <span class="stage-badge">Guia Interativo</span>
+      <h1 class="stage-title">Etapa 2 — Espaço e Device Portal</h1>
+      <p class="stage-sub">Abrindo o passo a passo guiado personalizado para o seu aparelho...</p>
+      <a class="btn" href="index.html#target=2">Abrir guia agora &rarr;</a>
     </div>
-
-    <div class="hero">
-      <h1>Reservar espaço e abrir o Device Portal</h1>
-      <p>O Device Portal é a página que conecta o seu celular ou computador ao Xbox pelo Wi-Fi para instalar os emuladores.</p>
-    </div>
-
-    <div class="card">
-      <h2>Parte A — Reservar espaço no Modo Dev (faça ANTES dos emuladores)</h2>
-      <div class="alert alert-danger">
-        <strong>Atenção: faça esta reserva agora!</strong>
-        Alterar o tamanho do <em>Dev Storage</em> depois que os emuladores já estiverem instalados <strong>apaga todos os emuladores instalados</strong>. Reserve o espaço antes de instalar qualquer app.
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <p>Na tela inicial do <strong>Dev Home</strong>, aperte o botão <strong>Menu</strong> (as três linhas) no controle.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <p>Escolha <strong>Manage dev storage</strong> e reserve o espaço necessário:</p>
-            <p>&bull; Se vai usar <strong>pendrive ou HD externo</strong> para os jogos: <strong>5 GB a 10 GB</strong> já bastam.<br>
-               &bull; Se vai colocar o <strong>pacote 10 GB de clássicos na memória interna</strong>: reserve pelo menos <strong>18 GB a 25 GB</strong>.<br>
-               &bull; Se vai colocar jogos de PS2/360 na memória interna: reserve <strong>30 GB ou mais</strong> (conforme o espaço livre do console).</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <p>Confirme e aguarde o Xbox reiniciar no Dev Home.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>Parte B — Abrir o Device Portal no celular ou computador</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <p><strong>Mesma rede Wi-Fi:</strong> confira que o celular ou computador está conectado na <strong>mesma rede</strong> que o Xbox (evite 4G/5G no celular).</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <p><strong>Ative o Acesso Remoto no Xbox:</strong> no Dev Home, vá em <strong>Remote Access Settings</strong> e marque <strong>Enable Xbox Device Portal</strong>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <p><strong>Copie o endereço da tela do Xbox:</strong> no canto inferior direito do Dev Home aparece um endereço parecido com <code>https://192.168.X.X:11443</code>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <p><strong>Digite no navegador (Chrome/Edge/Safari):</strong> digite o endereço completo com <code>https://</code> no começo e <code>:11443</code> no final.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">5</div>
-          <div class="step-body">
-            <p><strong>Pule o aviso "Sua conexão não é particular":</strong> isso é normal porque é uma página local do seu próprio Xbox. Toque em <strong>Avançado</strong> e depois em <strong>Ir para 192.168... (não seguro)</strong>.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="alert alert-ok">
-        <strong>Como saber que deu certo</strong>
-        Abre o painel azul/cinza do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Travou ou deu erro?</h2>
-      <details>
-        <summary>O endereço não abre ou fica carregando sem parar</summary>
-        <p>1) Confira se o celular não está nos dados móveis (4G/5G).<br>
-           2) Confira se o <strong>https://</strong> (com "s") e o <strong>:11443</strong> foram digitados exatamente como aparecem na tela do Xbox.<br>
-           3) Se o Xbox estiver sem Wi-Fi no Dev Mode, vá em <strong>Settings &rarr; Network</strong> dentro do Dev Home e reconecte.</p>
-      </details>
-      <details>
-        <summary>Pediu usuário e senha no Device Portal</summary>
-        <p>No Xbox, entre em <strong>Remote Access Settings &rarr; Authentication</strong>. Você pode definir um usuário e senha simples ali (ou desativar a exigência de senha na rede local).</p>
-      </details>
-    </div>
-
-    <div class="nav-footer">
-      <a class="btn btn-secondary" href="1-modo-dev.html">&larr; Etapa 1: Modo Dev</a>
-      <a class="btn" href="3-emuladores.html">Etapa 3: Emuladores &rarr;</a>
-    </div>
-
-    <p class="whatsapp-note">Se travar, mande uma foto da tela no WhatsApp dizendo "Etapa 2".</p>
   </div>
 </body>
 </html>

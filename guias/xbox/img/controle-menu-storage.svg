@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Botão Menu de três linhas no controle do Xbox e barra Manage dev storage">
+  <rect width="720" height="360" rx="16" fill="#0f1722"/>
+
+  <!-- Left: Controller diagram highlighting MENU (3 lines) -->
+  <rect x="22" y="22" width="320" height="316" rx="14" fill="#16202e" stroke="#2c3b50"/>
+  <text x="182" y="50" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">1. Aperte MENU no controle</text>
+
+  <!-- Stylized Xbox controller center -->
+  <path d="M88,165 C88,110 125,95 182,95 C239,95 276,110 276,165 L286,238 C288,258 270,270 252,260 L226,232 L138,232 L112,260 C94,270 76,258 78,238 Z" fill="#232d3b" stroke="#475569" stroke-width="2.5"/>
+  <!-- Xbox Guide button -->
+  <circle cx="182" cy="126" r="16" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+  <text x="182" y="132" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">X</text>
+  <!-- View button (dimmed) -->
+  <circle cx="152" cy="158" r="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="147" y="154" width="6" height="6" fill="none" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="151" y="157" width="6" height="6" fill="none" stroke="#64748b" stroke-width="1.2"/>
+  <!-- MENU button (HIGHLIGHTED!) -->
+  <circle cx="212" cy="158" r="19" fill="rgba(34,197,94,0.25)" stroke="#22c55e" stroke-width="3"/>
+  <circle cx="212" cy="158" r="11" fill="#16a34a"/>
+  <line x1="206" y1="154" x2="218" y2="154" stroke="#ffffff" stroke-width="2"/>
+  <line x1="206" y1="158" x2="218" y2="158" stroke="#ffffff" stroke-width="2"/>
+  <line x1="206" y1="162" x2="218" y2="162" stroke="#ffffff" stroke-width="2"/>
+  <!-- Sticks & ABXY -->
+  <circle cx="126" cy="156" r="16" fill="#111827" stroke="#475569" stroke-width="2"/>
+  <circle cx="238" cy="144" r="7" fill="#334155"/><circle cx="252" cy="158" r="7" fill="#334155"/>
+  <circle cx="238" cy="172" r="7" fill="#334155"/><circle cx="224" cy="158" r="7" fill="#334155"/>
+  <circle cx="212" cy="198" r="15" fill="#111827" stroke="#475569" stroke-width="2"/>
+
+  <!-- Callout arrow to MENU -->
+  <rect x="108" y="280" width="214" height="44" rx="10" fill="#11281d" stroke="#22c55e" stroke-width="2"/>
+  <text x="215" y="300" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Botão MENU (☰ 3 linhas)</text>
+  <text x="215" y="317" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="12">Fica à direita do botão Xbox</text>
+
+  <!-- Right: Manage dev storage slider explanation -->
+  <rect x="360" y="22" width="338" height="316" rx="14" fill="#16202e" stroke="#2c3b50"/>
+  <text x="529" y="50" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">2. Manage dev storage</text>
+  <text x="529" y="76" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Arraste a barra até o tamanho certo:</text>
+
+  <!-- Slider UI -->
+  <rect x="384" y="100" width="290" height="106" rx="12" fill="#0d131c" stroke="#334155"/>
+  <rect x="404" y="142" width="250" height="10" rx="5" fill="#334155"/>
+  <rect x="404" y="142" width="110" height="10" rx="5" fill="#22c55e"/>
+  <circle cx="514" cy="147" r="11" fill="#ffffff" stroke="#22c55e" stroke-width="4"/>
+
+  <text x="404" y="128" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Mínimo</text>
+  <text x="404" y="176" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1 GB</text>
+
+  <rect x="476" y="164" width="96" height="30" rx="8" fill="#16a34a"/>
+  <text x="524" y="184" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Modo Dev</text>
+
+  <text x="654" y="128" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Xbox normal</text>
+  <text x="654" y="176" text-anchor="end" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Restante</text>
+
+  <!-- Warning box -->
+  <rect x="384" y="222" width="290" height="98" rx="10" fill="#2b1418" stroke="#ef4444" stroke-width="2"/>
+  <text x="398" y="246" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Atenção importante:</text>
+  <text x="398" y="268" fill="#fee2e2" font-family="Segoe UI, Arial, sans-serif" font-size="13">Faça esta reserva AGORA, antes</text>
+  <text x="398" y="287" fill="#fee2e2" font-family="Segoe UI, Arial, sans-serif" font-size="13">dos emuladores. Mudar depois</text>
+  <text x="398" y="306" fill="#fee2e2" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">apaga os emuladores instalados!</text>
+</svg>

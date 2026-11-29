@@ -3,139 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Etapa 3 — Instalar Emuladores e Mudar para Game</title>
+  <meta http-equiv="refresh" content="0; url=index.html#target=5">
+  <title>Etapa 3 — Instalar Emulador e Mudar para Game</title>
   <link rel="stylesheet" href="style.css">
+  <script>window.location.replace("index.html#target=5");</script>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <a href="index.html">&larr; Todos os passos</a>
-      <span class="badge">Etapa 3 de 7</span>
+    <div class="stage-card">
+      <span class="stage-badge">Guia Interativo</span>
+      <h1 class="stage-title">Etapa 3 — Instalar Emulador e Mudar para Game</h1>
+      <p class="stage-sub">Abrindo o passo a passo guiado personalizado para o seu aparelho...</p>
+      <a class="btn" href="index.html#target=5">Abrir guia agora &rarr;</a>
     </div>
-
-    <div class="hero">
-      <h1>Instalar os Emuladores e mudar para "Game"</h1>
-      <p>Baixe apenas o emulador do pacote que você comprou, instale pelo Device Portal e faça o passo obrigatório de mudar o tipo para <strong>Game</strong>.</p>
-    </div>
-
-    <div class="card">
-      <h2>1. Baixe o emulador certo no seu celular ou PC</h2>
-      <a class="btn" href="https://drive.google.com/drive/folders/1S1pbVRdG67DFR7x4Fv3ROJgTwM_jMe5G" target="_blank" rel="noopener">Abrir pasta oficial de Emuladores (Google Drive)</a>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>O que você vai jogar</th>
-              <th>Qual arquivo baixar</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Xbox 360</strong></td>
-              <td><code>Xbox360.appx</code> (Xenia Canary) na pasta do Drive acima</td>
-            </tr>
-            <tr>
-              <td><strong>Clássicos (Atari até PS1/N64)</strong></td>
-              <td><strong>RetroArch</strong> (<code>.msixbundle</code> / <code>.appx</code>) na pasta do Drive acima</td>
-            </tr>
-            <tr>
-              <td><strong>PlayStation 2 no Xbox Series S/X</strong></td>
-              <td><strong>XBSX2</strong> padrão na pasta do Drive acima</td>
-            </tr>
-            <tr>
-              <td><strong>PlayStation 2 no Xbox One (Fat/S/X)</strong></td>
-              <td>Use a versão <strong>SSE4</strong> (botão abaixo)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <a class="btn btn-blue" href="https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle" target="_blank" rel="noopener">Baixar XBSX2 SSE4 (exclusivo Xbox One — PS2)</a>
-
-      <div class="alert alert-warn">
-        <strong>Não extraia arquivos <code>.appx</code> ou <code>.msixbundle</code>!</strong>
-        Eles já são os instaladores prontos. Só extraia se vier dentro de um <code>.zip</code> ou <code>.rar</code>.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>2. Instalar pelo Device Portal</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <p>No <strong>Device Portal</strong> (no navegador do celular ou PC), clique em <strong>My games &amp; apps</strong> e depois em <strong>Add</strong>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <p>Clique em <strong>Choose file</strong>, selecione o arquivo <code>.appx</code> ou <code>.msixbundle</code> que você baixou e clique em <strong>Next</strong>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <p>Na tela de dependências (<em>Dependencies</em>), clique direto em <strong>Start</strong> (não precisa adicionar arquivo de dependência, salvo se o arquivo trouxer uma pasta <code>Dependencies</code>).</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <p>Aguarde a barra chegar em 100% e aparecer <strong>Package successfully registered</strong>. Clique em <strong>Done</strong>.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>3. Passo obrigatório no Xbox: mudar de "App" para "Game"</h2>
-      <div class="alert alert-danger">
-        <strong>Sem isso os jogos travam ou fecham sozinhos!</strong>
-        Como "App", o Xbox libera pouca memória RAM para o emulador. Mudando para "Game", o console libera potência total.
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <p>Olhe para a TV (tela do <strong>Dev Home</strong> no Xbox). O emulador instalado aparece em <strong>My games &amp; apps</strong>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <p>Coloque o cursor em cima do emulador e aperte o botão <strong>View</strong> (o botão dos <strong>dois quadradinhos</strong> ao lado esquerdo do botão Xbox).</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <p>Escolha <strong>View details</strong> &rarr; mude <strong>App type</strong> de <code>App</code> para <strong><code>Game</code></strong>.</p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <p>Volte ao Dev Home e <strong>reinicie o console</strong> (<em>Restart console</em>) para aplicar.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="alert alert-ok">
-        <strong>Como saber que deu certo</strong>
-        Depois de reiniciar, o emulador aparece pronto em <strong>My games &amp; apps</strong> com o tipo definido como <strong>Game</strong>.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Agora escolha o guia do seu pacote:</h2>
-      <a class="btn" href="4-xbox360-xenia.html">Etapa 4: Jogos de Xbox 360 (Xenia) &rarr;</a>
-      <a class="btn btn-blue" href="5-classicos-retroarch.html">Etapa 5: Jogos Clássicos (RetroArch) &rarr;</a>
-      <a class="btn btn-secondary" href="6-ps2-xbsx2.html">Etapa 6: Jogos de PlayStation 2 (XBSX2) &rarr;</a>
-    </div>
-
-    <p class="whatsapp-note">Se travar, mande uma foto da tela no WhatsApp dizendo "Etapa 3".</p>
   </div>
 </body>
 </html>
