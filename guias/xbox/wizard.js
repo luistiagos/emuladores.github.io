@@ -10,6 +10,7 @@
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
     retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
     xbsx2Series: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-series.msixbundle",
+    xbsx2Default: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2.msixbundle",
     xbsx2One: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-one.msixbundle",
     xbsx2Avx2: "https://drive.usercontent.google.com/download?id=1Goh7uJGQPt5G2BvCpCDWVfAmAo8drF97&export=download&confirm=t",
     xbsx2Sse4: "https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle",
