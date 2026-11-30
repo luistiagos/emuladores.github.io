@@ -312,13 +312,21 @@
         },
         {
           where: deviceWhere,
-          text: "No seu <strong>" + deviceLabel + "</strong>, clique no botão azul lá em cima para abrir o site da Microsoft (<code>storedeveloper.microsoft.com</code>), entre com o <strong>mesmo e-mail e senha do seu Xbox</strong> e clique na opção <strong>Desenvolvedor individual (Livre / Grátis)</strong>.",
-          danger: "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa' (Taxa única de US$ 99). Clique sempre no quadrado da ESQUERDA (<strong>Desenvolvedor individual — Livre</strong>)!",
-          print: {
-            file: "p1-conta-individual-gratis.jpg",
-            alt: "Tela Selecione o tipo de conta com Desenvolvedor individual Livre",
-            caption: "Clique no quadrado da esquerda: <strong>Desenvolvedor individual (Livre)</strong>."
-          }
+          text: "No seu <strong>" + deviceLabel + "</strong>, clique no botão azul lá em cima para abrir o site da Microsoft (<code>storedeveloper.microsoft.com</code>), entre com o <strong>mesmo e-mail e senha do seu Xbox</strong> e clique na opção <strong>Desenvolvedor individual (Gratuito / Livre)</strong>.",
+          danger: isPc
+            ? "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa' (Taxa única de US$ 99). Clique sempre no quadrado da ESQUERDA (<strong>Desenvolvedor individual — Livre</strong>)!"
+            : "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa'! Toque sempre na opção de cima: <strong>Desenvolvedor individual (Gratuito)</strong>!",
+          print: isPc
+            ? {
+                file: "p1-conta-individual-gratis.jpg",
+                alt: "Tela Selecione o tipo de conta com Desenvolvedor individual Livre",
+                caption: "Clique no quadrado da esquerda: <strong>Desenvolvedor individual (Livre)</strong>."
+              }
+            : {
+                file: "p1-conta-individual-gratis-mobile.jpg",
+                alt: "Tela do celular em storedeveloper.microsoft.com com Desenvolvedor individual Gratuito selecionado",
+                caption: "No celular: toque na opção de cima <strong>Desenvolvedor individual (Gratuito)</strong> e depois no botão azul <strong>Continuar</strong>."
+              }
         },
         {
           where: deviceWhere,
