@@ -322,6 +322,7 @@ function _loadCardBrick(email) {
   }
 
   container.innerHTML = '';
+  _mostrarAvisoCartao('');
   const amount = getCartTotal();
 
   function _initBrick() {
@@ -331,12 +332,9 @@ function _loadCardBrick(email) {
         initialization: { amount, payer: { email } },
         callbacks: {
           onReady: () => {},
+          onBinChange: () => _mostrarAvisoCartao(''),
           onSubmit: (cardData) => _processarCartao(cardData),
-          onError: (err) => {
-            console.error('CardBrick error:', err);
-            const el = document.getElementById('cardBrickInner');
-            if (el) el.innerHTML = '<p style="color:#c00;text-align:center;padding:10px">Erro no formulário. Tente novamente.</p>';
-          }
+          onError: (err) => _tratarErroCardBrick(err)
         }
       }).then(ctrl => { _mpBricksController = ctrl; });
     } catch (e) {
@@ -355,6 +353,53 @@ function _loadCardBrick(email) {
       if (container) container.innerHTML = '<p style="color:#c00;text-align:center;padding:20px">Não foi possível carregar o formulário. Verifique sua conexão.</p>';
     };
     document.head.appendChild(script);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Erros do CardBrick. Antes, QUALQUER onError apagava o formulario e trocava a causa
+// por "Erro no formulario. Tente novamente." -- inclusive a consulta pelo BIN de um
+// cartao estrangeiro, que o Mercado Pago classifica como NAO critica. Pela tabela
+// "possible errors" do Card Payment Brick, so fields_setup_failed e critico.
+// Doc: docs/modules/pagamentos/bugs/
+// 2026-11-30-erro-do-cardbrick-apaga-o-formulario-e-esconde-a-causa-do-cartao-recusado.md
+// ---------------------------------------------------------------------------
+
+var _MOTIVO_ERRO_CARTAO = {
+  get_card_bin_payment_methods_failed: 'Não conseguimos reconhecer este cartão.',
+  get_payment_methods_failed: 'Não conseguimos consultar as formas de pagamento do cartão.',
+  get_card_issuers_failed: 'Não conseguimos identificar o banco emissor deste cartão.',
+  get_payment_installments_failed: 'Não conseguimos calcular as parcelas deste cartão.',
+  get_identification_types_failed: 'Não conseguimos carregar os tipos de documento.',
+  card_token_creation_failed: 'Não conseguimos validar os dados do cartão.',
+  missing_payment_information: 'Faltam dados do cartão para concluir o pagamento.',
+  fields_setup_failed: 'O formulário de cartão não carregou.'
+};
+var _ALTERNATIVA_CARTAO = 'Confira os dados, tente outro cartão ou feche esta janela e pague por PIX ou Mercado Pago.';
+
+function _mostrarAvisoCartao(html) {
+  const el = document.getElementById('cardModalStatus');
+  if (el) el.innerHTML = html;
+}
+
+function _tratarErroCardBrick(err) {
+  const e = err || {};
+  const type = String(e.type || '');
+  const cause = String(e.cause || '');
+  console.error('CardBrick error:', e);
+
+  const motivo = _MOTIVO_ERRO_CARTAO[cause] || 'Não conseguimos processar este cartão.';
+  const aviso = '<p style="color:#c00;text-align:center;padding:10px">' + motivo + ' ' + _ALTERNATIVA_CARTAO + '</p>';
+  // Critico = o Brick deixou de funcionar. Sem type (formato nao documentado), o
+  // formulario fica montado: o cliente ainda pode corrigir e o aviso fica embaixo.
+  const critico = type === 'critical' || cause === 'fields_setup_failed';
+  if (critico) {
+    if (_mpBricksController) { try { _mpBricksController.unmount(); } catch (_e) {} _mpBricksController = null; }
+    const el = document.getElementById('cardBrickInner');
+    if (el) el.innerHTML = aviso;
+    _mostrarAvisoCartao('');
+  } else {
+    _mostrarAvisoCartao(aviso);
   }
 }
 
