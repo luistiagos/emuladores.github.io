@@ -322,22 +322,36 @@
         },
         {
           where: deviceWhere,
-          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Gerenciar dispositivos do Xbox</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong>.",
-          note: "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no <strong>2º vídeo</strong> logo abaixo — ele mostra clique por clique!",
-          print: {
-            file: "p1-gerenciar-dispositivos-mais.jpg",
-            alt: "Tela Manage Xbox devices clicando no botão + e Enter activation code",
-            caption: "Clique no sinal de <strong>+</strong> no canto direito e depois em <strong>Enter activation code</strong>."
-          }
+          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
+          note: isPc
+            ? "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no <strong>2º vídeo</strong> logo abaixo — ele mostra clique por clique!"
+            : "💡 No celular, se o botão <strong>+</strong> ficar escondido no canto direito, toque nos 3 pontinhos (<strong>⋮</strong>) do navegador e marque <strong>Para computador</strong> — o <strong>2º vídeo</strong> abaixo mostra exatamente no celular!",
+          print: isPc
+            ? {
+                file: "p1-gerenciar-dispositivos-mais.jpg",
+                alt: "Tela Manage Xbox devices clicando no botão + e Enter activation code",
+                caption: "Clique no sinal de <strong>+</strong> no canto direito e depois em <strong>Enter activation code</strong>."
+              }
+            : {
+                file: "p1-gerenciar-dispositivos-mais-mobile.jpg",
+                alt: "Tela do celular em Consoles de desenvolvimento do Xbox clicando no + e Inserir o código de ativação",
+                caption: "No celular: entre em <strong>Consoles de desenvolvimento do Xbox</strong> → toque no <strong>+</strong> no canto direito → <strong>Inserir o código de ativação</strong>."
+              }
         },
         {
           where: deviceWhere,
-          text: "Digite o código que está aparecendo na tela da sua TV e clique no botão preto <strong>Submit</strong> (Enviar).",
-          print: {
-            file: "p1-digitar-codigo-submit.jpg",
-            alt: "Caixa Enter activation code com botão Submit",
-            caption: "Digite o código exato da sua TV e clique em <strong>Submit</strong>."
-          }
+          text: "Digite o código que está aparecendo na tela da sua TV e clique no botão preto <strong>Submit</strong> (<em>Enviar</em>).",
+          print: isPc
+            ? {
+                file: "p1-digitar-codigo-submit.jpg",
+                alt: "Caixa Enter activation code com botão Submit",
+                caption: "Digite o código exato da sua TV e clique em <strong>Submit</strong>."
+              }
+            : {
+                file: "p1-digitar-codigo-submit-mobile.jpg",
+                alt: "Caixa Insira o código de ativação com botão Enviar no celular",
+                caption: "Digite o código exato da sua TV e toque no botão preto <strong>Enviar</strong> (<em>Submit</em>)."
+              }
         },
         {
           where: "xbox",
@@ -350,10 +364,15 @@
           }
         }
       ],
-      videos: [
-        { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
-        { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
-      ],
+      videos: isPc
+        ? [
+            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
+            { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
+          ]
+        : [
+            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita (mesma opção no celular)" },
+            { src: "videos/FNmAyz2xQEs/01-digitar-codigo-ativar-celular.mp4", start: 576, end: 666, title: "Digitar o código no celular e entrar no Modo Dev" }
+          ],
       checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Modo Desenvolvedor (Dev Home)</strong> — com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita.",
       helps: [
         {
@@ -532,19 +551,20 @@
           {
             where: "phone",
             text: "Vai aparecer o aviso <strong>'Sua conexão não é particular'</strong> — <strong>é 100% normal e seguro!</strong> Toque em <strong>Avançado</strong> (ou <em>Mostrar detalhes</em>) e depois em <strong>Ir para 192.168... (não seguro)</strong>.",
+            note: "💡 Dica no Chrome do celular: toque nos 3 pontinhos (<strong>⋮</strong>) lá no topo e marque <strong>Para computador</strong> — assim o painel do Xbox aparece inteirinho na tela sem cortar os botões!",
             print: {
-              file: "p4-aviso-seguranca-navegador.jpg",
-              alt: "Tela de aviso do navegador clicando em Ir para 192.168 não seguro",
-              caption: "Toque em <strong>Avançado</strong> e depois em <strong>Ir para 192.168... (não seguro)</strong>."
+              file: "p4-aviso-seguranca-navegador-mobile.jpg",
+              alt: "Tela de aviso Sua conexão não é particular no celular tocando em Avançado e Ir para 192.168 não seguro",
+              caption: "No celular: toque em <strong>Avançado</strong> (esquerda) e depois em <strong>Ir para 192.168... (não seguro)</strong> (direita)."
             }
           },
           {
             where: "phone",
-            text: "Pronto! Vai abrir o painel do <strong>Xbox Device Portal</strong>. <strong>Deixe essa aba aberta</strong> para o próximo passo!",
+            text: "Pronto! Vai abrir o painel do <strong>Xbox Device Portal</strong> no navegador do celular. <strong>Deixe essa aba aberta</strong> para o próximo passo!",
             print: {
-              file: "p4-device-portal-aberto.jpg",
-              alt: "Painel do Xbox Device Portal aberto",
-              caption: "Quando aparecer esta tela com <strong>My games &amp; apps</strong> e o menu lateral, deu tudo certo!"
+              file: "p4-device-portal-aberto-mobile.jpg",
+              alt: "Painel do Xbox Device Portal aberto no navegador do celular",
+              caption: "Quando aparecer esta tela no celular com o botão verde <strong>Add</strong> e o menu lateral escuro, deu tudo certo!"
             }
           }
         ];
@@ -566,9 +586,13 @@
         caption: "Regra de ouro no celular: desligue o 4G/5G para o celular enxergar o Xbox."
       } : null,
       items: step4Items,
-      videos: [
-        { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
-      ],
+      videos: isPc
+        ? [
+            { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
+          ]
+        : [
+            { src: "videos/gbCBdMu9x8M/01-abrir-device-portal-celular.mp4", start: 276, end: 345, title: "Abrir o endereço do Xbox no celular e pular o aviso de segurança" }
+          ],
       checkpoint: "Abriu o painel branco e verde do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.",
       helps: [
         {
@@ -676,34 +700,56 @@
         {
           where: deviceWhere,
           text: "Volte na aba do <strong>Xbox Device Portal</strong>, clique no botão verde <strong>Add</strong> (em <em>My games &amp; apps</em>), clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>), selecione o arquivo que você acabou de baixar e clique em <strong>Next</strong>.",
-          print: {
-            file: "p5-device-portal-choose-file.jpg",
-            alt: "Modal Deploy or Install Application com Escolher arquivo e Next",
-            caption: "Clique em <strong>Add</strong> → <strong>Escolher arquivo</strong> (escolha o emulador baixado) → botão verde <strong>Next</strong>."
-          }
+          print: isPc
+            ? {
+                file: "p5-device-portal-choose-file.jpg",
+                alt: "Modal Deploy or Install Application com Escolher arquivo e Next",
+                caption: "Clique em <strong>Add</strong> → <strong>Escolher arquivo</strong> (escolha o emulador baixado) → botão verde <strong>Next</strong>."
+              }
+            : {
+                file: "p5-device-portal-choose-file-mobile.jpg",
+                alt: "Modal Deploy or Install Application no celular com Escolher arquivo e Next",
+                caption: "No celular: toque em <strong>Add</strong> → <strong>Escolher arquivo</strong> (procure na pasta <em>Downloads</em>) → botão verde <strong>Next</strong>."
+              }
         },
         {
           where: deviceWhere,
           text: "Vai aparecer a tela <em>Choose any necessary dependencies</em>. <strong>NÃO selecione nada nela</strong> — clique direto no botão verde <strong>Start</strong>!",
-          print: {
-            file: "p5-device-portal-dependencies-start.jpg",
-            alt: "Tela de Dependencies vazia com botão verde Start",
-            caption: "Deixe essa caixinha vazia mesmo e clique direto em <strong>Start</strong>."
-          }
+          print: isPc
+            ? {
+                file: "p5-device-portal-dependencies-start.jpg",
+                alt: "Tela de Dependencies vazia com botão verde Start",
+                caption: "Deixe essa caixinha vazia mesmo e clique direto em <strong>Start</strong>."
+              }
+            : {
+                file: "p5-device-portal-dependencies-start-mobile.jpg",
+                alt: "Tela Choose any necessary dependencies vazia no celular com botão verde Start",
+                caption: "No celular: deixe essa caixinha vazia mesmo e toque direto no botão verde <strong>Start</strong>."
+              }
         },
         {
           where: deviceWhere,
           text: "Aguarde a barrinha verde encher até aparecer <strong>Package Successfully Registered</strong> e clique no botão verde <strong>Done</strong>.",
-          print: {
-            file: "p5-device-portal-done.jpg",
-            alt: "Barrinha verde completa com Package Successfully Registered e botão Done",
-            caption: "Quando aparecer <strong>Package Successfully Registered</strong>, clique em <strong>Done</strong> — o emulador já está na sua TV!"
-          }
+          print: isPc
+            ? {
+                file: "p5-device-portal-done.jpg",
+                alt: "Barrinha verde completa com Package Successfully Registered e botão Done",
+                caption: "Quando aparecer <strong>Package Successfully Registered</strong>, clique em <strong>Done</strong> — o emulador já está na sua TV!"
+              }
+            : {
+                file: "p5-device-portal-done-mobile.jpg",
+                alt: "Barrinha verde completa no celular com Package Successfully Registered e botão Done",
+                caption: "Quando aparecer <strong>Package Successfully Registered</strong> no celular, toque em <strong>Done</strong> — o emulador já está na sua TV!"
+              }
         }
       ],
-      videos: [
-        { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
-      ],
+      videos: isPc
+        ? [
+            { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
+          ]
+        : [
+            { src: "videos/gbCBdMu9x8M/02-instalar-emulador-celular.mp4", start: 345, end: 390, title: "Enviando o emulador pelo celular (Add → Escolher arquivo → Start)" }
+          ],
       checkpoint: "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
       helps: step5Helps
     });
@@ -1162,11 +1208,17 @@
               where: deviceWhere,
               text: "Se tiver um pendrive/HD externo (ou adaptador OTG no celular), copie a pasta inteira extraída para o pendrive e plugue no Xbox como <strong>Mídia</strong>. Se for tentar pela memória interna, abra o <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong>.",
               note: "⚠️ Jogos extraídos de Xbox 360 têm vários arquivos e o navegador não envia pastas inteiras de uma vez — por isso o <strong>Novo Xenia com Catálogo na TV</strong> ou o <strong>PC + Pendrive/HD</strong> são muito mais recomendados!",
-              print: {
-                file: "p7-retroarch-upload-roms.jpg",
-                alt: "Tela File Explorer do Device Portal com botão Upload",
-                caption: "No menu esquerdo clique em <strong>File Explorer</strong> para acessar a pasta <code>LocalState</code> do Xenia."
-              }
+              print: isPc
+                ? {
+                    file: "p7-retroarch-upload-roms.jpg",
+                    alt: "Tela File Explorer do Device Portal com botão Upload",
+                    caption: "No menu esquerdo clique em <strong>File Explorer</strong> para acessar a pasta <code>LocalState</code> do Xenia."
+                  }
+                : {
+                    file: "p7-retroarch-upload-roms-mobile.jpg",
+                    alt: "Tela File Explorer do Device Portal no celular com botão Upload",
+                    caption: "No celular: em <strong>File Explorer</strong> acesse a pasta <code>LocalState</code> do Xenia e toque em <strong>Choose File</strong> → <strong>Upload</strong>."
+                  }
             },
             {
               where: "xbox",
@@ -1278,25 +1330,41 @@
             {
               where: deviceWhere,
               text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; clique no menu da esquerda em <strong>File Explorer</strong> &rarr; entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong>. Se não existir a pasta <code>roms</code>, clique em <strong>Create New Folder</strong> e crie com o nome <code>roms</code>.",
-              print: {
-                file: "p7-retroarch-file-explorer.jpg",
-                alt: "Device Portal File Explorer criando pasta ROMs dentro de LocalState",
-                caption: "Dentro de <code>LocalState</code> do RetroArch, crie a pasta <code>roms</code> (se não existir) e clique para entrar nela."
-              }
+              print: isPc
+                ? {
+                    file: "p7-retroarch-file-explorer.jpg",
+                    alt: "Device Portal File Explorer criando pasta ROMs dentro de LocalState",
+                    caption: "Dentro de <code>LocalState</code> do RetroArch, crie a pasta <code>roms</code> (se não existir) e clique para entrar nela."
+                  }
+                : {
+                    file: "p7-retroarch-file-explorer-mobile.jpg",
+                    alt: "Device Portal File Explorer no celular criando pasta roms dentro de LocalState",
+                    caption: "No celular: dentro de <code>LocalState</code>, toque em <strong>Create New Folder</strong>, digite <code>roms</code> e toque em <strong>OK</strong>."
+                  }
             },
             {
               where: deviceWhere,
               text: "Já dentro da pasta <code>roms</code>, clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>) e depois no botão verde <strong>Upload</strong> para enviar os jogos extraídos.",
-              print: {
-                file: "p7-retroarch-upload-roms.jpg",
-                alt: "Botão verde Upload e Escolher arquivo dentro da pasta ROMs no Device Portal",
-                caption: "Escolha os jogos extraídos e clique no botão verde <strong>Upload</strong>."
-              }
+              print: isPc
+                ? {
+                    file: "p7-retroarch-upload-roms.jpg",
+                    alt: "Botão verde Upload e Escolher arquivo dentro da pasta ROMs no Device Portal",
+                    caption: "Escolha os jogos extraídos e clique no botão verde <strong>Upload</strong>."
+                  }
+                : {
+                    file: "p7-retroarch-upload-roms-mobile.jpg",
+                    alt: "Botão verde Upload e Choose File no celular dentro da pasta roms no Device Portal",
+                    caption: "No celular: toque em <strong>Choose File</strong>, selecione o arquivo do jogo, toque no botão verde <strong>Upload</strong> e aguarde o visto verde!"
+                  }
             }
           ],
-          videos: [
-            { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
-          ],
+          videos: isPc
+            ? [
+                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
+              ]
+            : [
+                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Subindo jogos pela memória interna pelo celular (File Explorer)" }
+              ],
           dangerBox: {
             title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
             body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro é um limite do navegador em alguns Xbox One.<br><br>" +
@@ -1433,7 +1501,14 @@
           },
           {
             where: isUsb ? "usb" : deviceWhere,
-            text: biosDest
+            text: biosDest,
+            print: (!isUsb && !isPc)
+              ? {
+                  file: "p7-retroarch-file-explorer-mobile.jpg",
+                  alt: "Criando pasta no File Explorer do Device Portal pelo celular",
+                  caption: "No celular: dentro de <code>LocalState</code> do XBSX2, toque em <strong>Create New Folder</strong> para criar a pasta <code>bios</code> (se ainda não existir) e envie os 5 arquivos."
+                }
+              : null
           },
           {
             where: "xbox",
@@ -1505,7 +1580,14 @@
           },
           {
             where: isUsb ? "usb" : deviceWhere,
-            text: ps2Copy
+            text: ps2Copy,
+            print: (!isUsb && !isPc)
+              ? {
+                  file: "p7-retroarch-upload-roms-mobile.jpg",
+                  alt: "Enviando jogo de PS2 pelo File Explorer do Device Portal no celular",
+                  caption: "No celular: entre em <strong>File Explorer</strong> → <code>LocalAppData</code> → pasta do <strong>XBSX2</strong> → <code>LocalState</code>, crie a pasta e envie o <code>.iso</code> / <code>.chd</code> tocando em <strong>Upload</strong>."
+                }
+              : null
           },
           {
             where: "xbox",
@@ -1535,9 +1617,14 @@
             }
           }
         ],
-        videos: [
-          { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
-        ],
+        videos: (!isUsb && !isPc)
+          ? [
+              { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Enviando jogo de PS2 pelo celular via File Explorer" },
+              { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+            ]
+          : [
+              { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+            ],
         checkpoint: "Os jogos de PS2 apareceram na tela inicial do XBSX2 e já abrem normalmente!",
         helps: [
           {
