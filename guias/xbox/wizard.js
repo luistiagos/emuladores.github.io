@@ -6,6 +6,7 @@
   // =========================================================================
   var URLS = {
     storeDeveloper: "https://storedeveloper.microsoft.com",
+    xeniaUwp: "https://huggingface.co/datasets/luisluis123/versions/resolve/main/Xenia-UWP/xenia-uwp-1.1.5.0.msixbundle",
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
     retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
     xbsx2Avx2: "https://drive.usercontent.google.com/download?id=1Goh7uJGQPt5G2BvCpCDWVfAmAo8drF97&export=download&confirm=t",
@@ -22,12 +23,13 @@
 
   // Estado do assistente (branch unico)
   var state = {
-    console: null, // "series" | "one"
-    jogo: null,    // "retroarch" | "xenia" | "ps2"
-    pc: null,      // "sim" | "nao"
-    usb: null,     // "sim" | "nao"
-    passo: 0,      // 1..N quando em execucao; 0 = nas perguntas iniciais
-    target: 0      // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
+    console: null,     // "series" | "one"
+    jogo: null,        // "retroarch" | "xenia" | "ps2"
+    pc: null,          // "sim" | "nao"
+    usb: null,         // "sim" | "nao"
+    xeniaModo: "app",  // "app" (principal: novo Xenia com catalogo) | "fallback" (Companion/portal)
+    passo: 0,          // 1..N quando em execucao; 0 = nas perguntas iniciais
+    target: 0          // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
   };
 
   // =========================================================================
@@ -42,6 +44,7 @@
     var j = params.get("jogo");
     var pc = params.get("pc");
     var usb = params.get("usb");
+    var modo = params.get("modo");
     var p = parseInt(params.get("passo") || "0", 10);
     var t = parseInt(params.get("target") || "0", 10);
 
@@ -52,6 +55,7 @@
       if (pc === "nao") state.usb = "nao";
     }
     if (usb === "sim" || usb === "nao") state.usb = usb;
+    if (modo === "app" || modo === "fallback") state.xeniaModo = modo;
     if (!isNaN(p) && p > 0) state.passo = p;
     if (!isNaN(t) && t > 0) state.target = t;
   }
@@ -62,6 +66,7 @@
     if (state.jogo) params.set("jogo", state.jogo);
     if (state.pc) params.set("pc", state.pc);
     if (state.usb && state.pc === "sim") params.set("usb", state.usb);
+    if (state.jogo === "xenia" && state.xeniaModo === "fallback") params.set("modo", "fallback");
     if (state.passo > 0) params.set("passo", String(state.passo));
     var h = params.toString();
     var target = h ? "#" + h : "";
@@ -377,7 +382,9 @@
       ? "<strong>5 GB a 10 GB</strong> (como os jogos vão ficar no seu pendrive/HD externo, não precisa reservar muito espaço interno)."
       : (jogo === "retroarch"
         ? "pelo menos <strong>20 GB</strong> (mínimo obrigatório de <strong>18 GB</strong> para o pacote de 10 GB extrair na memória interna)."
-        : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console para guardar os jogos na memória interna).");
+        : (jogo === "xenia"
+          ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, e você pode excluir jogos dentro do próprio Xenia depois sem perder seus saves!)."
+          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console para guardar os jogos na memória interna)."));
 
     var storageHelps = [
       {
@@ -388,7 +395,10 @@
         q: "A barra do Manage dev storage ficou travada em 5 GB (ou não deixa aumentar)",
         a: isUsb
           ? "<p><strong>Sem problema!</strong> Como você vai colocar os jogos no <strong>pendrive ou HD externo</strong>, <strong>5 GB já bastam perfeitamente</strong> para instalar os emuladores — pode salvar com 5 GB mesmo e seguir para o próximo passo.</p>"
-          : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal:</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com o espaço que ele deixar (ex.: 5 GB ou 12 GB):</strong> use um <strong>pendrive/HD externo</strong> para os jogos ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>"
+          : (jogo === "xenia"
+            ? "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (e cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o Xenia).<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam para o Xenia!" +
+              (isPc ? "</p>" + renderActions([{ label: "Mudar para caminho com Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 2 } }]) : "</p>")
+            : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal:</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com o espaço que ele deixar (ex.: 5 GB ou 12 GB):</strong> use um <strong>pendrive/HD externo</strong> para os jogos ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>")
       }
     ];
 
@@ -579,13 +589,22 @@
     // -----------------------------------------------------------------------
     // PASSO 5 — Baixar e instalar o emulador EXATO do ramo dele
     // -----------------------------------------------------------------------
+    var isXeniaFallback = (jogo === "xenia" && state.xeniaModo === "fallback");
     var emuName, emuFileDesc, emuActions;
     if (jogo === "xenia") {
-      emuName = "Xenia Canary (Xbox 360)";
-      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
-      emuActions = [
-        { label: "Baixar Xenia Canary (Xbox360.appx) — download direto", href: URLS.xeniaAppx }
-      ];
+      if (!isXeniaFallback) {
+        emuName = "Xenia (Xbox 360 com Catálogo Integrado)";
+        emuFileDesc = "Clique no botão verde acima para baixar direto o novo aplicativo <code>xenia-uwp-1.1.5.0.msixbundle</code> (~7,5 MB) no seu " + deviceLabel + ". Ele já vem com <strong>mais de 3.200 jogos de Xbox 360</strong> para baixar direto pela TV usando só o controle!";
+        emuActions = [
+          { label: "Baixar Novo Xenia com Catálogo Integrado (xenia-uwp-1.1.5.0.msixbundle)", href: URLS.xeniaUwp }
+        ];
+      } else {
+        emuName = "Xenia Canary Clássico (Modo Alternativo)";
+        emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo clássico <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
+        emuActions = [
+          { label: "Baixar Xenia Clássico (Xbox360.appx) — modo alternativo", href: URLS.xeniaAppx }
+        ];
+      }
     } else if (jogo === "retroarch") {
       emuName = "RetroArch (Jogos Clássicos)";
       emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>Retroarch.msixbundle</code> (~465 MB) no seu " + deviceLabel + ".";
@@ -604,6 +623,38 @@
       emuActions = [
         { label: "Baixar XBSX2 para Xbox Series (XBSX2.AVX2.msix) — download direto", href: URLS.xbsx2Avx2 }
       ];
+    }
+
+    var step5Helps = [
+      {
+        q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
+        a: (jogo === "xenia" && !isXeniaFallback)
+          ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão antiga do Xenia instalada</strong> (e o console bloqueia instalar por cima).<br>1) Se você tinha o Xenia antigo (sem catálogo integrado), <strong>desinstale a versão anterior primeiro</strong>: na TV, selecione o Xenia em <em>Games and apps</em> e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong> (ou remova em <em>Installed apps</em> no Device Portal).<br>2) Depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp-1.1.5.0.msixbundle</code>!<br><em>(Se você já tinha acabado de instalar o novo Xenia com catálogo, não precisa instalar de novo — avance direto para o Passo 6.)</em></p>"
+          : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
+      },
+      {
+        q: "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado",
+        a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
+      },
+      {
+        q: "A tela pediu 'Choose any necessary dependencies' — o que eu coloco?",
+        a: "<p><strong>Nada!</strong> O emulador é um arquivo único. Clique direto no botão verde <strong>Start</strong> (print do item 3).</p>"
+      }
+    ];
+    if (jogo === "xenia") {
+      if (!isXeniaFallback) {
+        step5Helps.push({
+          q: "Não consegui instalar o novo Xenia com Catálogo (usar versão clássica alternativa)",
+          a: "<p>Se por algum motivo o arquivo <code>xenia-uwp-1.1.5.0.msixbundle</code> não instalar no seu console, você pode usar a versão clássica (<code>Xbox360.appx</code>) baixando os jogos pelo PC ou portal:</p>" +
+            renderActions([{ label: "Mudar para Xenia Clássico (modo alternativo)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
+        });
+      } else {
+        step5Helps.push({
+          q: "Quero voltar para o Novo Xenia com Catálogo Integrado (mais fácil)",
+          a: "<p>O novo Xenia permite baixar os jogos de Xbox 360 direto pela TV usando o controle:</p>" +
+            renderActions([{ label: "Voltar para o Novo Xenia com Catálogo", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+        });
+      }
     }
 
     steps.push({
@@ -654,20 +705,7 @@
         { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
       ],
       checkpoint: "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
-      helps: [
-        {
-          q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
-          a: "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
-        },
-        {
-          q: "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado",
-          a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
-        },
-        {
-          q: "A tela pediu 'Choose any necessary dependencies' — o que eu coloco?",
-          a: "<p><strong>Nada!</strong> O emulador é um arquivo único. Clique direto no botão verde <strong>Start</strong> (print do item 3).</p>"
-        }
-      ]
+      helps: step5Helps
     });
 
     // -----------------------------------------------------------------------
@@ -731,12 +769,191 @@
     // PASSOS DE JOGOS — 100% EXCLUSIVOS DO RAMO ESCOLHIDO!
     // -----------------------------------------------------------------------
     if (jogo === "xenia") {
-      if (isPc && isUsb) {
-        // RAMO: XENIA + PC + PENDRIVE/HD (Xbox 360 Companion com prints reais!)
+      if (!isXeniaFallback) {
+        // ===================================================================
+        // CAMINHO PRINCIPAL — Novo Xenia com Catalogo Integrado na TV!
+        // ===================================================================
+        if (isPc && isUsb) {
+          // Preparacao unica do pendrive/HD para o novo Xenia salvar nele
+          steps.push({
+            badge: "Pendrive / HD · Preparação Única",
+            title: "Prepare o pendrive/HD 1 vez no PC para o Xenia salvar os jogos nele",
+            sub: "Você só faz isso uma única vez! Depois de plugar o pendrive/HD no Xbox, o novo Xenia baixa e salva os jogos direto no seu pendrive/HD pela TV.",
+            actions: [
+              { label: "Baixar Xbox 360 Companion (prepara o pendrive automaticamente)", href: URLS.xboxCompanion }
+            ],
+            visual: {
+              file: "usb-midia-nao-formatar.svg",
+              alt: "Escolha Usar para Mídia e nunca Formatar para jogos e apps",
+              caption: "Ao plugar o pendrive/HD no Xbox, escolha sempre Mídia (Media) ou aperte B — nunca Formatar!"
+            },
+            items: [
+              {
+                where: "pc",
+                text: "Clique no botão verde acima para baixar e abrir o <strong>Xbox 360 Companion</strong>. Na tela inicial, clique no card da direita <strong>Preparar Pendrive / HD</strong>.",
+                note: "💡 Se aparecer uma tela azul dizendo <strong>'O Windows protegeu o computador'</strong>, é normal: clique em <strong>Mais informações</strong> &rarr; <strong>Executar assim mesmo</strong>.",
+                print: {
+                  file: "xc-01-tela-inicial.jpg",
+                  alt: "Tela inicial do Xbox 360 Companion mostrando Preparar Pendrive / HD à direita",
+                  caption: "Na tela inicial, clique no card da direita: <strong>Preparar Pendrive / HD</strong>."
+                }
+              },
+              {
+                where: "pc",
+                text: "Na tela <strong>'Qual é o seu videogame Xbox?'</strong>, clique no card azul da <strong>DIREITA</strong>: <strong>Se quer para Xbox One ou Xbox Series — clique aqui</strong>.",
+                danger: "<strong>⚠️ CUIDADO:</strong> NÃO clique no card da esquerda (Xbox 360 · FAT32)! Para Xbox One / Series clique sempre no card da <strong>DIREITA (azul)</strong>.",
+                print: {
+                  file: "xc-02-escolher-xbox-one-series.jpg",
+                  alt: "Tela escolhendo Xbox One ou Xbox Series à direita no Xbox 360 Companion",
+                  caption: "Clique no card da direita: <strong>Continuar para Xbox One / Series</strong>."
+                }
+              },
+              {
+                where: "usb",
+                text: "Plugue seu pendrive ou HD externo (32 GB ou mais recomendado) no PC, clique em <strong>Formatar e preparar para Xbox One / Series</strong> e aguarde aparecer <strong>Dispositivo pronto para o Xenia!</strong> (se o Windows pedir permissão, clique em <em>Sim</em>). Depois <strong>ejete o pendrive com segurança</strong> do PC.",
+                note: "💡 A formatação apaga o que havia antes no pendrive e libera automaticamente as permissões de gravação para o Xbox.",
+                prints: [
+                  {
+                    file: "xc-03-preparar-pendrive.jpg",
+                    alt: "Tela preparando pendrive/HD para Xbox One / Series",
+                    caption: "Escolha seu pendrive/HD e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>."
+                  },
+                  {
+                    file: "xc-05-dispositivo-pronto.jpg",
+                    alt: "Tela Dispositivo pronto para o Xenia",
+                    caption: "Quando aparecer <strong>Dispositivo pronto para o Xenia!</strong>, você já pode ejetar o pendrive do PC e plugar no Xbox!"
+                  }
+                ]
+              },
+              {
+                where: "usb",
+                text: "Plugue o pendrive/HD na porta USB do Xbox (no Modo Dev). Se o videogame perguntar como usar o dispositivo, escolha <strong>Usar para Mídia</strong> (<em>Media</em>) ou aperte <strong>B</strong>.",
+                danger: "<strong>⚠️ NUNCA clique em 'Formatar dispositivo de armazenamento'</strong> no Xbox — isso desfaz a preparação!"
+              },
+              {
+                where: "xbox",
+                text: "Abra o <strong>Xenia Canary</strong> em <em>Games and apps</em> na TV, aperte <strong>RB</strong> no controle até a aba <strong>Configuracoes</strong> e confira em <strong>Pasta atual de downloads</strong> se já aparece a letra do seu pendrive/HD (ex.: <code>D:\\Xenia\\Games</code> ou <code>E:\\Xenia\\Games</code>). Se ainda mostrar a memória interna, clique no botão <strong>Escolher Pasta no Pendrive / HD Externo USB</strong> e selecione uma pasta do seu pendrive!"
+              }
+            ],
+            checkpoint: "O pendrive/HD está plugado como <strong>Mídia</strong> no Xbox e aparece na aba <strong>Configuracoes</strong> do Xenia com espaço livre disponível.",
+            helps: [
+              {
+                q: "Apareceu 'Aviso de Permissao' ao escolher a pasta do pendrive no Xenia",
+                a: "<p>O pendrive precisa estar em <strong>NTFS</strong> com permissão liberada para o Xbox. Repita a preparação pelo <strong>Xbox 360 Companion</strong> (escolhendo o card azul <em>Xbox One / Series</em>) ou use a ferramenta alternativa <strong>XboxMediaUSB v2.2</strong> no PC:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta alternativa XboxMediaUSB v2.2</a></p>"
+              },
+              {
+                q: "Prefiro baixar os jogos no PC pelo Xbox 360 Companion em vez de baixar pela TV",
+                a: "<p>Sem problema! Você pode baixar os jogos pelo PC no <strong>Xbox 360 Companion</strong> e abrir no Xenia:</p>" +
+                  renderActions([{ label: "Mudar para método alternativo (Xbox 360 Companion no PC)", style: "btn-blue", switchBranch: { xeniaModo: "fallback", passo: 7 } }])
+              }
+            ]
+          });
+        }
+
+        // Passo principal: Baixar e jogar direto na TV pelo Catalogo do Novo Xenia (6 prints reais!)
+        var xeniaAppHelps = [
+          {
+            q: "Apareceu aviso de 'Espaço insuficiente' ao tentar baixar um jogo",
+            a: "<p>Cada jogo de Xbox 360 ocupa em média <strong>5 GB a 8 GB</strong>.<br>1) Vá na aba <strong>Salvos</strong>, coloque a seleção em cima de um jogo que já jogou, aperte <strong>X</strong> (ou <strong>Start ☰</strong>) e clique em <strong>Excluir Jogo para Liberar Espaco</strong> — <strong>seus saves e conquistas continuam intactos!</strong><br>2) Você também pode conferir quanto espaço livre existe na aba <strong>Configuracoes</strong> (em <em>Espaco livre disponivel</em>)." +
+              (!isUsb && isPc
+                ? "<br>3) Quer guardar muitos jogos sem depender do espaço interno? Use um pendrive ou HD externo:</p>" +
+                  renderActions([{ label: "Ver como salvar no Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 7 } }])
+                : "</p>")
+          },
+          {
+            q: "Um jogo específico travou, fechou sozinho ou ficou lento",
+            a: "<p>1) Confirme no Passo 6 se você <strong>entrou com sua conta Xbox</strong> (<em>Test accounts</em>), mudou o <strong>Xenia Canary</strong> para <strong><code>Game</code></strong> e clicou em <strong>Restart console</strong>.<br>2) Alguns jogos específicos de Xbox 360 têm limitação natural de emulação (especialmente no Xbox One). Teste outro título do catálogo para confirmar que o emulador está funcionando normalmente.</p>"
+          },
+          {
+            q: "Deu erro no download ou pediu conta do Internet Archive na aba Fila",
+            a: "<p>O novo Xenia faz login automático no catálogo online.<br>1) Confirme que o Xbox está conectado à internet (Wi-Fi ou cabo) e clique em <strong>Tentar Novamente</strong> na aba <strong>Fila</strong>.<br>2) Se o catálogo online continuar falhando, você pode usar o <strong>método alternativo (fallback)</strong> logo abaixo para baixar os jogos por fora!</p>"
+          },
+          {
+            q: "Não consegui baixar pelo catálogo dentro do Xenia (usar método alternativo)",
+            a: "<p>Se por qualquer motivo o catálogo dentro do aplicativo não funcionar no seu console, toque no botão abaixo para usar o <strong>método alternativo</strong> (" + (isPc ? "Xbox 360 Companion + Pendrive/HD ou Portal de Jogos da loja" : "Portal de Jogos da loja pelo navegador") + "):</p>" +
+              renderActions([{ label: "Ir para o método alternativo (fallback)", style: "btn-blue", switchBranch: { xeniaModo: "fallback", passo: 7 } }])
+          },
+          {
+            q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
+            a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
+          }
+        ];
+
         steps.push({
-          badge: "Jogos Xbox 360 · PC + Pendrive/HD",
+          badge: "Baixar e Jogar na TV · Novo Xenia",
+          title: "Escolha e baixe seus jogos direto na TV pelo Catálogo",
+          sub: "Agora você não precisa mais do " + deviceLabel + "! Pegue o controle do Xbox, escolha seus jogos de Xbox 360 pela capa e jogue direto na TV. Toque em qualquer foto para ampliar:",
+          items: [
+            {
+              where: "xbox",
+              text: "Na TV, abra o <strong>Xenia Canary</strong> em <em>Games and apps</em>. Ele já abre na aba <strong>Catalogo</strong> com mais de <strong>3.200 jogos de Xbox 360</strong>! Navegue pelas capas com o controle, aperte <strong>Y</strong> para buscar um jogo pelo nome ou clique em <strong>PT-BR</strong> para filtrar jogos em português.",
+              note: "💡 Controles na tela: <strong>LB / RB</strong> trocam de aba (<em>Catalogo</em>, <em>Salvos</em>, <em>Fila</em>, <em>Configuracoes</em>) · <strong>A</strong> confirma · <strong>B</strong> volta.",
+              print: {
+                file: "xenia-app-01-catalogo.jpg",
+                alt: "Tela da aba Catalogo do novo Xenia com capas dos jogos, botão (Y) Buscar e filtro PT-BR",
+                caption: "Aba <strong>Catalogo</strong>: aperte <strong>Y</strong> para pesquisar pelo nome ou clique em <strong>PT-BR</strong> para ver jogos em português."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Coloque a seleção em cima da capa do jogo que você quer e aperte <strong>A</strong>. Na janela <strong>Detalhes do Jogo</strong>, confira a versão selecionada e aperte <strong>A</strong> no botão verde <strong>Adicionar a Fila</strong>.",
+              note: "💡 Em jogos de mais de 1 disco (ex.: GTA V), o botão aparece como <strong>Baixar Todos os Discos (Fila)</strong> — clique nele que o Xenia baixa e instala todos os discos sozinho na ordem certa!",
+              print: {
+                file: "xenia-app-02-detalhes-versao.jpg",
+                alt: "Modal Detalhes do Jogo mostrando a lista de versões e o botão verde Adicionar a Fila",
+                caption: "Selecione a versão desejada e aperte <strong>A</strong> no botão verde <strong>Adicionar a Fila</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Vai aparecer a confirmação <strong>Adicionado a fila!</strong>. Aperte <strong>A</strong> em <strong>Ir para a Fila</strong> para ver o andamento do download (ou clique em <em>Entendi</em> se quiser escolher mais jogos antes).",
+              print: {
+                file: "xenia-app-03-adicionado-fila.jpg",
+                alt: "Confirmação Adicionado a fila com botão verde Ir para a Fila",
+                caption: "Aperte <strong>A</strong> em <strong>Ir para a Fila</strong> para acompanhar o download."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Na aba <strong>Fila</strong>, aguarde a barrinha chegar a <strong>100% (Pronto)</strong>. O Xenia baixa e descompacta o jogo automaticamente para você!",
+              note: "⏳ Deixe o Xenia aberto na tela enquanto baixa — se você abrir outro jogo ou sair do aplicativo, o download pausa sozinho e só continua quando voltar.",
+              print: {
+                file: "xenia-app-04-fila-download.jpg",
+                alt: "Aba Fila mostrando barra de progresso do download e descompactação automática",
+                caption: "Aguarde chegar em 100% na aba <strong>Fila</strong> — você pode Pausar ou Cancelar quando quiser."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Quando terminar, aperte <strong>LB</strong> no controle para ir para a aba <strong>Salvos</strong>. Selecione a capa do jogo baixado e aperte <strong>A</strong> para começar a jogar!",
+              note: "💡 Da próxima vez que abrir o Xenia, ele já entra direto na aba <strong>Salvos</strong> mostrando todos os seus jogos prontos.",
+              print: {
+                file: "xenia-app-05-salvos-jogar.jpg",
+                alt: "Aba Salvos mostrando o jogo baixado pronto para apertar A e jogar",
+                caption: "Na aba <strong>Salvos</strong>, coloque a seleção no jogo e aperte <strong>A</strong> para jogar!"
+              }
+            },
+            {
+              where: "xbox",
+              text: "<strong>Dica para liberar espaço quando precisar:</strong> na aba <strong>Salvos</strong>, coloque a seleção sobre um jogo e aperte <strong>X</strong> (ou <strong>Start ☰</strong>). Escolha o botão vermelho <strong>Excluir Jogo para Liberar Espaco</strong> — <strong>seus saves e conquistas continuam guardados</strong>!",
+              print: {
+                file: "xenia-app-06-opcoes-excluir.jpg",
+                alt: "Modal Opcoes do Jogo com Jogar Agora e Excluir Jogo para Liberar Espaco",
+                caption: "Aperte <strong>X</strong> ou <strong>Start (☰)</strong> em cima de um jogo em <em>Salvos</em> para abrir as opções ou excluir sem perder seus saves."
+              }
+            }
+          ],
+          checkpoint: "O jogo terminou de baixar na aba <strong>Fila</strong>, apareceu em <strong>Salvos</strong> e abriu na TV ao apertar <strong>A</strong>!",
+          helps: xeniaAppHelps
+        });
+      } else if (isPc && isUsb) {
+        // ===================================================================
+        // FALLBACK 1: XENIA + PC + PENDRIVE/HD (Xbox 360 Companion com prints reais!)
+        // ===================================================================
+        steps.push({
+          badge: "Método Alternativo · PC + Pendrive/HD",
           title: "Prepare o pendrive e baixe jogos pelo Xbox 360 Companion",
-          sub: "O programa Xbox 360 Companion faz TUDO automaticamente para você: prepara o pendrive/HD no formato certo do Xbox (NTFS), libera o acesso do console e baixa os jogos já prontos para jogar!",
+          sub: "Método alternativo pelo computador: o programa Xbox 360 Companion prepara o pendrive/HD no formato certo do Xbox (NTFS), libera o acesso do console e baixa os jogos prontos para jogar!",
           actions: [
             { label: "Baixar Xbox 360 Companion (Windows)", href: URLS.xboxCompanion }
           ],
@@ -830,6 +1047,11 @@
           checkpoint: "Os jogos terminaram de baixar (100% na Fila) para o pendrive/HD e você ejetou o pendrive/HD com segurança do PC.",
           helps: [
             {
+              q: "Quero voltar para o método principal (baixar direto na TV pelo Novo Xenia)",
+              a: "<p>Pelo novo Xenia com catálogo integrado você baixa e joga direto na TV usando o controle:</p>" +
+                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+            },
+            {
               q: "Já preparei esse pendrive antes e apareceu 'Pendrive/HD preparado encontrado!'",
               a: "<p>Ótimo! Isso significa que o programa já reconheceu seu pendrive pronto para o Xbox One / Series. Não precisa formatar de novo — basta clicar em <strong>Ir para o catálogo de jogos (Xbox One / Series)</strong>!</p>",
               print: {
@@ -854,7 +1076,7 @@
         });
 
         steps.push({
-          badge: "Abrir no Xenia",
+          badge: "Abrir no Xenia · Método Alternativo",
           title: "Plugue o pendrive/HD no Xbox e abra o jogo no Xenia",
           sub: "Atenção máxima na hora de plugar o USB no Xbox para não formatar e apagar seus jogos!",
           visual: {
@@ -870,7 +1092,7 @@
             },
             {
               where: "xbox",
-              text: "Abra o <strong>Xenia Canary</strong> em <em>Games and apps</em>, aperte para abrir a pasta de jogos e escolha a unidade do seu pendrive/HD (geralmente <code>E:</code> ou <code>D:</code>).",
+              text: "Abra o <strong>Xenia Canary</strong> em <em>Games and apps</em>.<br>• <strong>Se você instalou o Novo Xenia (com abas Catalogo / Salvos):</strong> vá na aba <strong>Salvos</strong> e clique em <strong>Atualizar Lista</strong> ou em <strong>Abrir Arquivo Manualmente...</strong> (e se quiser que apareça sempre automático, adicione a pasta do pendrive na aba <em>Configuracoes</em>).<br>• <strong>Se você instalou o Xenia clássico (<code>Xbox360.appx</code>):</strong> abra a pasta de jogos e escolha a unidade do seu pendrive/HD (geralmente <code>E:</code> ou <code>D:</code>).",
               print: {
                 file: "p8-xenia-escolher-usb.jpg",
                 alt: "Tela do Xenia escolhendo a pasta no pendrive E:",
@@ -904,19 +1126,26 @@
             {
               q: "O Xenia não enxergou a pasta ou deu erro de permissão no pendrive/HD",
               a: "<p>O Xbox 360 Companion já prepara tudo. Só se o Xenia ainda não conseguir ler o pendrive, abra o Companion de novo e use a opção de corrigir permissões (ou use a ferramenta alternativa <strong>XboxMediaUSB v2.2</strong> no PC):</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta alternativa XboxMediaUSB v2.2</a></p>"
+            },
+            {
+              q: "Preciso baixar a versão clássica do Xenia (Xbox360.appx)",
+              a: "<p>Se precisar substituir pelo instalador clássico (<code>Xbox360.appx</code>), volte para o Passo 5 do modo alternativo:</p>" +
+                renderActions([{ label: "Ir para o Passo 5 (Xenia clássico)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
             }
           ]
         });
       } else {
-        // RAMO: XENIA SEM PENDRIVE (PC memoria interna OU Celular)
+        // ===================================================================
+        // FALLBACK 2: XENIA SEM PENDRIVE (PC memoria interna OU Celular)
+        // ===================================================================
         var extractTool = isPc
           ? "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). Clique com o botão direito em cima dele no Windows &rarr; <strong>Extrair tudo</strong> (para abrir a pasta do jogo) até encontrar o arquivo chamado <code>default.xex</code>."
           : "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). No <strong>Android</strong>, abra o app gratuito <strong>ZArchiver</strong> (da Play Store), toque no arquivo e escolha <strong>Extrair aqui</strong>. No <strong>iPhone</strong>, abra o app <strong>Arquivos</strong> e toque no arquivo <code>.zip</code> para extrair até ver a pasta com <code>default.xex</code>.";
 
         steps.push({
-          badge: "Jogos Xbox 360 · Memória Interna",
-          title: "Baixe o jogo, extraia e envie pelo navegador",
-          sub: "Como você vai usar a memória interna do Xbox, vamos baixar o jogo no nosso portal e enviar pela página do Xbox (Device Portal).",
+          badge: "Método Alternativo · Portal de Jogos",
+          title: "Baixe o jogo pelo portal, extraia e abra no Xenia",
+          sub: "Método alternativo caso o catálogo dentro do novo Xenia não funcione: você baixa o jogo pelo portal da loja e passa para o Xbox (preferencialmente com pendrive/HD, ou pelo navegador).",
           actions: [
             { label: "Abrir portal de jogos Xbox 360 da loja", href: URLS.acesso }
           ],
@@ -931,16 +1160,17 @@
             },
             {
               where: deviceWhere,
-              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; menu da esquerda <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong> e envie a pasta do jogo usando o botão <strong>Choose file / Upload</strong>.",
+              text: "Se tiver um pendrive/HD externo (ou adaptador OTG no celular), copie a pasta inteira extraída para o pendrive e plugue no Xbox como <strong>Mídia</strong>. Se for tentar pela memória interna, abra o <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong>.",
+              note: "⚠️ Jogos extraídos de Xbox 360 têm vários arquivos e o navegador não envia pastas inteiras de uma vez — por isso o <strong>Novo Xenia com Catálogo na TV</strong> ou o <strong>PC + Pendrive/HD</strong> são muito mais recomendados!",
               print: {
                 file: "p7-retroarch-upload-roms.jpg",
                 alt: "Tela File Explorer do Device Portal com botão Upload",
-                caption: "No menu esquerdo clique em <strong>File Explorer</strong>, navegue até <code>LocalState</code> do Xenia e clique em <strong>Upload</strong>."
+                caption: "No menu esquerdo clique em <strong>File Explorer</strong> para acessar a pasta <code>LocalState</code> do Xenia."
               }
             },
             {
               where: "xbox",
-              text: "No Xbox, abra o <strong>Xenia</strong>, entre na pasta enviada e selecione o arquivo <strong><code>default.xex</code></strong> (ou escolha o jogo na lista).",
+              text: "No Xbox, abra o <strong>Xenia</strong>, entre na pasta do jogo (em <em>Salvos &rarr; Abrir Arquivo Manualmente</em> no Novo Xenia, ou direto na pasta do Xenia clássico) e selecione o arquivo <strong><code>default.xex</code></strong> (ou o jogo na lista).",
               print: {
                 file: "p8-xenia-lista-jogos.jpg",
                 alt: "Lista de jogos no Xenia pronta para jogar",
@@ -954,13 +1184,18 @@
           checkpoint: "O jogo abriu no Xenia! (Se um jogo específico travar, teste outro título para confirmar o emulador.)",
           helps: [
             {
+              q: "Quero voltar para o método principal (Catálogo direto na TV — muito mais fácil!)",
+              a: "<p>Com o novo Xenia você não precisa extrair nem subir arquivos pelo navegador — baixa tudo direto na TV pelo controle:</p>" +
+                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+            },
+            {
               q: "O link do jogo não abriu no portal (lista reserva)",
               a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva Xbox 360</a></p>"
             },
             {
-              q: "Consegui um PC + pendrive/HD e quero ir pelo caminho mais fácil",
-              a: "<p>Toque no botão abaixo para trocar direto para o caminho com <strong>Xbox 360 Companion + Pendrive/HD</strong> (muito mais rápido e automático):</p>" +
-                 renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } }])
+              q: "Consegui um PC + pendrive/HD e quero ir pelo Xbox 360 Companion",
+              a: "<p>Toque no botão abaixo para trocar para o caminho com <strong>Xbox 360 Companion + Pendrive/HD</strong>:</p>" +
+                 renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", xeniaModo: "fallback", passo: 7 } }])
             },
             {
               q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
@@ -1411,7 +1646,7 @@
           {
             value: "xenia",
             title: "Jogos de Xbox 360",
-            desc: "Pacote de jogos do Xbox 360 rodando no seu Xbox One/Series (emulador Xenia).",
+            desc: "Mais de 3.200 jogos de Xbox 360 para baixar e jogar direto na TV pelo novo Xenia com Catálogo Integrado.",
             recommended: false
           },
           {
@@ -1427,6 +1662,32 @@
     }
 
     if (!state.pc) {
+      if (state.jogo === "xenia") {
+        return {
+          key: "pc",
+          stepLabel: "Pergunta 3 de 4",
+          pct: 55,
+          title: "Você tem um computador ou notebook com Windows?",
+          sub: "Para o novo Xenia de Xbox 360, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (7,5 MB) — depois você baixa todos os jogos direto na TV pelo controle!",
+          choices: [
+            {
+              value: "sim",
+              title: "Sim, tenho PC ou notebook Windows",
+              pill: "Mais fácil · Recomendado",
+              desc: "Prático para enviar o aplicativo (e opcionalmente preparar um pendrive/HD se quiser guardar muitos jogos).",
+              recommended: true
+            },
+            {
+              value: "nao",
+              title: "Não, tenho apenas o celular",
+              desc: "Funciona perfeitamente! Você envia o aplicativo pelo celular e baixa os jogos direto na TV.",
+              recommended: false
+            }
+          ],
+          canBack: true,
+          backAction: function () { state.jogo = null; }
+        };
+      }
       return {
         key: "pc",
         stepLabel: "Pergunta 3 de 4",
@@ -1454,6 +1715,32 @@
     }
 
     if (state.pc === "sim" && !state.usb) {
+      if (state.jogo === "xenia") {
+        return {
+          key: "usb",
+          stepLabel: "Pergunta 4 de 4",
+          pct: 80,
+          title: "Onde você prefere guardar os jogos de Xbox 360?",
+          sub: "Com o novo Xenia você baixa os jogos direto na TV pelo controle! Escolha onde quer salvar:",
+          choices: [
+            {
+              value: "nao",
+              title: "Na memória interna do Xbox (sem pendrive)",
+              pill: "Mais fácil · Recomendado",
+              desc: "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves).",
+              recommended: true
+            },
+            {
+              value: "sim",
+              title: "Em um pendrive ou HD externo (32 GB ou mais)",
+              desc: "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o Xenia baixa os jogos nele pela TV.",
+              recommended: false
+            }
+          ],
+          canBack: true,
+          backAction: function () { state.pc = null; }
+        };
+      }
       return {
         key: "usb",
         stepLabel: "Pergunta 4 de 4",
@@ -1492,8 +1779,9 @@
     if (state.console) chips.push(state.console === "series" ? "Xbox Series S/X" : "Xbox One");
     if (state.jogo) {
       chips.push(
-        state.jogo === "xenia" ? "Xbox 360 (Xenia)" :
-        state.jogo === "ps2" ? "PlayStation 2 (XBSX2)" : "Clássicos (RetroArch)"
+        state.jogo === "xenia"
+          ? (state.xeniaModo === "fallback" ? "Xbox 360 (Xenia · Alternativo)" : "Xbox 360 (Novo Xenia)")
+          : (state.jogo === "ps2" ? "PlayStation 2 (XBSX2)" : "Clássicos (RetroArch)")
       );
     }
     if (state.pc) chips.push(state.pc === "sim" ? "Com PC Windows" : "Só Celular");
@@ -1719,6 +2007,7 @@
     if (finishBtn) {
       finishBtn.addEventListener("click", function () {
         state.jogo = null;
+        state.xeniaModo = "app";
         state.passo = 0;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1742,6 +2031,7 @@
     state.jogo = null;
     state.pc = null;
     state.usb = null;
+    state.xeniaModo = "app";
     state.passo = 0;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
