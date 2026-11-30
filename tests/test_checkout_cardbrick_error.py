@@ -65,6 +65,21 @@ class TestErroDoCardBrick(unittest.TestCase):
         self.assertEqual(r["statusAposMontar"], "")
         self.assertEqual(r["statusAposBinChange"], "")
 
+    def test_erro_vai_para_a_telemetria_sem_dado_de_cartao(self):
+        r = rodar(BIN)
+        self.assertEqual(len(r["logs"]), 1)
+        log = r["logs"][0]
+        self.assertEqual(log["file"], "shared/payment.js")
+        self.assertEqual(log["method"], "_loadCardBrick.onError")
+        self.assertEqual(json.loads(log["message"]), {
+            "type": "non_critical", "cause": "get_card_bin_payment_methods_failed",
+            "message": "Failed to get payment methods using card bin", "storeid": 600004})
+
+    def test_sem_logError_na_pagina_o_aviso_aparece_igual(self):
+        r = rodar(BIN, "semLogError")
+        self.assertEqual(r["logs"], [])
+        self.assertIn("reconhecer este cartão", r["status"])
+
 
 if __name__ == "__main__":
     unittest.main()

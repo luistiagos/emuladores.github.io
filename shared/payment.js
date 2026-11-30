@@ -387,6 +387,16 @@ function _tratarErroCardBrick(err) {
   const type = String(e.type || '');
   const cause = String(e.cause || '');
   console.error('CardBrick error:', e);
+  // Sem telemetria o unico registro era o console do celular do cliente. O err do
+  // Brick nao carrega dado de cartao (type/cause/message). logError vem do bundle.js.
+  if (typeof logError === 'function') {
+    try {
+      logError('shared/payment.js', '_loadCardBrick.onError', JSON.stringify({
+        type, cause, message: String(e.message || ''),
+        storeid: typeof STOREID !== 'undefined' ? STOREID : ''
+      }));
+    } catch (_e) { /* telemetria nunca derruba o checkout */ }
+  }
 
   const motivo = _MOTIVO_ERRO_CARTAO[cause] || 'Não conseguimos processar este cartão.';
   const aviso = '<p style="color:#c00;text-align:center;padding:10px">' + motivo + ' ' + _ALTERNATIVA_CARTAO + '</p>';
