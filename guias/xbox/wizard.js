@@ -535,11 +535,22 @@
       ? [
           {
             where: "pc",
-            text: "Confirme que o seu computador está conectado no <strong>mesmo Wi-Fi (ou cabo do mesmo roteador)</strong> que o Xbox."
+            text: "Confirme que o seu computador está conectado no <strong>mesmo Wi-Fi (ou cabo do mesmo roteador)</strong> que o Xbox.",
+            print: {
+              file: "p4-mesmo-wifi-pc.jpg",
+              alt: "Como conferir perto do relógio do Windows se o computador está no mesmo Wi-Fi do Xbox",
+              caption: "Clique no ícone de Wi-Fi perto do relógio (canto inferior direito) e confirme que é a <strong>mesma rede do Xbox</strong> (e sem VPN ligada)."
+            }
           },
           {
             where: "pc",
-            text: "Abra o <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>, clique na barra de endereços lá em cima, digite o endereço exato da tela do Xbox (com <code>https://</code> no começo e <code>:11443</code> no final) e aperte <strong>Enter</strong>."
+            text: "Abra o <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong> e faça exatamente assim no teclado para não digitar no lugar errado:<br><strong>1)</strong> Segure a tecla <kbd>Ctrl</kbd> (no canto inferior esquerdo do teclado) e aperte a tecla <kbd>L</kbd> uma vez — isso já seleciona a barra lá em cima sozinho.<br><strong>2)</strong> Aperte a tecla <kbd>Backspace</kbd> (a tecla de apagar texto com uma seta para a esquerda, logo acima do <kbd>Enter</kbd>) para limpar o que estiver escrito.<br><strong>3)</strong> Digite o endereço exato da tela do Xbox (com <code>https://</code> no começo e <code>:11443</code> no final, ex.: <code>https://192.168.1.215:11443</code>) e aperte <kbd>Enter</kbd>.",
+            danger: "<strong>⚠️ NÃO digite na caixa grande do Google no meio da tela!</strong> Se abrir uma pesquisa do Google, você digitou no lugar errado — aperte <kbd>Ctrl</kbd> + <kbd>L</kbd>, depois <kbd>Backspace</kbd>, digite de novo e aperte <kbd>Enter</kbd>.",
+            print: {
+              file: "p4-barra-enderecos-pc.jpg",
+              alt: "Navegador Chrome destacando em verde a barra de endereços lá em cima com atalho Ctrl + L e Backspace, e em vermelho onde NÃO digitar no Google",
+              caption: "<strong>Verde (lá em cima):</strong> onde digitar (use <kbd>Ctrl</kbd> + <kbd>L</kbd> → <kbd>Backspace</kbd> → <kbd>Enter</kbd>). <strong>Vermelho (no meio):</strong> NÃO digite na busca do Google!"
+            }
           },
           {
             where: "pc",
@@ -567,7 +578,12 @@
           },
           {
             where: "phone",
-            text: "Abra o navegador <strong>Chrome</strong> (Android) ou <strong>Safari</strong> (iPhone) e toque na barra de endereços lá no topo (<strong>não</strong> digite na busca do Google). Digite o endereço da TV com <code>https://</code> no começo e <code>:11443</code> no final e toque em <strong>Ir</strong>."
+            text: "Abra o navegador <strong>Chrome</strong> (Android) ou <strong>Safari</strong> (iPhone) e toque na barra de endereços lá no topo (<strong>não</strong> digite na busca do Google). Digite o endereço da TV com <code>https://</code> no começo e <code>:11443</code> no final e toque em <strong>Ir</strong>.",
+            print: {
+              file: "p4-barra-enderecos-mobile.jpg",
+              alt: "Navegador no celular mostrando em verde a barra de endereços no topo e em vermelho onde NÃO digitar na busca do Google",
+              caption: "<strong>Verde (no topo):</strong> toque na barra lá em cima para digitar. <strong>Vermelho (no meio):</strong> NÃO digite na pesquisa do Google!"
+            }
           },
           {
             where: "phone",
@@ -622,7 +638,7 @@
         },
         {
           q: "Deu erro ERR_CONNECTION_RESET ou ERR_CONNECTION_ABORTED",
-          a: "<p>1) Confira se digitou exatamente <strong><code>https://</code></strong> (com <strong>S</strong> no começo) e <strong><code>:11443</code></strong> no final, na barra de endereços lá em cima (não na busca do Google).<br>2) No Xbox, abra <strong>Remote Access Settings</strong> e confirme se <strong>Enable Xbox Device Portal</strong> está marcado ✅ (se já estiver, desmarque &rarr; clique em <em>Close</em> &rarr; abra de novo e marque novamente).<br>3) Se continuar dando <code>ERR_CONNECTION_RESET</code>, clique em <strong>Reset SSL certificates</strong> nessa mesma tela, depois clique em <strong>Restart console</strong> no Dev Home e tente de novo (e pause qualquer VPN/antivírus bloqueando rede local).</p>"
+          a: "<p>1) Confira se digitou exatamente <strong><code>https://</code></strong> (com <strong>S</strong> no começo) e <strong><code>:11443</code></strong> no final, na barra de endereços lá no topo (" + (isPc ? "aperte <kbd>Ctrl</kbd> + <kbd>L</kbd> e <kbd>Backspace</kbd> para ir direto nela — " : "") + "não digite na busca do Google).<br>2) No Xbox, abra <strong>Remote Access Settings</strong> e confirme se <strong>Enable Xbox Device Portal</strong> está marcado ✅ (se já estiver, desmarque &rarr; clique em <em>Close</em> &rarr; abra de novo e marque novamente).<br>3) Se continuar dando <code>ERR_CONNECTION_RESET</code>, clique em <strong>Reset SSL certificates</strong> nessa mesma tela, depois clique em <strong>Restart console</strong> no Dev Home e tente de novo (e pause qualquer VPN/antivírus bloqueando rede local).</p>"
         },
         {
           q: "Pediu usuário e senha ao abrir a página",
