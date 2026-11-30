@@ -175,6 +175,7 @@
             printsHtml += renderPrint(it.prints[p]);
           }
         }
+        var actionsHtml = it.actions ? '<div class="micro-actions">' + renderActions(it.actions) + '</div>' : '';
         var noteHtml = "";
         if (it.danger) {
           noteHtml += '<div class="micro-note micro-note-danger">' + it.danger + '</div>';
@@ -187,6 +188,7 @@
           '<div class="micro-text">' +
             renderWhere(it.where) +
             '<div>' + it.text + '</div>' +
+            actionsHtml +
             noteHtml +
             printsHtml +
           '</div>' +
@@ -312,7 +314,10 @@
         },
         {
           where: deviceWhere,
-          text: "No seu <strong>" + deviceLabel + "</strong>, clique no botão azul lá em cima para abrir o site da Microsoft (<code>storedeveloper.microsoft.com</code>), entre com o <strong>mesmo e-mail e senha do seu Xbox</strong> e clique na opção <strong>Desenvolvedor individual (Gratuito / Livre)</strong>.",
+          text: "No seu <strong>" + deviceLabel + "</strong>, " + (isPc ? "clique" : "toque") + " no botão azul abaixo para abrir o site da Microsoft (<a class=\"inline-link\" href=\"" + URLS.storeDeveloper + "\" target=\"_blank\" rel=\"noopener\">storedeveloper.microsoft.com</a>) em uma nova aba, entre com o <strong>mesmo e-mail e senha do seu Xbox</strong> e " + (isPc ? "clique" : "toque") + " na opção <strong>Desenvolvedor individual (Gratuito / Livre)</strong>.",
+          actions: [
+            { label: "Abrir site da Microsoft (storedeveloper.microsoft.com)", href: URLS.storeDeveloper, style: "btn-blue" }
+          ],
           danger: isPc
             ? "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa' (Taxa única de US$ 99). Clique sempre no quadrado da ESQUERDA (<strong>Desenvolvedor individual — Livre</strong>)!"
             : "<strong>⚠️ ATENÇÃO:</strong> NÃO clique em 'Conta da empresa'! Toque sempre na opção de cima: <strong>Desenvolvedor individual (Gratuito)</strong>!",
@@ -342,8 +347,8 @@
               }
             : {
                 file: "p1-gerenciar-dispositivos-mais-mobile.jpg",
-                alt: "Tela do celular em Consoles de desenvolvimento do Xbox clicando no + e Inserir o código de ativação",
-                caption: "No celular: entre em <strong>Consoles de desenvolvimento do Xbox</strong> → toque no <strong>+</strong> no canto direito → <strong>Inserir o código de ativação</strong>."
+                alt: "Tela do celular em Consoles de desenvolvimento do Xbox com círculos vermelhos indicando onde tocar: 1 Consoles de desenvolvimento do Xbox One, 2 sinal de +, 3 Inserir o código de ativação",
+                caption: "No celular (siga os círculos vermelhos): <strong>①</strong> toque em <strong>Consoles de desenvolvimento do Xbox One</strong> → <strong>②</strong> toque no <strong>+</strong> no canto direito → <strong>③</strong> toque em <strong>Inserir o código de ativação</strong>."
               }
         },
         {

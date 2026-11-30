@@ -415,6 +415,21 @@ body {
   color: #fff;
 }
 
+.inline-link {
+  color: #7dd3fc;
+  font-weight: 700;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.inline-link:hover {
+  color: #bae6fd;
+}
+
+.micro-actions {
+  margin-top: 10px;
+}
+
 /* Where-to-act badges for complete beginners */
 .where-pill {
   display: inline-flex;
