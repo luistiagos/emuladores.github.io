@@ -6,7 +6,7 @@
   // =========================================================================
   var URLS = {
     storeDeveloper: "https://storedeveloper.microsoft.com",
-    xeniaUwp: "https://huggingface.co/datasets/luisluis123/versions/resolve/main/Xenia-UWP/xenia-uwp-1.1.5.0.msixbundle",
+    xeniaUwp: "https://versions.digitalstoregames.com/rgs/xenia-uwp/xenia-uwp.msixbundle",
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
     retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
     xbsx2Avx2: "https://drive.usercontent.google.com/download?id=1Goh7uJGQPt5G2BvCpCDWVfAmAo8drF97&export=download&confirm=t",
@@ -594,9 +594,9 @@
     if (jogo === "xenia") {
       if (!isXeniaFallback) {
         emuName = "Xenia (Xbox 360 com Catálogo Integrado)";
-        emuFileDesc = "Clique no botão verde acima para baixar direto o novo aplicativo <code>xenia-uwp-1.1.5.0.msixbundle</code> (~7,5 MB) no seu " + deviceLabel + ". Ele já vem com <strong>mais de 3.200 jogos de Xbox 360</strong> para baixar direto pela TV usando só o controle!";
+        emuFileDesc = "Clique no botão verde acima para baixar direto o novo aplicativo <code>xenia-uwp.msixbundle</code> (~7,5 MB) no seu " + deviceLabel + ". Ele já vem com <strong>mais de 3.200 jogos de Xbox 360</strong> para baixar direto pela TV usando só o controle!";
         emuActions = [
-          { label: "Baixar Novo Xenia com Catálogo Integrado (xenia-uwp-1.1.5.0.msixbundle)", href: URLS.xeniaUwp }
+          { label: "Baixar Novo Xenia com Catálogo Integrado (xenia-uwp.msixbundle)", href: URLS.xeniaUwp }
         ];
       } else {
         emuName = "Xenia Canary Clássico (Modo Alternativo)";
@@ -629,7 +629,7 @@
       {
         q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
         a: (jogo === "xenia" && !isXeniaFallback)
-          ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão antiga do Xenia instalada</strong> (e o console bloqueia instalar por cima).<br>1) Se você tinha o Xenia antigo (sem catálogo integrado), <strong>desinstale a versão anterior primeiro</strong>: na TV, selecione o Xenia em <em>Games and apps</em> e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong> (ou remova em <em>Installed apps</em> no Device Portal).<br>2) Depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp-1.1.5.0.msixbundle</code>!<br><em>(Se você já tinha acabado de instalar o novo Xenia com catálogo, não precisa instalar de novo — avance direto para o Passo 6.)</em></p>"
+          ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão antiga do Xenia instalada</strong> (e o console bloqueia instalar por cima).<br>1) Se você tinha o Xenia antigo (sem catálogo integrado), <strong>desinstale a versão anterior primeiro</strong>: na TV, selecione o Xenia em <em>Games and apps</em> e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong> (ou remova em <em>Installed apps</em> no Device Portal).<br>2) Depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp.msixbundle</code>!<br><em>(Se você já tinha acabado de instalar o novo Xenia com catálogo, não precisa instalar de novo — avance direto para o Passo 6.)</em></p>"
           : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
       },
       {
@@ -645,7 +645,7 @@
       if (!isXeniaFallback) {
         step5Helps.push({
           q: "Não consegui instalar o novo Xenia com Catálogo (usar versão clássica alternativa)",
-          a: "<p>Se por algum motivo o arquivo <code>xenia-uwp-1.1.5.0.msixbundle</code> não instalar no seu console, você pode usar a versão clássica (<code>Xbox360.appx</code>) baixando os jogos pelo PC ou portal:</p>" +
+          a: "<p>Se por algum motivo o arquivo <code>xenia-uwp.msixbundle</code> não instalar no seu console, você pode usar a versão clássica (<code>Xbox360.appx</code>) baixando os jogos pelo PC ou portal:</p>" +
             renderActions([{ label: "Mudar para Xenia Clássico (modo alternativo)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
         });
       } else {
