@@ -9,6 +9,8 @@
     xeniaUwp: "https://versions.digitalstoregames.com/rgs/xenia-uwp/xenia-uwp.msixbundle",
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
     retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
+    xbsx2Series: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-series.msixbundle",
+    xbsx2One: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-one.msixbundle",
     xbsx2Avx2: "https://drive.usercontent.google.com/download?id=1Goh7uJGQPt5G2BvCpCDWVfAmAo8drF97&export=download&confirm=t",
     xbsx2Sse4: "https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle",
     biosPs2: "https://drive.google.com/drive/folders/1w2UpDUtbJbUsEIOFiry1aadF8rAl6B7F",
@@ -28,6 +30,7 @@
     pc: null,          // "sim" | "nao"
     usb: null,         // "sim" | "nao"
     xeniaModo: "app",  // "app" (principal: novo Xenia com catalogo) | "fallback" (Companion/portal)
+    ps2Modo: "app",    // "app" (principal: novo XBSX2 com catalogo + BIOS embutida) | "fallback" (BIOS manual + portal)
     passo: 0,          // 1..N quando em execucao; 0 = nas perguntas iniciais
     target: 0          // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
   };
@@ -55,7 +58,10 @@
       if (pc === "nao") state.usb = "nao";
     }
     if (usb === "sim" || usb === "nao") state.usb = usb;
-    if (modo === "app" || modo === "fallback") state.xeniaModo = modo;
+    if (modo === "app" || modo === "fallback") {
+      if (state.jogo === "ps2") state.ps2Modo = modo;
+      else state.xeniaModo = modo;
+    }
     if (!isNaN(p) && p > 0) state.passo = p;
     if (!isNaN(t) && t > 0) state.target = t;
   }
@@ -67,6 +73,7 @@
     if (state.pc) params.set("pc", state.pc);
     if (state.usb && state.pc === "sim") params.set("usb", state.usb);
     if (state.jogo === "xenia" && state.xeniaModo === "fallback") params.set("modo", "fallback");
+    if (state.jogo === "ps2" && state.ps2Modo === "fallback") params.set("modo", "fallback");
     if (state.passo > 0) params.set("passo", String(state.passo));
     var h = params.toString();
     var target = h ? "#" + h : "";
@@ -416,7 +423,7 @@
         ? "pelo menos <strong>20 GB</strong> (mínimo obrigatório de <strong>18 GB</strong> para o pacote de 10 GB extrair na memória interna)."
         : (jogo === "xenia"
           ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, e você pode excluir jogos dentro do próprio Xenia depois sem perder seus saves!)."
-          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console para guardar os jogos na memória interna)."));
+          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB, e você pode excluir jogos dentro do próprio XBSX2 depois sem perder seus saves no Memory Card!)."));
 
     var storageHelps = [
       {
@@ -427,8 +434,8 @@
         q: "A barra do Manage dev storage ficou travada em 5 GB (ou não deixa aumentar)",
         a: isUsb
           ? "<p><strong>Sem problema!</strong> Como você vai colocar os jogos no <strong>pendrive ou HD externo</strong>, <strong>5 GB já bastam perfeitamente</strong> para instalar os emuladores — pode salvar com 5 GB mesmo e seguir para o próximo passo.</p>"
-          : (jogo === "xenia"
-            ? "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (e cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o Xenia).<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam para o Xenia!" +
+          : ((jogo === "xenia" || jogo === "ps2")
+            ? "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (" + (jogo === "xenia" ? "cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB" : "cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB") + "). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o " + (jogo === "xenia" ? "Xenia" : "XBSX2") + ").<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam!" +
               (isPc ? "</p>" + renderActions([{ label: "Mudar para caminho com Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 2 } }]) : "</p>")
             : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal:</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com o espaço que ele deixar (ex.: 5 GB ou 12 GB):</strong> use um <strong>pendrive/HD externo</strong> para os jogos ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>")
       }
@@ -627,6 +634,7 @@
     // PASSO 5 — Baixar e instalar o emulador EXATO do ramo dele
     // -----------------------------------------------------------------------
     var isXeniaFallback = (jogo === "xenia" && state.xeniaModo === "fallback");
+    var isPs2Fallback = (jogo === "ps2" && state.ps2Modo === "fallback");
     var emuName, emuFileDesc, emuActions;
     if (jogo === "xenia") {
       if (!isXeniaFallback) {
@@ -648,17 +656,31 @@
       emuActions = [
         { label: "Baixar RetroArch (Retroarch.msixbundle) — download direto", href: URLS.retroarchMsix }
       ];
+    } else if (!isPs2Fallback) {
+      if (isOne) {
+        emuName = "Novo XBSX2 (PlayStation 2 com Catálogo + BIOS — Xbox One)";
+        emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto o novo aplicativo <code>xbsx2-one.msixbundle</code> (~25 MB) no seu " + deviceLabel + ". Ele já vem com <strong>mais de 2.200 jogos de PlayStation 2</strong> para baixar direto pela TV e <strong>a BIOS já vem configurada automaticamente</strong> (a versão comum de Series fecha sozinha no Xbox One).";
+        emuActions = [
+          { label: "Baixar Novo XBSX2 com Catálogo + BIOS para Xbox One (xbsx2-one.msixbundle)", href: URLS.xbsx2One, style: "btn-blue" }
+        ];
+      } else {
+        emuName = "Novo XBSX2 (PlayStation 2 com Catálogo + BIOS — Xbox Series)";
+        emuFileDesc = "Clique no botão verde acima para baixar direto o novo aplicativo <code>xbsx2-series.msixbundle</code> (~25 MB) no seu " + deviceLabel + ". Ele já vem com <strong>mais de 2.200 jogos de PlayStation 2</strong> para baixar direto pela TV usando só o controle e <strong>a BIOS já vem configurada automaticamente</strong>!";
+        emuActions = [
+          { label: "Baixar Novo XBSX2 com Catálogo + BIOS para Xbox Series (xbsx2-series.msixbundle)", href: URLS.xbsx2Series }
+        ];
+      }
     } else if (isOne) {
-      emuName = "XBSX2 (PlayStation 2 — versão especial Xbox One)";
-      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto a versão certa do <strong>XBSX2</strong> para Xbox One (a versão comum fecha sozinha no Xbox One).";
+      emuName = "XBSX2 Clássico (PlayStation 2 — modo alternativo Xbox One)";
+      emuFileDesc = "Como o seu console é <strong>Xbox One</strong>, clique no botão azul acima para baixar direto a versão clássica SSE4 do <strong>XBSX2</strong> para Xbox One (a versão AVX2 fecha sozinha no Xbox One).";
       emuActions = [
-        { label: "Baixar XBSX2 para Xbox One (versão correta)", href: URLS.xbsx2Sse4, style: "btn-blue" }
+        { label: "Baixar XBSX2 Clássico para Xbox One (SSE4) — modo alternativo", href: URLS.xbsx2Sse4, style: "btn-blue" }
       ];
     } else {
-      emuName = "XBSX2 (PlayStation 2 — Xbox Series)";
-      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>XBSX2.AVX2.msix</code> no seu " + deviceLabel + ".";
+      emuName = "XBSX2 Clássico (PlayStation 2 — modo alternativo Xbox Series)";
+      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo clássico <code>XBSX2.AVX2.msix</code> no seu " + deviceLabel + ".";
       emuActions = [
-        { label: "Baixar XBSX2 para Xbox Series (XBSX2.AVX2.msix) — download direto", href: URLS.xbsx2Avx2 }
+        { label: "Baixar XBSX2 Clássico para Xbox Series (XBSX2.AVX2.msix) — modo alternativo", href: URLS.xbsx2Avx2 }
       ];
     }
 
@@ -667,7 +689,9 @@
         q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
         a: (jogo === "xenia" && !isXeniaFallback)
           ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão antiga do Xenia instalada</strong> (e o console bloqueia instalar por cima).<br>1) Se você tinha o Xenia antigo (sem catálogo integrado), <strong>desinstale a versão anterior primeiro</strong>: na TV, selecione o Xenia em <em>Games and apps</em> e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong> (ou remova em <em>Installed apps</em> no Device Portal).<br>2) Depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp.msixbundle</code>!<br><em>(Se você já tinha acabado de instalar o novo Xenia com catálogo, não precisa instalar de novo — avance direto para o Passo 6.)</em></p>"
-          : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
+          : (jogo === "ps2" && !isPs2Fallback)
+            ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente do XBSX2 instalada</strong>.<br>1) Se você tinha o XBSX2 antigo (sem catálogo integrado / sem BIOS), <strong>desinstale a versão anterior primeiro</strong>: na TV, selecione o XBSX2 em <em>Games and apps</em> e aperte <strong>View ⧉ &rarr; Uninstall</strong> (ou remova em <em>Installed apps</em> no Device Portal).<br>2) Depois clique em <strong>Add</strong> novamente e envie o novo <code>" + (isOne ? "xbsx2-one.msixbundle" : "xbsx2-series.msixbundle") + "</code>!<br><em>(Se você já tinha acabado de instalar o novo XBSX2 com catálogo, avance direto para o Passo 6.)</em></p>"
+            : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
       },
       {
         q: "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado",
@@ -690,6 +714,20 @@
           q: "Quero voltar para o Novo Xenia com Catálogo Integrado (mais fácil)",
           a: "<p>O novo Xenia permite baixar os jogos de Xbox 360 direto pela TV usando o controle:</p>" +
             renderActions([{ label: "Voltar para o Novo Xenia com Catálogo", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+        });
+      }
+    } else if (jogo === "ps2") {
+      if (!isPs2Fallback) {
+        step5Helps.push({
+          q: "Não consegui instalar o novo XBSX2 com Catálogo (usar versão clássica alternativa)",
+          a: "<p>Se por algum motivo o arquivo do novo XBSX2 não instalar no seu console, você pode usar a versão clássica com BIOS manual e jogos pelo portal:</p>" +
+            renderActions([{ label: "Mudar para XBSX2 Clássico (modo alternativo)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 5 } }])
+        });
+      } else {
+        step5Helps.push({
+          q: "Quero voltar para o Novo XBSX2 com Catálogo + BIOS já inclusa (mais fácil)",
+          a: "<p>O novo XBSX2 já vem com a BIOS configurada automaticamente e permite baixar os jogos de PS2 direto pela TV usando o controle:</p>" +
+            renderActions([{ label: "Voltar para o Novo XBSX2 com Catálogo", style: "btn-blue", switchBranch: { ps2Modo: "app", passo: 5 } }])
         });
       }
     }
@@ -1495,157 +1533,322 @@
         ]
       });
     } else if (jogo === "ps2") {
-      // PASSO 7 PS2 — BIOS (obrigatorio!)
-      var biosDest = isUsb
-        ? "Crie uma pasta chamada <code>bios</code> no seu <strong>pendrive ou HD externo</strong> e cole os 5 arquivos extraídos dentro dela."
-        : "No <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>bios</code> e suba os 5 arquivos extraídos lá.";
-
-      steps.push({
-        badge: "PlayStation 2 · BIOS Obrigatória",
-        title: "Coloque os 5 arquivos da BIOS no XBSX2",
-        sub: "A BIOS é o 'sistema' do PlayStation 2 — sem esses 5 arquivos nenhum jogo abre (aparece 'Select BIOS' ou tela vermelha).",
-        actions: [
-          { label: "Abrir pasta oficial da BIOS PS2 (5 arquivos)", href: URLS.biosPs2 }
-        ],
-        items: [
-          {
-            where: deviceWhere,
-            text: "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar)."
-          },
-          {
-            where: isUsb ? "usb" : deviceWhere,
-            text: biosDest,
-            print: (!isUsb && !isPc)
-              ? {
-                  file: "p7-retroarch-file-explorer-mobile.jpg",
-                  alt: "Criando pasta no File Explorer do Device Portal pelo celular",
-                  caption: "No celular: dentro de <code>LocalState</code> do XBSX2, toque em <strong>Create New Folder</strong> para criar a pasta <code>bios</code> (se ainda não existir) e envie os 5 arquivos."
-                }
-              : null
-          },
-          {
-            where: "xbox",
-            text: "No Xbox, abra o <strong>XBSX2</strong> e clique em <strong>Configurações</strong> (<em>Settings</em>).",
-            print: {
-              file: "p7-ps2-configuracoes.jpg",
-              alt: "Tela inicial do XBSX2 com Configurações selecionado",
-              caption: "No menu principal do XBSX2, entre em <strong>Configurações</strong>."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Vá até a aba de <strong>Diretórios</strong> (ícone de pasta) &rarr; clique em <strong>BIOS</strong>, navegue até a pasta <code>bios</code> que você criou e selecione <strong>&lt;Usar esse diretório&gt;</strong>.",
-            print: {
-              file: "p7-ps2-bios-diretorio.jpg",
-              alt: "Selecionando a pasta BIOS PS2 dentro do XBSX2",
-              caption: "Entre na sua pasta da BIOS e clique em <strong>&lt;Usar esse diretório&gt;</strong>."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Confira se o caminho da pasta da BIOS ficou preenchido certinho (como no print abaixo).",
-            print: {
-              file: "p7-ps2-bios-selecionada.jpg",
-              alt: "Caminho da pasta BIOS configurado no XBSX2",
-              caption: "Quando aparecer o caminho da sua pasta embaixo de <strong>BIOS</strong>, está configurado!"
-            }
-          }
-        ],
-        videos: [
-          { src: "videos/eiE5KkCLMVM/01-apontando-pasta-bios-xbsx2.mp4", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
-        ],
-        checkpoint: "A pasta da BIOS está configurada em <strong>Configurações &rarr; BIOS</strong> sem aviso de erro.",
-        helps: [
-          {
-            q: "A lista de BIOS apareceu vazia dentro do XBSX2",
-            a: "<p>Confira se os 5 arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code> ou <code>.rar</code>).</p>"
-          }
-        ]
-      });
-
-      // PASSO 8 PS2 — Jogos
-      var ps2Copy = isUsb
-        ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (⚠️ nunca Formatar!)."
-        : "Pelo <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>games</code> e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo.";
-
-      steps.push({
-        badge: "Jogos de PlayStation 2",
-        title: "Baixe os jogos de PS2 e adicione a pasta no XBSX2",
-        sub: "Baixe os jogos pelo nosso portal de jogos, abra o arquivo (extrair) e aponte a pasta no XBSX2 igual aos prints abaixo:",
-        actions: [
-          { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso }
-        ],
-        visual: isUsb ? {
-          file: "usb-midia-nao-formatar.svg",
-          alt: "Escolha Usar para Mídia e nunca Formatar",
-          caption: "Ao plugar o pendrive/HD no Xbox, escolha sempre Mídia."
-        } : null,
-        items: [
-          {
-            where: deviceWhere,
-            text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos escolhendo a plataforma <strong>PlayStation 2</strong>."
-          },
-          {
-            where: deviceWhere,
-            text: isPc
-              ? "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), clique com o botão direito nele no Windows &rarr; <strong>Extrair tudo</strong> (ou use WinRAR/7-Zip) até obter o arquivo do jogo (<code>.iso</code> ou <code>.chd</code>)."
-              : "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), extraia antes (no <strong>Android</strong> use o app gratuito <strong>ZArchiver</strong> &rarr; <em>Extrair aqui</em>; no <strong>iPhone</strong> toque no <code>.zip</code> pelo app <strong>Arquivos</strong>) até obter o arquivo <code>.iso</code> ou <code>.chd</code>."
-          },
-          {
-            where: isUsb ? "usb" : deviceWhere,
-            text: ps2Copy,
-            print: (!isUsb && !isPc)
-              ? {
-                  file: "p7-retroarch-upload-roms-mobile.jpg",
-                  alt: "Enviando jogo de PS2 pelo File Explorer do Device Portal no celular",
-                  caption: "No celular: entre em <strong>File Explorer</strong> → <code>LocalAppData</code> → pasta do <strong>XBSX2</strong> → <code>LocalState</code>, crie a pasta e envie o <code>.iso</code> / <code>.chd</code> tocando em <strong>Upload</strong>."
-                }
-              : null
-          },
-          {
-            where: "xbox",
-            text: "No <strong>XBSX2</strong>: vá em <strong>Configurações &rarr; Lista de Jogos &rarr; Adicionar diretório de pesquisa</strong> e navegue até a pasta onde você colocou os jogos de PlayStation 2.",
-            print: {
-              file: "p8-ps2-pasta-jogos.jpg",
-              alt: "Escolhendo a pasta dos jogos de PlayStation 2 no XBSX2",
-              caption: "Encontre a pasta onde você salvou os jogos de PS2."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Dentro da pasta dos jogos, clique lá em cima em <strong>&lt;Usar esse diretório&gt;</strong>.",
-            print: {
-              file: "p8-ps2-usar-diretorio.jpg",
-              alt: "Clicando em Usar esse diretório no XBSX2",
-              caption: "Clique em <strong>&lt;Usar esse diretório&gt;</strong> para o XBSX2 ler todos os jogos da pasta."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Volte para <strong>Lista de Jogos</strong> no menu inicial do XBSX2 — os seus jogos de PS2 já aparecem prontos para clicar e jogar!",
-            print: {
-              file: "p8-ps2-lista-jogos.jpg",
-              alt: "Jogo de PS2 aparecendo na Lista de Jogos do XBSX2",
-              caption: "Pronto! Clique no jogo na <strong>Lista de Jogos</strong> e bom divertimento!"
-            }
-          }
-        ],
-        videos: (!isUsb && !isPc)
-          ? [
-              { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Enviando jogo de PS2 pelo celular via File Explorer" },
-              { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
-            ]
-          : [
-              { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+      if (!isPs2Fallback) {
+        // ===================================================================
+        // CAMINHO PRINCIPAL — Novo XBSX2 com Catalogo Integrado + BIOS Embutida!
+        // ===================================================================
+        if (isPc && isUsb) {
+          steps.push({
+            badge: "Pendrive / HD · Preparação Única",
+            title: "Prepare o pendrive/HD 1 vez no PC para o XBSX2 salvar os jogos nele",
+            sub: "Você só faz isso uma única vez! Depois de plugar o pendrive/HD no Xbox e apontar a pasta de ROMs no XBSX2, o app baixa e salva os jogos direto no seu pendrive/HD pela TV.",
+            actions: [
+              { label: "Baixar XboxMediaUSB v2.2 (libera permissões do pendrive/HD para o Xbox)", href: URLS.xboxMediaUsb }
             ],
-        checkpoint: "Os jogos de PS2 apareceram na tela inicial do XBSX2 e já abrem normalmente!",
-        helps: [
+            visual: {
+              file: "usb-midia-nao-formatar.svg",
+              alt: "Escolha Usar para Mídia e nunca Formatar para jogos e apps",
+              caption: "Ao plugar o pendrive/HD no Xbox, escolha sempre Mídia (Media) ou aperte B — nunca Formatar!"
+            },
+            items: [
+              {
+                where: "pc",
+                text: "Formate o seu pendrive ou HD externo (32 GB ou mais recomendado) no Windows em <strong>NTFS</strong> e libere as permissões de gravação para o Xbox usando o <strong>XboxMediaUSB v2.2</strong> (botão verde acima: selecione a letra do seu pendrive na direita e clique em <em>Add permissions to drive</em>) ou pelo <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>).",
+                note: "💡 Crie uma pasta chamada <code>ps2</code> dentro do pendrive/HD para guardar seus jogos organizados."
+              },
+              {
+                where: "usb",
+                text: "Ejete o pendrive/HD com segurança do PC e plugue na porta USB do Xbox (no Modo Dev). Se o videogame perguntar como usar o dispositivo, escolha <strong>Usar para Mídia</strong> (<em>Media</em>) ou aperte <strong>B</strong>.",
+                danger: "<strong>⚠️ NUNCA clique em 'Formatar dispositivo de armazenamento'</strong> no Xbox — isso desfaz a preparação!"
+              },
+              {
+                where: "xbox",
+                text: "Abra o <strong>XBSX2</strong> em <em>Games and apps</em> na TV, vá em <strong>Config.</strong> (canto superior direito) &rarr; aba <strong>Diretórios</strong> &rarr; <strong>ROMs Directory</strong> e selecione a pasta <code>ps2</code> do seu pendrive/HD externo (<code>D:\\</code> ou <code>E:\\</code>)."
+              }
+            ],
+            checkpoint: "O pendrive/HD está plugado como <strong>Mídia</strong> no Xbox e configurado em <strong>ROMs Directory</strong> dentro do XBSX2.",
+            helps: [
+              {
+                q: "Prefiro baixar os jogos direto na memória interna sem usar pendrive",
+                a: "<p>Sem problema! Você pode baixar e jogar direto na memória interna do Xbox sem preparar pendrive:</p>" +
+                  renderActions([{ label: "Mudar para Memória Interna do Xbox", style: "btn-blue", switchBranch: { usb: "nao", passo: 7 } }])
+              },
+              {
+                q: "Prefiro baixar os jogos de PS2 por fora (portal da loja) em vez do catálogo na TV",
+                a: "<p>Você pode alternar para o modo alternativo com portal de jogos e BIOS manual:</p>" +
+                  renderActions([{ label: "Mudar para método alternativo (fallback)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 7 } }])
+              }
+            ]
+          });
+        }
+
+        var ps2AppHelps = [
           {
-            q: "Um jogo específico de PS2 não abriu no portal (lista reserva)",
-            a: "<p>Use a planilha reserva de jogos PS2:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilhaPs2 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva PS2</a></p>"
+            q: "Preciso baixar ou configurar alguma BIOS do PlayStation 2?",
+            a: "<p><strong>NÃO!</strong> O novo XBSX2 já vem com a <strong>BIOS do PlayStation 2 embutida e configurada automaticamente</strong> na primeira abertura — é só escolher o jogo no Catálogo, baixar e jogar! <em>(A BIOS manual só é necessária se você estiver usando o XBSX2 clássico antigo no modo alternativo.)</em></p>"
+          },
+          {
+            q: "Apareceu aviso de 'Espaço insuficiente' ao tentar baixar um jogo",
+            a: "<p>Cada jogo de PlayStation 2 ocupa em média <strong>1 GB a 4 GB</strong>.<br>1) Vá na aba <strong>Salvos</strong>, coloque a seleção em cima de um jogo que já jogou, aperte <strong>X</strong> (ou <strong>Start ☰</strong>) e clique em <strong>Excluir do Console</strong> — <strong>seus saves no Memory Card e Save States ficam 100% preservados!</strong>" +
+              (!isUsb && isPc
+                ? "<br>2) Quer guardar muitos jogos sem depender do espaço interno? Use um pendrive ou HD externo:</p>" +
+                  renderActions([{ label: "Ver como salvar no Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 7 } }])
+                : "</p>")
+          },
+          {
+            q: "Um jogo apareceu com 'Download Indisponível' (sem nuvem azul na capa)",
+            a: "<p>Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto pela TV em alta velocidade. Para algum título específico sem nuvem azul, você pode baixar o arquivo <code>.iso</code> ou <code>.chd</code> pelo portal da loja e copiar para a pasta <code>roms</code> (depois aperte <strong>LT Atualizar</strong> no XBSX2):</p>" +
+              renderActions([
+                { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso, style: "btn-blue" },
+                { label: "Ver modo alternativo completo (fallback)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 7 } }
+              ])
+          },
+          {
+            q: "O XBSX2 fechou sozinho ou deu tela preta ao abrir",
+            a: "<p>1) Confirme no Passo 6 se você <strong>entrou com sua conta Xbox</strong> (<em>Test accounts</em>), mudou o <strong>XBSX2</strong> para <strong><code>Game</code></strong> e clicou em <strong>Restart console</strong>.<br>2) Se o seu console é <strong>Xbox One (Fat / One S / One X)</strong>, confirme no Passo 5 se instalou a versão certa de Xbox One (<code>xbsx2-one.msixbundle</code>) — a versão de Series fecha sozinha no Xbox One!</p>"
+          },
+          {
+            q: "Não consegui baixar pelo catálogo dentro do XBSX2 (usar método alternativo)",
+            a: "<p>Se por qualquer motivo o catálogo dentro do aplicativo não funcionar no seu console, toque no botão abaixo para usar o <strong>método alternativo</strong> (Portal de Jogos da loja, planilha reserva e BIOS manual):</p>" +
+              renderActions([{ label: "Ir para o método alternativo (fallback)", style: "btn-blue", switchBranch: { ps2Modo: "fallback", passo: 7 } }])
           }
-        ]
-      });
+        ];
+
+        steps.push({
+          badge: "Baixar e Jogar na TV · Novo XBSX2",
+          title: "Escolha e baixe seus jogos de PS2 direto na TV pelo Catálogo",
+          sub: "Agora você não precisa mais do " + deviceLabel + " — e a BIOS do PS2 já vem pronta e configurada sozinha! Pegue o controle do Xbox, escolha os jogos pela capa e jogue na TV (toque em qualquer foto para ampliar):",
+          items: [
+            {
+              where: "xbox",
+              text: "Na TV, abra o <strong>XBSX2</strong> em <em>Games and apps</em>. Ele já abre na aba <strong>Catálogo</strong> com <strong>mais de 2.200 jogos de PlayStation 2</strong> prontos para baixar! Navegue pelas capas com o direcional ou aperte <strong>Y</strong> no controle para buscar um jogo pelo nome.",
+              note: "💡 <strong>Zero configuração de BIOS!</strong> A BIOS do PS2 já vem embutida no app. Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto em alta velocidade (e <strong>LB / RB</strong> trocam entre <em>Catálogo</em>, <em>Salvos</em> e <em>Fila</em>).",
+              print: {
+                file: "xbsx2-app-01-catalogo.jpg",
+                alt: "Tela inicial do novo XBSX2 na aba Catálogo com capas de jogos de PS2, ícone de nuvem azul e legenda dos botões do controle Xbox",
+                caption: "Aba <strong>Catálogo</strong> no XBSX2: aperte <strong>Y</strong> para buscar um jogo, <strong>LB / RB</strong> para trocar de aba e <strong>A</strong> sobre a capa que você quer baixar."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Escolha o jogo desejado e aperte <strong>A</strong> no controle (se o jogo tiver mais de uma versão ou disco, escolha a opção desejada). Na tela <strong>Confirmar Download</strong>, selecione <strong>Baixar</strong> e aperte <strong>A</strong>.",
+              print: {
+                file: "xbsx2-app-02-confirmar-download.jpg",
+                alt: "Diálogo Confirmar Download no XBSX2 com botão Baixar",
+                caption: "Na tela <strong>Confirmar Download</strong>, clique em <strong>Baixar</strong> para iniciar o download direto no console."
+              }
+            },
+            {
+              where: "xbox",
+              text: "O download começa na hora! Aparece uma barra azul no topo mostrando a porcentagem e a velocidade, junto com os botões <strong>Pausar</strong>, <strong>Cancelar</strong> e <strong>Ver Fila</strong>. Você pode continuar navegando pelo catálogo enquanto baixa!",
+              note: "💡 Se você abrir outro jogo para jogar enquanto baixa, o download <strong>pausa sozinho</strong> para não dar lag e retoma depois — e se fechar o app, continua de onde parou!",
+              print: {
+                file: "xbsx2-app-03-baixando-banner.jpg",
+                alt: "Banner de download ativo no topo do XBSX2 com porcentagem, velocidade e botões Pausar, Cancelar e Ver Fila",
+                caption: "Enquanto baixa, o progresso aparece no topo da tela. Clique em <strong>Ver Fila</strong> ou aperte <strong>RB</strong> para acompanhar na aba <strong>Fila</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Na aba <strong>Fila</strong>, acompanhe o download até aparecer <strong>[Pronto] — Pronto para jogar!</strong>. O jogo já vem pronto em formato direto (<code>.chd</code> / <code>.iso</code>) — não precisa extrair nem configurar nada!",
+              prints: [
+                {
+                  file: "xbsx2-app-04-fila-download.jpg",
+                  alt: "Aba Fila do XBSX2 mostrando download em andamento com barra de progresso, Pausar e Cancelar",
+                  caption: "Aba <strong>Fila</strong> durante o download (mostra porcentagem, tamanho e velocidade em MB/s)."
+                },
+                {
+                  file: "xbsx2-app-05-fila-pronto.jpg",
+                  alt: "Aba Fila do XBSX2 mostrando jogo com status Pronto para jogar",
+                  caption: "Quando aparecer <strong>[Pronto] — Pronto para jogar!</strong>, o jogo já está disponível na aba <strong>Salvos</strong>!"
+                }
+              ]
+            },
+            {
+              where: "xbox",
+              text: "Aperte <strong>LB</strong> no controle para ir na aba <strong>Salvos</strong>. Todos os seus jogos baixados aparecem com o ícone verde <strong>▶</strong> — selecione a capa do jogo e aperte <strong>A</strong> para jogar!",
+              print: {
+                file: "xbsx2-app-06-salvos-jogar.jpg",
+                alt: "Aba Salvos do XBSX2 listando os jogos de PS2 baixados prontos para jogar",
+                caption: "Aba <strong>Salvos</strong>: selecione o jogo e aperte <strong>A</strong> para começar a jogar na hora!"
+              }
+            },
+            {
+              where: "xbox",
+              text: "<strong>Dica para liberar espaço sem perder seus saves:</strong> quando quiser baixar jogos novos, vá na aba <strong>Salvos</strong>, selecione um jogo que já terminou, aperte <strong>X</strong> ou <strong>Start (☰)</strong> e clique em <strong>Excluir do Console</strong>.",
+              note: "🛡️ Fique tranquilo: excluir o jogo apaga apenas o arquivo do jogo — <strong>seu progresso no Memory Card e Save States ficam 100% preservados!</strong>",
+              print: {
+                file: "xbsx2-app-07-opcoes-excluir.jpg",
+                alt: "Menu de opções do jogo na aba Salvos do XBSX2 com Jogar, Configurações do Jogo e Excluir do Console",
+                caption: "Na aba <strong>Salvos</strong>, aperte <strong>X</strong> ou <strong>Start (☰)</strong> para abrir as opções e usar <strong>Excluir do Console</strong> preservando seus saves."
+              }
+            }
+          ],
+          checkpoint: "Seu jogo de PlayStation 2 apareceu na aba <strong>Salvos</strong> do XBSX2 e abriu normalmente na TV!",
+          helps: ps2AppHelps
+        });
+      } else {
+        // ===================================================================
+        // CAMINHO FALLBACK — XBSX2 Classico (BIOS manual + Portal /acesso)
+        // ===================================================================
+        // PASSO 7 PS2 — BIOS (obrigatorio no XBSX2 classico!)
+        var biosDest = isUsb
+          ? "Crie uma pasta chamada <code>bios</code> no seu <strong>pendrive ou HD externo</strong> e cole os 5 arquivos extraídos dentro dela."
+          : "No <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>bios</code> e suba os 5 arquivos extraídos lá.";
+
+        steps.push({
+          badge: "PlayStation 2 · Modo Alternativo (BIOS)",
+          title: "Coloque os 5 arquivos da BIOS no XBSX2",
+          sub: "No XBSX2 clássico (modo alternativo), a BIOS é obrigatória — sem esses 5 arquivos nenhum jogo abre (aparece 'Select BIOS' ou tela vermelha). Dica: no Novo XBSX2 com Catálogo a BIOS já vem pronta!",
+          actions: [
+            { label: "Abrir pasta oficial da BIOS PS2 (5 arquivos)", href: URLS.biosPs2 },
+            { label: "Voltar para o Novo XBSX2 com Catálogo + BIOS já inclusa (mais fácil)", style: "btn-blue", switchBranch: { ps2Modo: "app", passo: 5 } }
+          ],
+          items: [
+            {
+              where: deviceWhere,
+              text: "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar)."
+            },
+            {
+              where: isUsb ? "usb" : deviceWhere,
+              text: biosDest,
+              print: (!isUsb && !isPc)
+                ? {
+                    file: "p7-retroarch-file-explorer-mobile.jpg",
+                    alt: "Criando pasta no File Explorer do Device Portal pelo celular",
+                    caption: "No celular: dentro de <code>LocalState</code> do XBSX2, toque em <strong>Create New Folder</strong> para criar a pasta <code>bios</code> (se ainda não existir) e envie os 5 arquivos."
+                  }
+                : null
+            },
+            {
+              where: "xbox",
+              text: "No Xbox, abra o <strong>XBSX2</strong> e clique em <strong>Configurações</strong> (<em>Settings</em>).",
+              print: {
+                file: "p7-ps2-configuracoes.jpg",
+                alt: "Tela inicial do XBSX2 com Configurações selecionado",
+                caption: "No menu principal do XBSX2, entre em <strong>Configurações</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Vá até a aba de <strong>Diretórios</strong> (ícone de pasta) &rarr; clique em <strong>BIOS</strong>, navegue até a pasta <code>bios</code> que você criou e selecione <strong>&lt;Usar esse diretório&gt;</strong>.",
+              print: {
+                file: "p7-ps2-bios-diretorio.jpg",
+                alt: "Selecionando a pasta BIOS PS2 dentro do XBSX2",
+                caption: "Entre na sua pasta da BIOS e clique em <strong>&lt;Usar esse diretório&gt;</strong>."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Confira se o caminho da pasta da BIOS ficou preenchido certinho (como no print abaixo).",
+              print: {
+                file: "p7-ps2-bios-selecionada.jpg",
+                alt: "Caminho da pasta BIOS configurado no XBSX2",
+                caption: "Quando aparecer o caminho da sua pasta embaixo de <strong>BIOS</strong>, está configurado!"
+              }
+            }
+          ],
+          videos: [
+            { src: "videos/eiE5KkCLMVM/01-apontando-pasta-bios-xbsx2.mp4", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
+          ],
+          checkpoint: "A pasta da BIOS está configurada em <strong>Configurações &rarr; BIOS</strong> sem aviso de erro.",
+          helps: [
+            {
+              q: "A lista de BIOS apareceu vazia dentro do XBSX2",
+              a: "<p>Confira se os 5 arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code> ou <code>.rar</code>).</p>"
+            }
+          ]
+        });
+
+        // PASSO 8 PS2 — Jogos (fallback)
+        var ps2Copy = isUsb
+          ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (⚠️ nunca Formatar!)."
+          : "Pelo <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>games</code> e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo.";
+
+        steps.push({
+          badge: "Jogos de PlayStation 2 · Modo Alternativo",
+          title: "Baixe os jogos de PS2 e adicione a pasta no XBSX2",
+          sub: "Baixe os jogos pelo nosso portal de jogos, abra o arquivo (extrair) e aponte a pasta no XBSX2 igual aos prints abaixo:",
+          actions: [
+            { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso }
+          ],
+          visual: isUsb ? {
+            file: "usb-midia-nao-formatar.svg",
+            alt: "Escolha Usar para Mídia e nunca Formatar",
+            caption: "Ao plugar o pendrive/HD no Xbox, escolha sempre Mídia."
+          } : null,
+          items: [
+            {
+              where: deviceWhere,
+              text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe os jogos escolhendo a plataforma <strong>PlayStation 2</strong>."
+            },
+            {
+              where: deviceWhere,
+              text: isPc
+                ? "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), clique com o botão direito nele no Windows &rarr; <strong>Extrair tudo</strong> (ou use WinRAR/7-Zip) até obter o arquivo do jogo (<code>.iso</code> ou <code>.chd</code>)."
+                : "Se o jogo vier 'fechado/empacotado' (<code>.zip</code>, <code>.rar</code> ou <code>.7z</code>), extraia antes (no <strong>Android</strong> use o app gratuito <strong>ZArchiver</strong> &rarr; <em>Extrair aqui</em>; no <strong>iPhone</strong> toque no <code>.zip</code> pelo app <strong>Arquivos</strong>) até obter o arquivo <code>.iso</code> ou <code>.chd</code>."
+            },
+            {
+              where: isUsb ? "usb" : deviceWhere,
+              text: ps2Copy,
+              print: (!isUsb && !isPc)
+                ? {
+                    file: "p7-retroarch-upload-roms-mobile.jpg",
+                    alt: "Enviando jogo de PS2 pelo File Explorer do Device Portal no celular",
+                    caption: "No celular: entre em <strong>File Explorer</strong> → <code>LocalAppData</code> → pasta do <strong>XBSX2</strong> → <code>LocalState</code>, crie a pasta e envie o <code>.iso</code> / <code>.chd</code> tocando em <strong>Upload</strong>."
+                  }
+                : null
+            },
+            {
+              where: "xbox",
+              text: "No <strong>XBSX2</strong>: vá em <strong>Configurações &rarr; Lista de Jogos &rarr; Adicionar diretório de pesquisa</strong> e navegue até a pasta onde você colocou os jogos de PlayStation 2.",
+              print: {
+                file: "p8-ps2-pasta-jogos.jpg",
+                alt: "Escolhendo a pasta dos jogos de PlayStation 2 no XBSX2",
+                caption: "Encontre a pasta onde você salvou os jogos de PS2."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Dentro da pasta dos jogos, clique lá em cima em <strong>&lt;Usar esse diretório&gt;</strong>.",
+              print: {
+                file: "p8-ps2-usar-diretorio.jpg",
+                alt: "Clicando em Usar esse diretório no XBSX2",
+                caption: "Clique em <strong>&lt;Usar esse diretório&gt;</strong> para o XBSX2 ler todos os jogos da pasta."
+              }
+            },
+            {
+              where: "xbox",
+              text: "Volte para <strong>Lista de Jogos</strong> no menu inicial do XBSX2 — os seus jogos de PS2 já aparecem prontos para clicar e jogar!",
+              print: {
+                file: "p8-ps2-lista-jogos.jpg",
+                alt: "Jogo de PS2 aparecendo na Lista de Jogos do XBSX2",
+                caption: "Pronto! Clique no jogo na <strong>Lista de Jogos</strong> e bom divertimento!"
+              }
+            }
+          ],
+          videos: (!isUsb && !isPc)
+            ? [
+                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Enviando jogo de PS2 pelo celular via File Explorer" },
+                { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+              ]
+            : [
+                { src: "videos/eiE5KkCLMVM/02-adicionando-jogos-xbsx2.mp4", start: 318, end: 375, title: "Adicionando a pasta dos jogos no XBSX2 e abrindo o jogo" }
+              ],
+          checkpoint: "Os jogos de PS2 apareceram na tela inicial do XBSX2 e já abrem normalmente!",
+          helps: [
+            {
+              q: "Um jogo específico de PS2 não abriu no portal (lista reserva)",
+              a: "<p>Use a planilha reserva de jogos PS2:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilhaPs2 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva PS2</a></p>"
+            },
+            {
+              q: "Quero voltar para o Novo XBSX2 com Catálogo + BIOS já inclusa (mais fácil)",
+              a: "<p>No novo XBSX2 você baixa os jogos de PS2 direto pela TV usando o controle, sem precisar baixar BIOS nem extrair arquivos:</p>" +
+                renderActions([{ label: "Voltar para o Novo XBSX2 com Catálogo", style: "btn-blue", switchBranch: { ps2Modo: "app", passo: 5 } }])
+            }
+          ]
+        });
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -1752,7 +1955,7 @@
           {
             value: "ps2",
             title: "Jogos de PlayStation 2",
-            desc: "Pacote PlayStation 2 ou jogos de PS2 inclusos no Multijogos (emulador XBSX2).",
+            desc: "Mais de 2.200 jogos de PlayStation 2 para baixar e jogar direto na TV pelo novo XBSX2 com Catálogo Integrado e BIOS já inclusa.",
             recommended: false
           }
         ],
@@ -1762,13 +1965,16 @@
     }
 
     if (!state.pc) {
-      if (state.jogo === "xenia") {
+      if (state.jogo === "xenia" || state.jogo === "ps2") {
+        var isPs2Q = state.jogo === "ps2";
         return {
           key: "pc",
           stepLabel: "Pergunta 3 de 4",
           pct: 55,
           title: "Você tem um computador ou notebook com Windows?",
-          sub: "Para o novo Xenia de Xbox 360, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (7,5 MB) — depois você baixa todos os jogos direto na TV pelo controle!",
+          sub: isPs2Q
+            ? "Para o novo XBSX2 de PlayStation 2, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (~25 MB) — a BIOS já vem pronta e você baixa todos os jogos direto na TV pelo controle!"
+            : "Para o novo Xenia de Xbox 360, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (7,5 MB) — depois você baixa todos os jogos direto na TV pelo controle!",
           choices: [
             {
               value: "sim",
@@ -1815,25 +2021,32 @@
     }
 
     if (state.pc === "sim" && !state.usb) {
-      if (state.jogo === "xenia") {
+      if (state.jogo === "xenia" || state.jogo === "ps2") {
+        var isPs2UsbQ = state.jogo === "ps2";
         return {
           key: "usb",
           stepLabel: "Pergunta 4 de 4",
           pct: 80,
-          title: "Onde você prefere guardar os jogos de Xbox 360?",
-          sub: "Com o novo Xenia você baixa os jogos direto na TV pelo controle! Escolha onde quer salvar:",
+          title: isPs2UsbQ ? "Onde você prefere guardar os jogos de PlayStation 2?" : "Onde você prefere guardar os jogos de Xbox 360?",
+          sub: isPs2UsbQ
+            ? "Com o novo XBSX2 você baixa os jogos de PS2 direto na TV pelo controle (e a BIOS já vem pronta)! Escolha onde quer salvar:"
+            : "Com o novo Xenia você baixa os jogos direto na TV pelo controle! Escolha onde quer salvar:",
           choices: [
             {
               value: "nao",
               title: "Na memória interna do Xbox (sem pendrive)",
               pill: "Mais fácil · Recomendado",
-              desc: "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves).",
+              desc: isPs2UsbQ
+                ? "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves no Memory Card)."
+                : "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves).",
               recommended: true
             },
             {
               value: "sim",
               title: "Em um pendrive ou HD externo (32 GB ou mais)",
-              desc: "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o Xenia baixa os jogos nele pela TV.",
+              desc: isPs2UsbQ
+                ? "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o XBSX2 baixa os jogos nele pela TV."
+                : "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o Xenia baixa os jogos nele pela TV.",
               recommended: false
             }
           ],
@@ -1881,7 +2094,9 @@
       chips.push(
         state.jogo === "xenia"
           ? (state.xeniaModo === "fallback" ? "Xbox 360 (Xenia · Alternativo)" : "Xbox 360 (Novo Xenia)")
-          : (state.jogo === "ps2" ? "PlayStation 2 (XBSX2)" : "Clássicos (RetroArch)")
+          : (state.jogo === "ps2"
+            ? (state.ps2Modo === "fallback" ? "PlayStation 2 (XBSX2 · Alternativo)" : "PlayStation 2 (Novo XBSX2)")
+            : "Clássicos (RetroArch)")
       );
     }
     if (state.pc) chips.push(state.pc === "sim" ? "Com PC Windows" : "Só Celular");
@@ -2108,6 +2323,7 @@
       finishBtn.addEventListener("click", function () {
         state.jogo = null;
         state.xeniaModo = "app";
+        state.ps2Modo = "app";
         state.passo = 0;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2132,6 +2348,7 @@
     state.pc = null;
     state.usb = null;
     state.xeniaModo = "app";
+    state.ps2Modo = "app";
     state.passo = 0;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
