@@ -6,7 +6,9 @@
   // =========================================================================
   var URLS = {
     storeDeveloper: "https://storedeveloper.microsoft.com",
-    driveEmuladores: "https://drive.google.com/drive/folders/1S1pbVRdG67DFR7x4Fv3ROJgTwM_jMe5G",
+    xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
+    retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
+    xbsx2Avx2: "https://drive.usercontent.google.com/download?id=1Goh7uJGQPt5G2BvCpCDWVfAmAo8drF97&export=download&confirm=t",
     xbsx2Sse4: "https://huggingface.co/datasets/luistiagos/rms/resolve/main/XBSX2.XboxOne.SSE4.msixbundle",
     biosPs2: "https://drive.google.com/drive/folders/1w2UpDUtbJbUsEIOFiry1aadF8rAl6B7F",
     xboxCompanion: "https://versions.digitalstoregames.com/xboxcompanion.exe",
@@ -381,14 +383,14 @@
       {
         q: "Não encontrei o botão Menu no controle",
         a: "<p>Olhe a ilustração no topo desta tela: é o botão redondo pequeno com <strong>3 risquinhos horizontais (☰)</strong>, que fica logo à direita do botão luminoso do Xbox.</p>"
+      },
+      {
+        q: "A barra do Manage dev storage ficou travada em 5 GB (ou não deixa aumentar)",
+        a: isUsb
+          ? "<p><strong>Sem problema!</strong> Como você vai colocar os jogos no <strong>pendrive ou HD externo</strong>, <strong>5 GB já bastam perfeitamente</strong> para instalar os emuladores — pode salvar com 5 GB mesmo e seguir para o próximo passo.</p>"
+          : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal:</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com o espaço que ele deixar (ex.: 5 GB ou 12 GB):</strong> use um <strong>pendrive/HD externo</strong> para os jogos ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>"
       }
     ];
-    if (!isUsb && jogo === "retroarch") {
-      storageHelps.push({
-        q: "O meu Xbox só deixa reservar menos de 18 GB (ex.: máximo 12 GB)",
-        a: "<p>Não tem problema! Reserve o espaço que o console deixar (ex.: 10 GB) e depois use um <strong>pendrive/HD externo</strong> ou baixe <strong>jogos individuais</strong> no nosso portal de jogos (<code>emulators.digitalstoregames.com/acesso</code>), em vez do pacote de 10 GB inteiro.</p>"
-      });
-    }
 
     steps.push({
       badge: "Espaço do Modo Dev",
@@ -470,8 +472,8 @@
       checkpoint: "A caixinha <strong>Enable Xbox Device Portal</strong> está marcada ✅ e você tem o endereço <code>https://192.168...:11443</code> anotado.",
       helps: [
         {
-          q: "Não aparece nenhum número 192.168... na tela do Xbox",
-          a: "<p>O Xbox pode estar sem Wi-Fi no Modo Dev. Na tela do Dev Home, vá na esquerda em <strong>Settings &rarr; Network</strong> e conecte na rede Wi-Fi da sua casa.</p>"
+          q: "Aparece só https://:11443 (sem número 192.168...) ou https://XBOXONE:11443",
+          a: "<p>Isso acontece quando o Xbox está <strong>sem conexão de rede ativa no Modo Dev</strong> (pode aparecer também <em>Xbox Network: unknown</em>).<br>1) No menu da esquerda do <strong>Dev Home</strong>, vá em <strong>Settings &rarr; Network</strong>.<br>2) Conecte no <strong>Wi-Fi da sua casa</strong> (ou confira se o cabo de rede está bem encaixado).<br>3) Volte em <strong>Home</strong> e olhe <strong>Remote Access</strong> de novo — o endereço com número (ex.: <code>https://192.168.X.X:11443</code>) vai aparecer.</p>"
         }
       ]
     });
@@ -560,8 +562,12 @@
       checkpoint: "Abriu o painel branco e verde do <strong>Xbox Device Portal</strong> com o menu lateral <strong>Home</strong>, <strong>My games &amp; apps</strong> e <strong>File Explorer</strong>.",
       helps: [
         {
-          q: "Deu erro 'Não é possível acessar esse site' ou ficou carregando sem parar",
-          a: "<p>1) Confira se " + (isPc ? "o computador e o Xbox estão no mesmo roteador" : "o <strong>4G/5G está desligado</strong> e o celular está no mesmo Wi-Fi do Xbox") + ".<br>2) Confira se digitou <strong>https://</strong> (com S) e <strong>:11443</strong> no final.<br>3) Olhe na TV se o número do IP não mudou ao reiniciar.</p>"
+          q: "Deu erro ERR_ADDRESS_UNREACHABLE ou 'Não é possível acessar esse site'",
+          a: "<p>Esse erro significa que o seu " + deviceLabel + " <strong>não está na mesma rede do Xbox</strong> (trocar de navegador ou digitar <code>XBOXONE:11443</code> <strong>não resolve</strong>).<br>1) " + (isPc ? "Confirme que o computador está no <strong>mesmo roteador</strong> do Xbox (sem repetidor ou rede de convidados diferente)." : "<strong>Desligue os dados móveis (4G/5G)</strong> e conecte no <strong>Wi-Fi do roteador onde o Xbox está</strong> (se o Xbox está no cabo, use o Wi-Fi desse mesmo roteador; evite repetidor ou rede de convidados).") + "<br>2) <strong>Confira o IP do seu " + (isPc ? "computador" : "celular") + ":</strong> " + (isPc ? "em Configurações de Rede / Wi-Fi" : "no Android vá em <em>Configurações &rarr; Wi-Fi &rarr; toque na rede conectada</em>; no iPhone vá em <em>Ajustes &rarr; Wi-Fi &rarr; ⓘ</em>") + " e compare os <strong>3 primeiros números</strong> com o IP do Xbox (ex.: <code>192.168.1.x</code> vs <code>10.0.0.x</code>).<br>• Se forem <strong>diferentes</strong>: você está em outra rede — conecte no Wi-Fi do roteador do Xbox e abra o endereço de novo.<br>• Se forem <strong>iguais</strong> e continuar sem abrir: tire foto da tela de erro e do IP e mande no nosso WhatsApp.<br><em>(O IP do Xbox só muda se você trocar a rede do próprio Xbox, como cabo &harr; Wi-Fi — nesse caso, confira o novo número em Remote Access.)</em></p>"
+        },
+        {
+          q: "Deu erro ERR_CONNECTION_RESET ou ERR_CONNECTION_ABORTED",
+          a: "<p>1) Confira se digitou exatamente <strong><code>https://</code></strong> (com <strong>S</strong> no começo) e <strong><code>:11443</code></strong> no final, na barra de endereços lá em cima (não na busca do Google).<br>2) No Xbox, abra <strong>Remote Access Settings</strong> e confirme se <strong>Enable Xbox Device Portal</strong> está marcado ✅ (se já estiver, desmarque &rarr; clique em <em>Close</em> &rarr; abra de novo e marque novamente).<br>3) Se continuar dando <code>ERR_CONNECTION_RESET</code>, clique em <strong>Reset SSL certificates</strong> nessa mesma tela, depois clique em <strong>Restart console</strong> no Dev Home e tente de novo (e pause qualquer VPN/antivírus bloqueando rede local).</p>"
         },
         {
           q: "Pediu usuário e senha ao abrir a página",
@@ -576,15 +582,15 @@
     var emuName, emuFileDesc, emuActions;
     if (jogo === "xenia") {
       emuName = "Xenia Canary (Xbox 360)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + " (não precisa baixar os outros arquivos da pasta).";
+      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>Xbox360.appx</code> no seu " + deviceLabel + ".";
       emuActions = [
-        { label: "Abrir pasta de Emuladores e baixar Xbox360.appx", href: URLS.driveEmuladores }
+        { label: "Baixar Xenia Canary (Xbox360.appx) — download direto", href: URLS.xeniaAppx }
       ];
     } else if (jogo === "retroarch") {
       emuName = "RetroArch (Jogos Clássicos)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo do <strong>RetroArch</strong> (termina com <code>.msixbundle</code> ou <code>.appx</code>) no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>Retroarch.msixbundle</code> (~465 MB) no seu " + deviceLabel + ".";
       emuActions = [
-        { label: "Abrir pasta de Emuladores e baixar o RetroArch", href: URLS.driveEmuladores }
+        { label: "Baixar RetroArch (Retroarch.msixbundle) — download direto", href: URLS.retroarchMsix }
       ];
     } else if (isOne) {
       emuName = "XBSX2 (PlayStation 2 — versão especial Xbox One)";
@@ -594,9 +600,9 @@
       ];
     } else {
       emuName = "XBSX2 (PlayStation 2 — Xbox Series)";
-      emuFileDesc = "Clique no botão verde acima para abrir a pasta no Google Drive e baixe <strong>APENAS</strong> o arquivo do <strong>XBSX2</strong> para Xbox Series no seu " + deviceLabel + ".";
+      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>XBSX2.AVX2.msix</code> no seu " + deviceLabel + ".";
       emuActions = [
-        { label: "Abrir pasta de Emuladores e baixar o XBSX2", href: URLS.driveEmuladores }
+        { label: "Baixar XBSX2 para Xbox Series (XBSX2.AVX2.msix) — download direto", href: URLS.xbsx2Avx2 }
       ];
     }
 
@@ -614,7 +620,7 @@
         {
           where: deviceWhere,
           text: emuFileDesc,
-          danger: "<strong>⚠️ NÃO clique duas vezes para abrir nem extrair</strong> esse arquivo <code>.appx</code> ou <code>.msixbundle</code> no seu " + deviceLabel + "! Ele só serve para enviar para o Xbox no passo abaixo."
+          danger: "<strong>⚠️ NÃO clique duas vezes para abrir nem extrair</strong> esse arquivo <code>.appx</code>, <code>.msix</code> ou <code>.msixbundle</code> no seu " + deviceLabel + "! Ele só serve para enviar para o Xbox no passo abaixo."
         },
         {
           where: deviceWhere,
@@ -650,7 +656,11 @@
       checkpoint: "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
       helps: [
         {
-          q: "Cliquei no arquivo .appx / .msixbundle no PC e o Windows deu erro de certificado",
+          q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
+          a: "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar uma versão mais antiga por cima).<br>1) Confira na TV em <strong>Games and apps</strong>: se o emulador já aparece lá, <strong>não precisa instalar de novo</strong> — avance direto para o próximo passo (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) Só se precisar substituir pelo arquivo da loja: primeiro <strong>desinstale</strong> o emulador atual (na TV, selecione ele e aperte o botão <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.</p>"
+        },
+        {
+          q: "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado",
           a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
         },
         {
