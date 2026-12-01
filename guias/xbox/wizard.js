@@ -343,7 +343,7 @@
         },
         {
           where: deviceWhere,
-          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
+          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong> — se o menu do Partner Center mostrar apenas <em>Página Inicial, Aplicativos e jogos, Ganhos, Insights</em>, clique primeiro em <strong>Aplicativos e jogos &rarr; Serviços do Xbox &rarr; Xbox development consoles</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
           note: isPc
             ? "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no <strong>2º vídeo</strong> logo abaixo — ele mostra clique por clique!"
             : "💡 No celular, se o botão <strong>+</strong> ficar escondido no canto direito, toque nos 3 pontinhos (<strong>⋮</strong>) do navegador e marque <strong>Para computador</strong> — o <strong>2º vídeo</strong> abaixo mostra exatamente no celular!",
@@ -523,7 +523,7 @@
       helps: [
         {
           q: "Aparece só https://:11443 (sem número 192.168...) ou https://XBOXONE:11443",
-          a: "<p>Isso acontece quando o Xbox está <strong>sem conexão de rede ativa no Modo Dev</strong> (pode aparecer também <em>Xbox Network: unknown</em>).<br>1) No menu da esquerda do <strong>Dev Home</strong>, vá em <strong>Settings &rarr; Network</strong>.<br>2) Conecte no <strong>Wi-Fi da sua casa</strong> (ou confira se o cabo de rede está bem encaixado).<br>3) Volte em <strong>Home</strong> e olhe <strong>Remote Access</strong> de novo — o endereço com número (ex.: <code>https://192.168.X.X:11443</code>) vai aparecer.</p>"
+          a: "<p>Isso acontece quando o Xbox está <strong>sem conexão de rede ativa no Modo Dev</strong> (pode aparecer também <em>Xbox Network: unknown</em>).<br>1) No menu da esquerda do <strong>Dev Home</strong>, vá em <strong>Settings</strong> e clique no botão <strong>Launch Settings</strong> (abre as configurações reais do console — o item lateral <em>Xbox Network</em> só mostra o status e não lista redes Wi-Fi).<br>2) Entre em <strong>Rede (Network)</strong> e conecte no <strong>Wi-Fi da sua casa</strong> (ou confira se o cabo de rede está bem encaixado).<br>3) Volte em <strong>Home</strong> e olhe <strong>Remote Access</strong> de novo — o endereço com número (ex.: <code>https://192.168.X.X:11443</code>) vai aparecer.</p>"
         }
       ]
     });
@@ -1448,7 +1448,11 @@
           helps: [
             {
               q: "Enviei apenas 1 jogo individual solto dentro da pasta roms",
-              a: "<p>Você pode abrir direto em <strong>Carregar Conteúdo &rarr; roms &rarr; arquivo do jogo</strong>. Se aparecer <em>No cores available</em>, avance para o próximo passo (Análise Manual).</p>"
+              a: "<p>Você pode abrir direto em <strong>Carregar Conteúdo &rarr; roms &rarr; arquivo do jogo</strong> (arquivos de Super Nintendo como <code>.sfc</code>, <code>.smc</code>, <code>.fig</code> e <code>.zip</code> funcionam direto, sem precisar renomear). Se aparecer <em>No cores available</em> ou a pasta aparecer vazia (<em>No Items</em>), avance para o próximo passo (<strong>Análise Manual</strong>) selecionando a própria pasta <code>roms</code>.</p>"
+            },
+            {
+              q: "A pasta roms apareceu vazia ('No Items') no RetroArch, mas o jogo está lá no navegador",
+              a: "<p><strong>Você já está na pasta certa!</strong> O navegador mostra a versão no nome (ex.: <code>_1.15.0.0_x64_</code>) e a TV mostra sem a versão, mas é exatamente a mesma pasta — não precisa voltar para <code>Packages</code>.<br>Quando o RetroArch ainda está sem núcleo carregado (<em>No Core</em>), o <em>Carregar Conteúdo</em> pode esconder o arquivo. Basta avançar para o próximo passo (<strong>Importar Conteúdo &rarr; Análise Manual</strong>) escolhendo a própria pasta <code>roms</code> e o núcleo do console na tabela (ex.: <code>Snes9x (Current)</code> para Super Nintendo), ou carregar esse núcleo em <strong>Carregar Núcleo (Load Core)</strong> antes de abrir o jogo.</p>"
             }
           ]
         });
