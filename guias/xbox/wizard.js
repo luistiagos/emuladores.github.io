@@ -111,7 +111,7 @@
   }
 
   // Versao de cache-busting para prints e ilustracoes (Cloudflare serve imagens com max-age=31d)
-  var ASSET_VER = "20261201b";
+  var ASSET_VER = "20261201c";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -1349,7 +1349,7 @@
             },
             {
               where: "pc",
-              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e coloque as pastas extraídas dentro de uma pasta chamada <code>roms</code> no seu pendrive ou HD externo."
+              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e extraia direto para o seu pendrive ou HD externo (o pacote já cria sozinho a pasta <code>roms</code> com todas as pastas dos consoles dentro: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...)."
             },
             {
               where: "usb",
@@ -1387,63 +1387,100 @@
         // RAMO: RETROARCH + MEMORIA INTERNA (PC ou Celular)
         steps.push({
           badge: "Jogos Clássicos · Memória Interna",
-          title: "Baixe o pacote de 10 GB e envie pela página do Xbox",
-          sub: "Vamos colocar os jogos clássicos direto na pasta roms dentro do RetroArch usando o navegador.",
+          title: "Baixe o pacote de 10 GB e envie direto para o Xbox (sem extrair!)",
+          sub: "Você NÃO precisa extrair nada no seu " + deviceLabel + " nem instalar ZArchiver ou WinRAR! Basta enviar o arquivo .zip fechado pelo navegador e apertar OK — o próprio Xbox extrai todos os jogos sozinho.",
           actions: [
             { label: "Baixar Pacote Completo de Jogos Clássicos (10 GB) — link direto", href: URLS.roms10gb }
           ],
+          visual: {
+            file: "retroarch-zip-nao-extrair.svg",
+            alt: "Não extraia roms10gb.zip no celular nem no PC — envie o arquivo fechado que o próprio Xbox extrai sozinho",
+            caption: "Regra de ouro: NÃO extraia o arquivo antes! O navegador do Xbox só envia arquivos (não aceita pastas) e o próprio Xbox extrai arquivos .zip automaticamente."
+          },
           items: [
             {
               where: deviceWhere,
-              text: "Clique no botão verde acima para baixar direto o pacote <code>roms10gb.zip</code> (7,4 GB — já inclui Super Nintendo, Mega Drive, N64, PS1 e outros prontos)."
+              text: (isPc ? "Clique" : "Toque") + " no botão verde acima para baixar direto o pacote <strong><code>roms10gb.zip</code></strong> (7,4 GB — já vem com Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, Nintendo 64 e PlayStation 1 prontos).",
+              danger: "<strong>⚠️ NÃO tente abrir nem extrair o <code>roms10gb.zip</code> no seu " + deviceLabel + "!</strong> Deixe ele paradinho na pasta <strong>Downloads</strong> fechado em <code>.zip</code> mesmo — você <strong>não</strong> precisa de ZArchiver, WinRAR nem de nenhum app de extração. Quem extrai tudo sozinho é o próprio Xbox no item 4 abaixo!"
             },
             {
               where: deviceWhere,
-              text: isPc
-                ? "Extraia o arquivo baixado no Windows (botão direito em cima de <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong>) para abrir as pastas dos consoles (<code>snes</code>, <code>megadrive</code>, <code>psx</code>...)."
-                : "Extraia o arquivo <code>roms10gb.zip</code> no seu celular (no Android use o app gratuito <strong>ZArchiver</strong> &rarr; <strong>Extrair aqui</strong>; no iPhone toque no arquivo pelo app <strong>Arquivos</strong>) para abrir as pastas dos consoles."
-            },
-            {
-              where: deviceWhere,
-              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; clique no menu da esquerda em <strong>File Explorer</strong> &rarr; entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> &rarr; <strong>LocalState</strong>. Se não existir a pasta <code>roms</code>, clique em <strong>Create New Folder</strong> e crie com o nome <code>roms</code>.",
+              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; no menu da esquerda " + (isPc ? "clique" : "toque") + " em <strong>File explorer</strong> &rarr; entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> (começa com <code>1e4cf179...</code>) &rarr; " + (isPc ? "clique" : "toque") + " em <strong><code>LocalState</code></strong> para entrar dentro dela.",
+              note: "💡 <strong>Não precisa criar a pasta <code>roms</code> à mão!</strong> O próprio arquivo <code>roms10gb.zip</code> já cria a pasta <code>roms</code> automaticamente dentro de <code>LocalState</code> quando o Xbox extrair. <em>(Se a pasta do RetroArch ainda não aparecer em LocalAppData, abra o RetroArch 1 vez na TV, feche e atualize a página.)</em>",
               print: isPc
                 ? {
-                    file: "p7-retroarch-file-explorer.jpg",
-                    alt: "Device Portal File Explorer criando pasta ROMs dentro de LocalState",
-                    caption: "Dentro de <code>LocalState</code> do RetroArch, crie a pasta <code>roms</code> (se não existir) e clique para entrar nela."
+                    file: "p7-retroarch-localstate-pc.jpg",
+                    alt: "Device Portal File explorer dentro de LocalAppData, pasta do RetroArch e LocalState no PC",
+                    caption: "Siga os círculos verdes: <strong>①</strong> clique em <strong>File explorer</strong> → <strong>②</strong> entre até o caminho no topo terminar em <strong><code>\\ LocalState \\</code></strong>."
                   }
                 : {
-                    file: "p7-retroarch-file-explorer-mobile.jpg",
-                    alt: "Device Portal File Explorer no celular criando pasta roms dentro de LocalState",
-                    caption: "No celular: dentro de <code>LocalState</code>, toque em <strong>Create New Folder</strong>, digite <code>roms</code> e toque em <strong>OK</strong>."
+                    file: "p7-retroarch-localstate-mobile.jpg",
+                    alt: "Device Portal File explorer no celular mostrando caminho terminando em LocalState",
+                    caption: "No celular: entre em <strong>File explorer → LocalAppData → RetroArch (1e4cf179...) → LocalState</strong>. Só avance quando o topo terminar em <strong><code>\\ LocalState \\</code></strong>!"
                   }
             },
             {
               where: deviceWhere,
-              text: "Já dentro da pasta <code>roms</code>, clique em <strong>Escolher arquivo</strong> (<em>Choose file</em>) e depois no botão verde <strong>Upload</strong> para enviar os jogos extraídos.",
+              text: "Já dentro de <strong><code>LocalState</code></strong>, " + (isPc ? "clique" : "toque") + " em <strong>Escolher arquivo</strong> (<em>Choose File</em>), selecione o arquivo <strong><code>roms10gb.zip</code></strong> fechado (fica na pasta <strong>Downloads</strong>) e depois " + (isPc ? "clique" : "toque") + " no botão verde <strong>Upload</strong>.",
               print: isPc
                 ? {
-                    file: "p7-retroarch-upload-roms.jpg",
-                    alt: "Botão verde Upload e Escolher arquivo dentro da pasta ROMs no Device Portal",
-                    caption: "Escolha os jogos extraídos e clique no botão verde <strong>Upload</strong>."
+                    file: "p7-retroarch-upload-zip-pc.jpg",
+                    alt: "Botão Escolher arquivo com roms10gb.zip selecionado e botão verde Upload no Device Portal",
+                    caption: "<strong>①</strong> Clique em <strong>Escolher arquivo</strong> e escolha <code>roms10gb.zip</code> (fechado, sem extrair) → <strong>②</strong> clique no botão verde <strong>Upload</strong>."
                   }
                 : {
-                    file: "p7-retroarch-upload-roms-mobile.jpg",
-                    alt: "Botão verde Upload e Choose File no celular dentro da pasta roms no Device Portal",
-                    caption: "No celular: toque em <strong>Choose File</strong>, selecione o arquivo do jogo, toque no botão verde <strong>Upload</strong> e aguarde o visto verde!"
+                    file: "p7-retroarch-upload-zip-mobile.jpg",
+                    alt: "Tela do celular tocando em Escolher arquivo para pegar roms10gb.zip e depois no botão verde Upload",
+                    caption: "No celular: <strong>①</strong> toque em <strong>Escolher arquivo</strong> (<em>Choose File</em>) e selecione <code>roms10gb.zip</code> → <strong>②</strong> toque no botão verde <strong>Upload</strong>."
+                  }
+            },
+            {
+              where: deviceWhere,
+              text: "<strong>A TELA MAIS IMPORTANTE:</strong> assim que " + (isPc ? "clicar" : "tocar") + " em <strong>Upload</strong>, vai aparecer uma janelinha perguntando em inglês: <strong><code>Extract zip file contents to this directory?</code></strong> (que significa: <em>\"Deseja extrair os jogos desse arquivo zip nesta pasta?\"</em>). <strong>" + (isPc ? "Clique" : "Toque") + " em OK!</strong>",
+              danger: "<strong>⚠️ Aperte SEMPRE em OK — NUNCA em Cancelar!</strong> Não tenha medo: esse aviso <strong>NÃO apaga nada</strong> do seu Xbox — é ele que faz o console extrair sozinho a pasta <code>roms</code> com todos os consoles prontos!",
+              print: isPc
+                ? {
+                    file: "p7-retroarch-extract-ok-pc.jpg",
+                    alt: "Janela Extract zip file contents to this directory no computador destacando o botão OK em verde",
+                    caption: "Apareceu <strong>Extract zip file contents to this directory?</strong> → clique no botão <strong>OK</strong> (nunca em Cancelar)!"
+                  }
+                : {
+                    file: "p7-retroarch-extract-ok-mobile.jpg",
+                    alt: "Janela Extract zip file contents to this directory no celular destacando o botão OK em verde",
+                    caption: "No celular: apareceu <strong>Extract zip file contents to this directory?</strong> → toque sempre em <strong>OK</strong>!"
+                  }
+            },
+            {
+              where: deviceWhere,
+              text: "Agora <strong>aguarde com paciência</strong>: vai aparecer uma <strong>bolinha girando</strong> enquanto o arquivo de 7,4 GB sobe pelo Wi-Fi e é extraído no Xbox. <strong>Não existe barra de porcentagem</strong> — é 100% normal e leva em média <strong>5 a 20 minutos</strong> dependendo do Wi-Fi. Quando terminar, aparece o <strong>visto verde ✅ (<code>roms10gb.zip uploaded.</code>)</strong> e a pasta <strong><code>roms</code></strong> surge automaticamente na lista lá embaixo!",
+              note: isPc
+                ? "⏳ <strong>Não feche esta aba do navegador</strong> nem desligue o computador até aparecer o visto verde ✅!"
+                : "⏳ <strong>MUITO IMPORTANTE NO CELULAR:</strong> não feche esta aba, não saia para outro aplicativo e <strong>toque na tela de vez em quando</strong> para o celular não apagar a tela e cancelar o envio!",
+              print: isPc
+                ? {
+                    file: "p7-retroarch-upload-concluido-pc.jpg",
+                    alt: "Visto verde roms10gb.zip uploaded e pastas extraídas automaticamente dentro do File explorer no PC",
+                    caption: "<strong>①</strong> Visto verde ✅ confirma que terminou → <strong>②</strong> a pasta <strong>roms</strong> aparece pronta na lista abaixo!"
+                  }
+                : {
+                    file: "p7-retroarch-upload-concluido-mobile.jpg",
+                    alt: "Comparação no celular mostrando a bolinha girando durante o envio à esquerda e o visto verde com a pasta roms criada sozinha à direita",
+                    caption: "<strong>Esquerda:</strong> bolinha girando (aguarde com a tela acesa). <strong>Direita:</strong> visto verde ✅ + pasta <strong>roms</strong> pronta!"
                   }
             }
           ],
           videos: isPc
             ? [
-                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Subindo jogos pela memória interna (File Explorer → roms)" }
+                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Enviando o arquivo .zip e clicando em OK para o Xbox extrair sozinho" },
+                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" }
               ]
             : [
-                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Subindo jogos pela memória interna pelo celular (File Explorer)" }
+                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" },
+                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Navegando no File Explorer pelo celular" }
               ],
           dangerBox: {
             title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
-            body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro é um limite do navegador em alguns Xbox One.<br><br>" +
+            body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro é um limite temporário do navegador em alguns Xbox One para arquivos muito grandes.<br><br>" +
                   "<strong>Siga exatamente esta ordem:</strong><br>" +
                   "1) <strong>1ª opção (recomendada):</strong> passe o <code>roms10gb.zip</code> por um <strong>pendrive ou HD externo</strong>.<br>" +
                   "2) <strong>2ª opção (só se não tiver pendrive/HD):</strong> baixe jogos individuais menores pelo nosso <strong>portal de jogos</strong> e envie um por vez.",
@@ -1452,8 +1489,24 @@
               { label: "2ª Alternativa (sem pendrive): Baixar jogos individuais no portal", style: "btn-secondary", href: URLS.acesso }
             ]
           },
-          checkpoint: "As pastas dos consoles (<code>snes</code>, <code>megadrive</code>, <code>psx</code>, <code>n64</code>...) já estão extraídas dentro de <code>LocalState/roms</code>.",
+          checkpoint: "Apareceu o <strong>visto verde ✅ (<code>roms10gb.zip uploaded.</code>)</strong> e a pasta <strong><code>roms</code></strong> surgiu dentro de <code>LocalState</code> (com as pastas dos consoles dentro).",
           helps: [
+            {
+              q: "Apareceu uma janela em inglês 'Extract zip file contents to this directory?' — posso apertar OK?",
+              a: "<p><strong>SIM! Aperte sempre OK!</strong> Essa mensagem só pergunta se você quer que o Xbox extraia os jogos do arquivo <code>.zip</code> dentro dessa pasta. <strong>Ela não apaga nada</strong> do seu console — se apertar Cancelar, o Xbox não extrai os jogos.</p>"
+            },
+            {
+              q: "Ficou uma bolinha girando sem mostrar porcentagem — travou?",
+              a: "<p><strong>Não travou!</strong> O Xbox Device Portal não mostra barra de porcentagem durante o envio e extração. Como o <code>roms10gb.zip</code> tem 7,4 GB, leva em média <strong>5 a 20 minutos</strong> no Wi-Fi. Mantenha a aba aberta e a tela acesa até aparecer o visto verde ✅. <em>(Se aparecer mensagem vermelha de erro <code>0x80070070</code> ou <code>File move failed</code>, siga as alternativas da caixa vermelha acima.)</em></p>"
+            },
+            {
+              q: "Não achei a pasta do RetroArch (1e4cf179...) dentro de LocalAppData",
+              a: "<p>A pasta só é criada pelo Xbox depois que você abre o emulador pela primeira vez. <strong>Abra o RetroArch uma vez na TV</strong>, aguarde chegar no menu principal, feche e atualize a página do Device Portal no navegador.</p>"
+            },
+            {
+              q: "Eu já tinha criado a pasta roms antes e enviei o roms10gb.zip dentro dela",
+              a: "<p><strong>Sem problema nenhum!</strong> Como o <code>roms10gb.zip</code> já vem com uma pasta <code>roms</code> dentro, os seus jogos só vão ficar em <code>LocalState &rarr; roms &rarr; roms</code>. No próximo passo (Análise Manual), basta entrar mais um nível até ver as pastas dos consoles (<code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...).</p>"
+            },
             {
               q: "Enviei apenas 1 jogo individual solto dentro da pasta roms",
               a: "<p>Você pode abrir direto em <strong>Carregar Conteúdo &rarr; roms &rarr; arquivo do jogo</strong> (arquivos de Super Nintendo como <code>.sfc</code>, <code>.smc</code>, <code>.fig</code> e <code>.zip</code> funcionam direto, sem precisar renomear). Se aparecer <em>No cores available</em> ou a pasta aparecer vazia (<em>No Items</em>), avance para o próximo passo (<strong>Análise Manual</strong>) selecionando a própria pasta <code>roms</code>.</p>"
@@ -1488,7 +1541,7 @@
           },
           {
             where: "xbox",
-            text: "Clique em <strong>Diretório de conteúdo</strong>, entre na pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>E:\\</code> ou <code>D:\\</code>" : "em <code>LocalState/ROMs</code>") + ", ex.: <code>snes</code>, <code>megadrive</code>, <code>psx</code>) e clique lá no topo em <strong>&lt;Analisar este diretório&gt;</strong>.",
+            text: "Clique em <strong>Diretório de conteúdo</strong>, entre na pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>E:\\</code> ou <code>D:\\</code> &rarr; <code>roms</code>" : "em <code>LocalState/roms</code>") + ", ex.: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>) e clique lá no topo em <strong>&lt;Analisar este diretório&gt;</strong>.",
             print: isUsb
               ? {
                   file: "p8-retroarch-diretorio-usb.jpg",
@@ -1530,17 +1583,17 @@
           }
         ],
         table: {
-          headers: ["Videogame", "Núcleo (motor) para escolher"],
+          headers: ["Videogame (pasta dentro de roms)", "Núcleo (motor) para escolher"],
           rows: [
-            ["Super Nintendo (SNES)", "Snes9x (Current)"],
-            ["Mega Drive / Master System", "Genesis Plus GX"],
-            ["Nintendinho (NES)", "FCEUmm ou Nestopia UE"],
-            ["PlayStation 1 (PS1 / PSX)", "SwanStation ou PCSX ReARMed"],
-            ["Nintendo 64 (N64)", "Mupen64Plus-Next"],
-            ["Game Boy Advance (GBA)", "mGBA"],
-            ["Game Boy / Color (GB/GBC)", "Gambatte"],
-            ["Arcade / Fliperama / Neo Geo", "FinalBurn Neo (FBNeo)"],
-            ["Atari 2600", "Stella"]
+            ["Super Nintendo — pasta snes", "Snes9x (Current)"],
+            ["Mega Drive (genesis) / Master System (sms)", "Genesis Plus GX"],
+            ["Nintendinho — pasta nes", "FCEUmm ou Nestopia UE"],
+            ["PlayStation 1 — pasta psx", "SwanStation ou PCSX ReARMed"],
+            ["Nintendo 64 — pasta n64", "Mupen64Plus-Next"],
+            ["Game Boy Advance — pasta gba", "mGBA"],
+            ["Game Boy (gb) / Color (gbc)", "Gambatte"],
+            ["Arcade / Fliperama — pasta arcade", "FinalBurn Neo (FBNeo)"],
+            ["Atari 2600 — pasta a26", "Stella"]
           ]
         },
         videos: [
