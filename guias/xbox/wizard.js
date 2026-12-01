@@ -33,6 +33,7 @@
     xeniaModo: "app",  // "app" (principal: novo Xenia com catalogo) | "fallback" (Companion/portal)
     ps2Modo: "app",    // "app" (principal: novo XBSX2 com catalogo + BIOS embutida) | "fallback" (BIOS manual + portal)
     passo: 0,          // 1..N quando em execucao; 0 = nas perguntas iniciais
+    parte: 0,          // 0 ou 1 em passos longos divididos em Parte 1 / Parte 2
     target: 0,         // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
     preparado: false   // true quando o console ja tem Modo Dev/espaco preparados (2o pacote ou link direto)
   };
@@ -191,14 +192,15 @@
     );
   }
 
-  function renderMicroList(items) {
+  function renderMicroList(items, startNum) {
     if (!items || !items.length) return "";
+    var offset = startNum || 1;
     var html = '<ol class="micro-list">';
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (typeof it === "string") {
         html += '<li class="micro-item">' +
-          '<div class="micro-num">' + (i + 1) + '</div>' +
+          '<div class="micro-num">' + (i + offset) + '</div>' +
           '<div class="micro-text">' + it + '</div>' +
         '</li>';
       } else {
@@ -213,7 +215,7 @@
         var dangerHtml = it.danger ? '<div class="micro-note micro-note-danger">' + it.danger + '</div>' : '';
         var tipHtml = it.note ? '<div class="micro-note">' + it.note + '</div>' : '';
         html += '<li class="micro-item">' +
-          '<div class="micro-num">' + (i + 1) + '</div>' +
+          '<div class="micro-num">' + (i + offset) + '</div>' +
           '<div class="micro-text">' +
             renderWhere(it.where) +
             (it.dangerFirst ? dangerHtml : '') +
@@ -317,6 +319,8 @@
       badge: "Modo Desenvolvedor",
       title: "Ative o Modo Desenvolvedor no Xbox",
       sub: "É o modo oficial e gratuito da Microsoft que permite rodar os emuladores sem alterar nem danificar o seu videogame. Siga as fotos na ordem abaixo (toque em qualquer imagem para ampliar):",
+      splitAt: 4,
+      partTitles: ["Parte 1 de 2 · App na TV e cadastro grátis", "Parte 2 de 2 · Digitar código e entrar no Modo Dev"],
       actions: [
         { label: "Abrir site da Microsoft para conta grátis (storedeveloper.microsoft.com)", href: URLS.storeDeveloper, style: "btn-blue" }
       ],
@@ -367,10 +371,15 @@
         },
         {
           where: deviceWhere,
-          text: "Depois de concluir o cadastro, no menu da esquerda do site clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong> — se o menu do Partner Center mostrar apenas <em>Página Inicial, Aplicativos e jogos, Ganhos, Insights</em>, clique primeiro em <strong>Aplicativos e jogos &rarr; Serviços do Xbox &rarr; Xbox development consoles</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
+          text: "<strong>Conclua a verificação gratuita de identidade:</strong> o site da Microsoft vai pedir uma foto frente e verso de um documento oficial (<strong>RG ou CNH</strong>) e uma <strong>selfie</strong> para confirmar que você é pessoa física (não cobra nada nem pede cartão). Assim que finalizar, o site abre o painel <strong>Partner Center / Central de Parceiros</strong>.",
+          note: "💡 Se der erro na foto do documento, abra o mesmo site pelo navegador <strong>Microsoft Edge</strong>."
+        },
+        {
+          where: deviceWhere,
+          text: "No painel do Partner Center, no menu da esquerda clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong> — se o menu mostrar apenas <em>Página Inicial, Aplicativos e jogos, Ganhos, Insights</em>, clique primeiro em <strong>Aplicativos e jogos &rarr; Serviços do Xbox &rarr; Xbox development consoles</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
           note: isPc
-            ? "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no <strong>2º vídeo</strong> logo abaixo — ele mostra clique por clique!"
-            : "💡 No celular, se o botão <strong>+</strong> ficar escondido no canto direito, toque nos 3 pontinhos (<strong>⋮</strong>) do navegador e marque <strong>Para computador</strong> — o <strong>2º vídeo</strong> abaixo mostra exatamente no celular!",
+            ? "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no vídeo logo abaixo — ele mostra clique por clique!"
+            : "💡 No celular, se o botão <strong>+</strong> ficar escondido no canto direito, toque nos 3 pontinhos (<strong>⋮</strong>) do navegador e marque <strong>Para computador</strong> — o vídeo abaixo mostra exatamente no celular!",
           print: isPc
             ? {
                 file: "p1-gerenciar-dispositivos-mais.jpg",
@@ -401,7 +410,7 @@
         {
           where: "xbox",
           text: "Olhe para a TV: assim que aparecer <strong>Console já está ativado</strong>, clique no botão verde <strong>Mudar e reiniciar</strong> (<em>Switch and restart</em>) e aguarde carregar.",
-          note: "⏳ Na primeira vez, o Xbox pode demorar alguns minutos reiniciando. <strong>Não desligue da tomada!</strong>",
+          note: "⏳ Na primeira vez, o Xbox pode demorar alguns minutos reiniciando. <strong>Não desligue da tomada!</strong> Se passar de <strong>10 minutos</strong> parado sem sair da tela verde, tire foto e chame o suporte no WhatsApp.",
           print: {
             file: "p1-mudar-e-reiniciar.jpg",
             alt: "Botão verde Mudar e reiniciar no Xbox",
@@ -430,11 +439,11 @@
         },
         {
           q: "Na página 'Gerenciar dispositivos do Xbox' não aparece onde digitar o código",
-          a: "<p>Clique no sinal de <strong>+</strong> no canto direito da página (como no print do item 4 acima). Só depois disso aparece a opção <em>Enter activation code</em>.</p>"
+          a: "<p>Clique no sinal de <strong>+</strong> no canto direito da página (como no print do item 5 acima). Só depois disso aparece a opção <em>Enter activation code</em>.</p>"
         },
         {
           q: "Ficou vários minutos carregando depois do Mudar e reiniciar",
-          a: "<p><strong>Não desligue da tomada!</strong> Na primeira entrada no Modo Dev, o Xbox demora mesmo alguns minutos para preparar o sistema.</p>"
+          a: "<p><strong>Não desligue da tomada!</strong> Na primeira entrada no Modo Dev, o Xbox demora mesmo alguns minutos para preparar o sistema. Se <strong>passar de 10 minutos</strong> sem sair do logo verde, tire foto da tela e chame o suporte no WhatsApp.</p>"
         }
       ]
     });
@@ -462,7 +471,7 @@
           : ((jogo === "xenia" || jogo === "ps2")
             ? "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (" + (jogo === "xenia" ? "cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB" : "cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB") + "). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o " + (jogo === "xenia" ? "Xenia" : "XBSX2") + ").<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam!" +
               (isPc ? "</p>" + renderActions([{ label: "Mudar para caminho com Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 2 } }]) : "</p>")
-            : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal:</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com o espaço que ele deixar (ex.: 5 GB ou 12 GB):</strong> use um <strong>pendrive/HD externo</strong> para os jogos ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>")
+            : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com menos de 18 GB (ex.: 5 GB ou 12 GB):</strong> nesse caso, <strong>não envie o pacote completo <code>roms10gb.zip</code> para a memória interna</strong> no Passo 7 (ele exige pelo menos 18 GB para extrair e dará erro <code>0x80070070</code>) — use um <strong>pendrive/HD externo</strong> ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>")
       }
     ];
 
@@ -611,12 +620,12 @@
           },
           {
             where: "phone",
-            text: "Vai aparecer o aviso <strong>'Sua conexão não é particular'</strong> — <strong>é 100% normal e seguro!</strong> Toque em <strong>Avançado</strong> (ou <em>Mostrar detalhes</em>) e depois em <strong>Ir para 192.168... (não seguro)</strong>.",
+            text: "Vai aparecer um aviso de segurança (<strong>'Sua conexão não é particular'</strong> no Android ou <strong>'Esta conexão não é privada'</strong> no iPhone) — <strong>é 100% normal e seguro!</strong><br>• <strong>Android (Chrome):</strong> toque em <strong>Avançado</strong> &rarr; <strong>Ir para 192.168... (não seguro)</strong>.<br>• <strong>iPhone (Safari):</strong> toque em <strong>Mostrar detalhes</strong> &rarr; <strong>visitar este site</strong>.",
             note: "💡 Dica no Chrome do celular: toque nos 3 pontinhos (<strong>⋮</strong>) lá no topo e marque <strong>Para computador</strong> — assim o painel do Xbox aparece inteirinho na tela sem cortar os botões!",
             print: {
               file: "p4-aviso-seguranca-navegador-mobile.jpg",
               alt: "Tela de aviso Sua conexão não é particular no celular tocando em Avançado e Ir para 192.168 não seguro",
-              caption: "No celular: toque em <strong>Avançado</strong> (esquerda) e depois em <strong>Ir para 192.168... (não seguro)</strong> (direita)."
+              caption: "No Chrome do celular: toque em <strong>Avançado</strong> (esquerda) e depois em <strong>Ir para 192.168... (não seguro)</strong> (direita). No Safari do iPhone: <strong>Mostrar detalhes</strong> → <strong>visitar este site</strong>."
             }
           },
           {
@@ -666,7 +675,7 @@
         },
         {
           q: "Pediu usuário e senha ao abrir a página",
-          a: "<p>Digite o usuário e a senha que você criou em <strong>Remote Access Settings &rarr; Authentication</strong> no passo anterior (ou desative o Authentication lá no Xbox).</p>"
+          a: "<p>Isso só aparece se a opção <strong>Authentication</strong> tiver sido marcada lá no Xbox. Como no Passo 3 recomendamos deixá-la desmarcada, abra <strong>Remote Access Settings</strong> no Xbox, desmarque <em>Require authentication</em> e clique em <em>Close</em> (ou digite o usuário e a senha que você cadastrou lá).</p>"
         }
       ]
     });
@@ -744,6 +753,10 @@
       {
         q: "A tela pediu 'Choose any necessary dependencies' — o que eu coloco?",
         a: "<p><strong>Nada!</strong> O emulador é um arquivo único. Clique direto no botão verde <strong>Start</strong> (print do item 3).</p>"
+      },
+      {
+        q: "Cliquei em Done mas o emulador não aparece em Games and apps na TV",
+        a: "<p>O emulador aparece imediatamente em <em>Games and apps</em> assim que a instalação termina. Se não apareceu (ou mostrou <em>No status information available</em>), a instalação <strong>não foi concluída</strong>.<br>Repita <strong>Add &rarr; Escolher arquivo &rarr; Next &rarr; Start</strong> e aguarde a barrinha verde chegar ao fim e mostrar <strong><code>Package Successfully Registered</code></strong> antes de clicar em <strong>Done</strong>. Se continuar sem aparecer, tire foto da seção <em>My games &amp; apps</em> no navegador e mande no nosso WhatsApp.</p>"
       }
     ];
     if (jogo === "xenia") {
@@ -886,18 +899,18 @@
         },
         {
           where: "xbox",
-          text: "Na linha <strong>App type</strong> (embaixo), mude de <code>App</code> para <strong><code>Game</code></strong>. Depois volte ao Dev Home e clique em <strong>Restart console</strong> (reiniciar o Xbox) para aplicar!",
+          text: "Na linha <strong>App type</strong> (embaixo), mude de <code>App</code> para <strong><code>Game</code></strong>. Depois volte ao Dev Home e clique em <strong>Restart console</strong> (reiniciar o Xbox) para aplicar.<br><strong>Após o Xbox reiniciar:</strong> confira em <strong>Test accounts</strong> se sua conta continua com o visto verde ✅ (se o Modo Dev tiver iniciado sem conta conectada, clique em <em>Add existing</em> para entrar de novo).",
           print: {
             file: "p6-app-type-game.jpg",
             alt: "Tela App details com App type alterado para Game em verde",
-            caption: "Deixe exatamente assim: <strong>App type → Game</strong>. Depois reinicie o Xbox pelo botão <em>Restart console</em>."
+            caption: "Deixe exatamente assim: <strong>App type → Game</strong>. Depois clique em <em>Restart console</em> e confira se sua conta continua logada com visto verde ✅."
           }
         }
       ],
       videos: [
         { src: "videos/SPRt7lwKtkY/03-view-mudar-app-para-game.mp4", start: 245, end: 295, title: "Apertar View (2 quadradinhos) e mudar de App para Game" }
       ],
-      checkpoint: "O Xbox reiniciou, sua conta está logada e o emulador está marcado como <strong>Game</strong>.",
+      checkpoint: "O Xbox reiniciou, você confirmou em <strong>Test accounts</strong> que sua conta está logada com visto verde ✅ e o emulador está marcado como <strong>Game</strong>.",
       helps: [
         {
           q: "Abri o emulador e deu tela toda preta ou erro 0x8004090A",
@@ -1039,7 +1052,7 @@
             {
               where: "xbox",
               text: "Coloque a seleção em cima da capa do jogo que você quer e aperte <strong>A</strong>. Na janela <strong>Detalhes do Jogo</strong>, confira a versão selecionada e aperte <strong>A</strong> no botão verde <strong>Adicionar a Fila</strong>.",
-              note: "💡 Em jogos de mais de 1 disco (ex.: GTA V), o botão aparece como <strong>Baixar Todos os Discos (Fila)</strong> — clique nele que o Xenia baixa e instala todos os discos sozinho na ordem certa!",
+              note: "💡 Em jogos de mais de 1 disco (ex.: GTA V), o botão mostra a quantidade de discos (ex.: <strong>Baixar Todos os 2 Discos (Fila)</strong>) — clique nele que o Xenia baixa e instala todos os discos sozinho na ordem certa!",
               print: {
                 file: "xenia-app-02-detalhes-versao.jpg",
                 alt: "Modal Detalhes do Jogo mostrando a lista de versões e o botão verde Adicionar a Fila",
@@ -1357,19 +1370,31 @@
         // RAMO: RETROARCH + PENDRIVE/HD
         steps.push({
           badge: "Jogos Clássicos · Pendrive / HD",
-          title: "Baixe o pacote de 10 GB e extraia no pendrive/HD",
-          sub: "Pelo pendrive/HD é muito mais rápido e você nunca enfrenta limite de upload do navegador.",
+          title: "Prepare o pendrive/HD e extraia o pacote de 10 GB nele",
+          sub: "Pelo pendrive/HD é muito mais rápido e você nunca enfrenta limite de upload do navegador. Primeiro garanta que o pendrive está em NTFS com permissão liberada para o Xbox:",
           actions: [
-            { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb }
+            { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb },
+            { label: "Baixar XboxMediaUSB v2.2 (libera permissões do pendrive/HD para o Xbox)", href: URLS.xboxMediaUsb, style: "btn-blue" }
           ],
           items: [
             {
               where: "pc",
-              text: "Clique no botão verde acima para baixar direto o arquivo <code>roms10gb.zip</code> (7,4 GB — já vem com Atari, NES, SNES, Mega Drive, Game Boy, Arcade, N64 e PS1 prontos)."
+              dangerFirst: true,
+              danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD! Faça cópia do que precisar antes e <strong>confira a letra e o tamanho do drive</strong> no Windows.<br>💡 <strong>Seu pendrive/HD já está em NTFS (e já tem jogos)?</strong> <strong>NÃO precisa formatar!</strong> Apenas aplique a permissão com o <strong>XboxMediaUSB v2.2</strong> abaixo.",
+              text: "<strong>Prepare o pendrive/HD (16 GB ou mais recomendado) em NTFS e libere as permissões:</strong><br>1) No Windows, abra <strong>Este Computador</strong> &rarr; botão direito no pendrive &rarr; <strong>Propriedades</strong>. Se já disser <strong>NTFS</strong>, pule para o passo 2; se disser <em>FAT32</em> ou <em>exFAT</em>, clique com o botão direito &rarr; <strong>Formatar...</strong> &rarr; escolha <strong>NTFS</strong> &rarr; marque <strong>Formatação rápida</strong> &rarr; <strong>Iniciar</strong>.<br>2) Abra o <strong>XboxMediaUSB v2.2</strong> (botão azul acima), selecione a letra do pendrive na direita e clique em <strong>Add permissions to drive</strong>.",
+              print: {
+                file: "p7-retroarch-xboxmediausb.jpg",
+                alt: "Tela do programa XboxMediaUSB aplicando permissões no USB",
+                caption: "No XboxMediaUSB, escolha a letra do seu pendrive na direita e clique em <strong>Add permissions to drive</strong>."
+              }
             },
             {
               where: "pc",
-              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e extraia direto para o seu pendrive ou HD externo (o pacote já cria sozinho a pasta <code>roms</code> com todas as pastas dos consoles dentro: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...)."
+              text: "Clique no botão verde acima para baixar direto o arquivo <code>roms10gb.zip</code> (7,4 GB — já vem com Atari, NES, SNES, Mega Drive, Game Boy, Arcade, N64, PS1 e outros clássicos prontos)."
+            },
+            {
+              where: "pc",
+              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e extraia direto para o seu pendrive ou HD externo (o pacote já cria sozinho a pasta <code>roms</code> com todas as pastas dos consoles dentro: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...). Depois <strong>ejete o pendrive com segurança</strong> do PC."
             },
             {
               where: "usb",
@@ -1390,16 +1415,11 @@
           videos: [
             { src: "videos/SPRt7lwKtkY/08-preparar-pendrive-hd-midia.mp4", start: 1995, end: 2195, title: "Preparar o pendrive/HD e escolher Mídia no Xbox" }
           ],
-          checkpoint: "A pasta <code>roms</code> extraída está no pendrive/HD e o USB está plugado no Xbox como <strong>Mídia</strong>.",
+          checkpoint: "O pendrive/HD está em <strong>NTFS</strong> com permissão liberada, a pasta <code>roms</code> extraída está nele e o USB está plugado no Xbox como <strong>Mídia</strong>.",
           helps: [
             {
               q: "O RetroArch não enxergou meu pendrive/HD no Xbox",
-              a: "<p>Use a ferramenta gratuita <strong>XboxMediaUSB v2.2</strong> no computador (selecione seu pendrive na direita e clique em <em>Add permissions to drive</em>) para liberar a leitura do pendrive no Xbox:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta XboxMediaUSB v2.2</a></p>",
-              print: {
-                file: "p7-retroarch-xboxmediausb.jpg",
-                alt: "Tela do programa XboxMediaUSB aplicando permissões no USB",
-                caption: "No XboxMediaUSB, escolha seu pendrive na direita e clique em <strong>Add permissions to drive</strong>."
-              }
+              a: "<p>Confirme que o pendrive está em <strong>NTFS</strong> e repita a permissão no <strong>XboxMediaUSB v2.2</strong> (selecione seu pendrive na direita e clique em <em>Add permissions to drive</em>) ou use o <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>, desmarcando <em>Formatar e preparar do zero (NTFS)</em> para não apagar seus jogos).</p>"
             }
           ]
         });
@@ -1409,6 +1429,8 @@
           badge: "Jogos Clássicos · Memória Interna",
           title: "Baixe o pacote de 10 GB e envie direto para o Xbox (sem extrair!)",
           sub: "Você NÃO precisa extrair nada no seu " + deviceLabel + " nem instalar ZArchiver ou WinRAR! Basta enviar o arquivo .zip fechado pelo navegador e apertar OK — o próprio Xbox extrai todos os jogos sozinho.",
+          splitAt: 2,
+          partTitles: ["Parte 1 de 2 · Baixar pacote e abrir pasta LocalState", "Parte 2 de 2 · Enviar .zip e apertar OK"],
           actions: [
             { label: "Baixar Pacote Completo de Jogos Clássicos (10 GB) — link direto", href: URLS.roms10gb }
           ],
@@ -1420,8 +1442,9 @@
           items: [
             {
               where: deviceWhere,
-              text: (isPc ? "Clique" : "Toque") + " no botão verde acima para baixar direto o pacote <strong><code>roms10gb.zip</code></strong> (7,4 GB — já vem com Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, Nintendo 64 e PlayStation 1 prontos).",
-              danger: "<strong>⚠️ NÃO tente abrir nem extrair o <code>roms10gb.zip</code> no seu " + deviceLabel + "!</strong> Deixe ele paradinho na pasta <strong>Downloads</strong> fechado em <code>.zip</code> mesmo — você <strong>não</strong> precisa de ZArchiver, WinRAR nem de nenhum app de extração. Quem extrai tudo sozinho é o próprio Xbox no item 4 abaixo!"
+              text: (isPc ? "Clique" : "Toque") + " no botão verde acima para baixar direto o pacote <strong><code>roms10gb.zip</code></strong> (7,4 GB — já vem com Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, Nintendo 64, PlayStation 1 e outros clássicos prontos).",
+              danger: "<strong>⚠️ NÃO tente abrir nem extrair o <code>roms10gb.zip</code> no seu " + deviceLabel + "!</strong> Deixe ele paradinho na pasta <strong>Downloads</strong> fechado em <code>.zip</code> mesmo — você <strong>não</strong> precisa de ZArchiver, WinRAR nem de nenhum app de extração. Quem extrai tudo sozinho é o próprio Xbox na Parte 2!",
+              note: "💡 Reservou menos de <strong>18 GB</strong> no Passo 2 (ex.: 5 GB ou 12 GB)? Pule o pacote de 10 GB e use <strong>jogos individuais menores</strong> pelo portal da loja na Parte 2 (ou um pendrive/HD)."
             },
             {
               where: deviceWhere,
@@ -1491,12 +1514,12 @@
           ],
           videos: isPc
             ? [
-                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Enviando o arquivo .zip e clicando em OK para o Xbox extrair sozinho" },
-                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" }
+                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" },
+                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Enviando o arquivo .zip e clicando em OK para o Xbox extrair sozinho" }
               ]
             : [
-                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" },
-                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Navegando no File Explorer pelo celular" }
+                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Navegando no File Explorer pelo celular" },
+                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" }
               ],
           dangerBox: isPc
             ? {
@@ -1696,7 +1719,7 @@
               },
               {
                 where: "xbox",
-                text: "Abra o <strong>XBSX2</strong> em <em>Games and apps</em> na TV, vá em <strong>Config.</strong> (canto superior direito) &rarr; aba <strong>Diretórios</strong> &rarr; <strong>ROMs Directory</strong> e selecione a pasta <code>ps2</code> do seu pendrive/HD externo (<code>D:\\</code> ou <code>E:\\</code>)."
+                text: "Abra o <strong>XBSX2</strong> em <em>Games and apps</em> na TV, vá em <strong>Config.</strong> (canto superior direito) &rarr; aba <strong>Folder Settings</strong> (em português pode aparecer como <strong>Configurações do Perfil</strong> ou <strong>Diretórios</strong> — ícone de pasta) &rarr; <strong>ROMs Directory</strong> e selecione a pasta <code>ps2</code> do seu pendrive/HD externo (<code>D:\\</code> ou <code>E:\\</code>)."
               }
             ],
             checkpoint: "O pendrive/HD está plugado como <strong>Mídia</strong> no Xbox e configurado em <strong>ROMs Directory</strong> dentro do XBSX2.",
@@ -2046,8 +2069,8 @@
     if (!state.console) {
       return {
         key: "console",
-        stepLabel: "Pergunta 1 de 4",
-        pct: 10,
+        stepLabel: "Pergunta 1",
+        pct: 25,
         title: "Qual é o seu console Xbox?",
         sub: "Escolha o modelo do seu videogame para mostrarmos os prints e arquivos exatos para ele.",
         choices: [
@@ -2071,8 +2094,8 @@
     if (!state.jogo) {
       return {
         key: "jogo",
-        stepLabel: "Pergunta 2 de 4",
-        pct: 30,
+        stepLabel: "Pergunta 2",
+        pct: 50,
         title: "Quais jogos você quer instalar agora?",
         sub: "Escolha um pacote por vez para seguir um passo a passo curto, com fotos de cada tela e sem confusão.",
         choices: [
@@ -2105,8 +2128,8 @@
         var isPs2Q = state.jogo === "ps2";
         return {
           key: "pc",
-          stepLabel: "Pergunta 3 de 4",
-          pct: 55,
+          stepLabel: "Pergunta 3",
+          pct: 75,
           title: "Você tem um computador ou notebook com Windows?",
           sub: isPs2Q
             ? "Para o novo XBSX2 de PlayStation 2, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (~25 MB) — a BIOS já vem pronta e você baixa todos os jogos direto na TV pelo controle!"
@@ -2132,8 +2155,8 @@
       }
       return {
         key: "pc",
-        stepLabel: "Pergunta 3 de 4",
-        pct: 55,
+        stepLabel: "Pergunta 3",
+        pct: 75,
         title: "Você tem um computador ou notebook com Windows?",
         sub: "Não precisa ser computador potente — ele serve só para baixar e passar os arquivos mais rápido.",
         choices: [
@@ -2161,8 +2184,8 @@
         var isPs2UsbQ = state.jogo === "ps2";
         return {
           key: "usb",
-          stepLabel: "Pergunta 4 de 4",
-          pct: 80,
+          stepLabel: "Última pergunta",
+          pct: 90,
           title: isPs2UsbQ ? "Onde você prefere guardar os jogos de PlayStation 2?" : "Onde você prefere guardar os jogos de Xbox 360?",
           sub: isPs2UsbQ
             ? "Com o novo XBSX2 você baixa os jogos de PS2 direto na TV pelo controle (e a BIOS já vem pronta)! Escolha onde quer salvar:"
@@ -2192,8 +2215,8 @@
       }
       return {
         key: "usb",
-        stepLabel: "Pergunta 4 de 4",
-        pct: 80,
+        stepLabel: "Última pergunta",
+        pct: 90,
         title: "Você tem um pendrive ou HD externo para os jogos?",
         sub: "Usar pendrive ou HD externo evita travamentos no navegador e cabe muito mais jogos.",
         choices: [
@@ -2333,16 +2356,29 @@
     }
     var idx = state.passo - 1;
     var step = steps[idx];
+    var hasSplit = !!(step.splitAt && step.items && step.items.length > step.splitAt);
+    if (!hasSplit) state.parte = 0;
+    else if (state.parte !== 0 && state.parte !== 1) state.parte = 0;
+
     var pct = Math.round((state.passo / steps.length) * 100);
 
     progArea.style.display = "block";
-    progLabel.textContent = "Passo " + state.passo + " de " + steps.length;
+    progLabel.textContent = "Passo " + state.passo + " de " + steps.length + (hasSplit ? " · Parte " + (state.parte + 1) + " de 2" : "");
     progPct.textContent = pct + "%";
     progFill.style.width = pct + "%";
 
-    var out = '<span class="stage-badge">Passo ' + state.passo + ' de ' + steps.length + ' · ' + step.badge + '</span>';
+    var out = '<span class="stage-badge">Passo ' + state.passo + ' de ' + steps.length + ' · ' + step.badge + (hasSplit ? ' · Parte ' + (state.parte + 1) + ' de 2' : '') + '</span>';
     out += '<h1 class="stage-title">' + step.title + '</h1>';
     out += '<p class="stage-sub">' + step.sub + '</p>';
+
+    if (hasSplit) {
+      var p0Label = (step.partTitles && step.partTitles[0]) || "Parte 1 de 2";
+      var p1Label = (step.partTitles && step.partTitles[1]) || "Parte 2 de 2";
+      out += '<div class="part-tabs">' +
+        '<button type="button" class="part-tab' + (state.parte === 0 ? ' active' : '') + '" data-part="0">' + p0Label + '</button>' +
+        '<button type="button" class="part-tab' + (state.parte === 1 ? ' active' : '') + '" data-part="1">' + p1Label + '</button>' +
+      '</div>';
+    }
 
     if (state.preparado && state.passo === 2) {
       out += '<div class="alert alert-danger"><strong>⚠️ ATENÇÃO: você já preparou o console para outro pacote!</strong>' +
@@ -2367,19 +2403,29 @@
       '</div>';
     }
 
-    if (step.actions) out += renderActions(step.actions);
-    if (step.visual) out += renderVisual(step.visual);
-    if (step.extraVisual) out += renderVisual(step.extraVisual);
-    if (step.items) out += renderMicroList(step.items);
+    if (!hasSplit || state.parte === 0) {
+      if (step.actions) out += renderActions(step.actions);
+      if (step.visual) out += renderVisual(step.visual);
+      if (step.extraVisual) out += renderVisual(step.extraVisual);
+    }
 
-    if (step.dangerBox) {
+    if (step.items) {
+      if (hasSplit) {
+        var slice = state.parte === 0 ? step.items.slice(0, step.splitAt) : step.items.slice(step.splitAt);
+        out += renderMicroList(slice, state.parte === 0 ? 1 : step.splitAt + 1);
+      } else {
+        out += renderMicroList(step.items, 1);
+      }
+    }
+
+    if (step.dangerBox && (!hasSplit || state.parte === 1)) {
       out += '<div class="alert alert-danger"><strong>' + step.dangerBox.title + '</strong>' +
         step.dangerBox.body +
         (step.dangerBox.actions ? '<div style="margin-top:10px;">' + renderActions(step.dangerBox.actions) + '</div>' : '') +
       '</div>';
     }
 
-    if (step.table) {
+    if (step.table && (!hasSplit || state.parte === 1)) {
       out += '<div class="table-wrap"><table><thead><tr>';
       step.table.headers.forEach(function (h) { out += '<th>' + h + '</th>'; });
       out += '</tr></thead><tbody>';
@@ -2396,24 +2442,33 @@
     }
 
     if (step.videos && step.videos.length) {
-      for (var v = 0; v < step.videos.length; v++) {
-        out += renderVideoClip(step.videos[v]);
+      var vids = step.videos;
+      if (hasSplit && step.videos.length >= 2) {
+        vids = state.parte === 0 ? [step.videos[0]] : step.videos.slice(1);
+      }
+      for (var v = 0; v < vids.length; v++) {
+        out += renderVideoClip(vids[v]);
       }
     }
 
-    if (step.checkpoint) {
+    if (step.checkpoint && (!hasSplit || state.parte === 1)) {
       out += '<div class="alert alert-ok"><strong>Como saber que deu certo:</strong>' + step.checkpoint + '</div>';
     }
 
-    out += renderHelps(step.helps);
+    if (!hasSplit || state.parte === 1) {
+      out += renderHelps(step.helps);
+    }
 
     // Botoes de navegacao Voltar / Proximo
-    var isLast = state.passo === steps.length;
+    var isLast = state.passo === steps.length && (!hasSplit || state.parte === 1);
+    var nextLabel = (hasSplit && state.parte === 0)
+      ? 'Continuar para a Parte 2 &rarr;'
+      : 'Já fiz, ir para o Passo ' + (state.passo + 1) + ' &rarr;';
     out += '<div class="nav-row">' +
       '<button type="button" id="btn-prev" class="btn btn-secondary">&larr; Voltar</button>' +
       (isLast
         ? '<button type="button" id="btn-finish" class="btn btn-blue">Instalar outro pacote de jogos</button>'
-        : '<button type="button" id="btn-next" class="btn">Já fiz, ir para o Passo ' + (state.passo + 1) + ' &rarr;</button>') +
+        : '<button type="button" id="btn-next" class="btn">' + nextLabel + '</button>') +
     '</div>';
 
     stage.innerHTML = out;
@@ -2426,6 +2481,15 @@
       dotsHtml += '<button type="button" class="' + dCls + '" data-step="' + d + '" title="Ir para passo ' + d + '">' + d + '</button>';
     }
     dotsEl.innerHTML = dotsHtml;
+
+    // Bind sub-step part tabs (Parte 1 / Parte 2)
+    stage.querySelectorAll("[data-part]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        state.parte = parseInt(tab.getAttribute("data-part"), 10) || 0;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
 
     // Bind lazy video posters
     stage.querySelectorAll(".video-poster").forEach(function (poster) {
@@ -2457,17 +2521,22 @@
       sw.addEventListener("click", function () {
         var patch = JSON.parse(sw.getAttribute("data-switch"));
         Object.keys(patch).forEach(function (k) { state[k] = patch[k]; });
+        state.parte = 0;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
     document.getElementById("btn-prev").addEventListener("click", function () {
-      if (state.passo > 1) {
+      if (hasSplit && state.parte === 1) {
+        state.parte = 0;
+      } else if (state.passo > 1) {
         state.passo -= 1;
+        state.parte = 0;
       } else {
         // Volta para a ultima pergunta de triagem
         state.passo = 0;
+        state.parte = 0;
         if (state.pc === "sim") {
           state.usb = null;
         } else {
@@ -2482,7 +2551,12 @@
     var nextBtn = document.getElementById("btn-next");
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
-        state.passo += 1;
+        if (hasSplit && state.parte === 0) {
+          state.parte = 1;
+        } else {
+          state.passo += 1;
+          state.parte = 0;
+        }
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -2496,6 +2570,7 @@
         state.xeniaModo = "app";
         state.ps2Modo = "app";
         state.passo = 0;
+        state.parte = 0;
         state.target = 5;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2505,13 +2580,16 @@
     dotsEl.querySelectorAll(".step-dot").forEach(function (dot) {
       dot.addEventListener("click", function () {
         state.passo = parseInt(dot.getAttribute("data-step"), 10);
+        state.parte = 0;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
+    var consoleLabel = state.console === "series" ? "Xbox Series S/X" : "Xbox One";
+    var jogoLabel = state.jogo === "xenia" ? "Xbox 360 (Xenia)" : (state.jogo === "ps2" ? "PS2 (XBSX2)" : "Clássicos (RetroArch)");
     var note = document.getElementById("whatsapp-note");
-    note.textContent = "Travou no Passo " + state.passo + " (" + step.badge + ")? Tire uma foto da tela e mande no nosso WhatsApp dizendo 'Passo " + state.passo + "'.";
+    note.textContent = "Travou nesta tela? Tire uma foto e mande no nosso WhatsApp informando: " + consoleLabel + ", " + jogoLabel + " e 'Guia Interativo · Passo " + state.passo + " (" + step.badge + ")'" + (hasSplit ? " (Parte " + (state.parte + 1) + " de 2)" : "") + ".";
   }
 
   document.getElementById("btn-reset").addEventListener("click", function () {
@@ -2522,6 +2600,7 @@
     state.xeniaModo = "app";
     state.ps2Modo = "app";
     state.passo = 0;
+    state.parte = 0;
     state.target = 0;
     state.preparado = false;
     render();

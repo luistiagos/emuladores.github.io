@@ -238,26 +238,30 @@ function cmd() {
       });
       const steps = h.W.buildSteps();
       for (let i = 0; i < steps.length; i++) {
-        h.S.passo = i + 1;
-        h.W.render();
-        const html = h.stageHtml();
-        for (const m of html.matchAll(/data-switch='([^']+)'[^>]*>([^<]*)/g)) {
-          const patch = JSON.parse(m[1]);
-          const label = m[2];
-          if (c.pc === "nao" && patch.pc === "sim") {
-            problemas.push(`${c.console}/${c.jogo}/${c.modo} pc=nao p${i + 1}: "${label}" muda para pc=sim`);
+        const partes = steps[i].splitAt ? [0, 1] : [0];
+        for (const pt of partes) {
+          h.S.passo = i + 1;
+          h.S.parte = pt;
+          h.W.render();
+          const html = h.stageHtml();
+          for (const m of html.matchAll(/data-switch='([^']+)'[^>]*>([^<]*)/g)) {
+            const patch = JSON.parse(m[1]);
+            const label = m[2];
+            if (c.pc === "nao" && patch.pc === "sim") {
+              problemas.push(`${c.console}/${c.jogo}/${c.modo} pc=nao p${i + 1}: "${label}" muda para pc=sim`);
+            }
+            const modoNovo = c.jogo === "ps2" ? patch.ps2Modo : patch.xeniaModo;
+            if (modoNovo && modoNovo !== c.modo && (patch.passo || 0) > 5) {
+              problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" troca modo e pula para passo ${patch.passo}`);
+            }
+            const antes = { ...h.S };
+            Object.assign(h.S, patch);
+            const n = h.W.buildSteps().length;
+            if ((patch.passo || 1) > n) {
+              problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" vai para passo inexistente ${patch.passo}/${n}`);
+            }
+            Object.assign(h.S, antes);
           }
-          const modoNovo = c.jogo === "ps2" ? patch.ps2Modo : patch.xeniaModo;
-          if (modoNovo && modoNovo !== c.modo && (patch.passo || 0) > 5) {
-            problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" troca modo e pula para passo ${patch.passo}`);
-          }
-          const antes = { ...h.S };
-          Object.assign(h.S, patch);
-          const n = h.W.buildSteps().length;
-          if ((patch.passo || 1) > n) {
-            problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" vai para passo inexistente ${patch.passo}/${n}`);
-          }
-          Object.assign(h.S, antes);
         }
       }
     }
@@ -272,6 +276,41 @@ function cmd() {
     const steps = h.W.buildSteps();
     const st = steps[7];
     console.log(JSON.stringify({ table: st.table, html: h.stageHtml() }));
+    return;
+  }
+
+  if (mode === "t8") {
+    const out = { perguntas: [] };
+    const hq = abrir("");
+    for (const [k, v] of [["console", "one"], ["jogo", "retroarch"], ["pc", "nao"]]) {
+      out.perguntas.push(hq.els["progress-label"].textContent);
+      hq.responder({ [k]: v, pararApos: k });
+    }
+
+    const hp1 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=1");
+    out.p1Parte1 = hp1.stageHtml();
+    hp1.els["btn-next"].click();
+    out.p1Parte2 = hp1.stageHtml();
+    out.p1AposNext1 = { passo: hp1.S.passo, parte: hp1.S.parte };
+    hp1.els["btn-next"].click();
+    out.p1AposNext2 = { passo: hp1.S.passo, parte: hp1.S.parte };
+
+    out.p2Retro = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=2").stageHtml();
+    out.p4Mob = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=4").stageHtml();
+    out.p5 = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=5").stageHtml();
+    out.p6 = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=6").stageHtml();
+    out.p7RetroUsb = abrir("#console=one&jogo=retroarch&pc=sim&usb=sim&passo=7").stageHtml();
+
+    const hp7i = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=7");
+    out.p7RetroIntP1 = hp7i.stageHtml();
+    hp7i.els["btn-next"].click();
+    out.p7RetroIntP2 = hp7i.stageHtml();
+    out.whatsappNote = hp7i.els["whatsapp-note"].textContent;
+
+    out.p7Ps2Usb = abrir("#console=one&jogo=ps2&pc=sim&usb=sim&passo=7").stageHtml();
+    out.p8Xenia = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=7").stageHtml();
+
+    console.log(JSON.stringify(out));
     return;
   }
 

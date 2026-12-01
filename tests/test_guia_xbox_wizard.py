@@ -171,5 +171,41 @@ class TestGuiaXboxT7(unittest.TestCase):
         self.assertIn("PCSX ReARMed", html)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT8(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t8")
+
+    def test_perguntas_no_celular_nao_dizem_de_4(self):
+        for lbl in self.data["perguntas"]:
+            self.assertNotIn("de 4", lbl)
+
+    def test_passo_1_dividido_em_duas_partes_com_cadastro_e_10_minutos(self):
+        self.assertIn("Parte 1 de 2", self.data["p1Parte1"])
+        self.assertIn("RG ou CNH", self.data["p1Parte1"])
+        self.assertIn("selfie", self.data["p1Parte1"])
+        self.assertEqual(self.data["p1AposNext1"], {"passo": 1, "parte": 1})
+        self.assertIn("10 minutos", self.data["p1Parte2"])
+        self.assertEqual(self.data["p1AposNext2"], {"passo": 2, "parte": 0})
+
+    def test_passos_2_a_8_textos_e_rodape_corrigidos(self):
+        self.assertIn("não envie o pacote completo", self.data["p2Retro"])
+        self.assertIn("visitar este site", self.data["p4Mob"])
+        self.assertNotIn("que você criou em", self.data["p4Mob"])
+        self.assertIn("não aparece em Games and apps", self.data["p5"])
+        self.assertIn("Após o Xbox reiniciar", self.data["p6"])
+        self.assertIn("ATENÇÃO ANTES DE FORMATAR", self.data["p7RetroUsb"])
+        self.assertIn("XboxMediaUSB", self.data["p7RetroUsb"])
+        self.assertIn("Parte 1 de 2", self.data["p7RetroIntP1"])
+        self.assertIn("Parte 2 de 2", self.data["p7RetroIntP2"])
+        self.assertIn("Folder Settings", self.data["p7Ps2Usb"])
+        self.assertIn("Configurações do Perfil", self.data["p7Ps2Usb"])
+        self.assertIn("Baixar Todos os 2 Discos (Fila)", self.data["p8Xenia"])
+        self.assertIn("Xbox One", self.data["whatsappNote"])
+        self.assertIn("Clássicos (RetroArch)", self.data["whatsappNote"])
+        self.assertIn("Passo 7", self.data["whatsappNote"])
+
+
 if __name__ == "__main__":
     unittest.main()
