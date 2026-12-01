@@ -110,9 +110,17 @@
     return '<div><span class="where-pill ' + info.cls + '">' + info.label + '</span></div>';
   }
 
+  // Versao de cache-busting para prints e ilustracoes (Cloudflare serve imagens com max-age=31d)
+  var ASSET_VER = "20261201b";
+
+  function withAssetVer(url) {
+    if (!url || url.indexOf("v=") !== -1) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "v=" + ASSET_VER;
+  }
+
   function renderPrint(p) {
     if (!p || !p.file) return "";
-    var src = p.file.indexOf("img/") === 0 ? p.file : "img/prints/" + p.file;
+    var src = withAssetVer(p.file.indexOf("img/") === 0 ? p.file : "img/prints/" + p.file);
     var alt = escapeAttr(p.alt || p.caption || "Print da tela");
     var capPlain = escapeAttr((p.caption || p.alt || "").replace(/<[^>]*>/g, ""));
     return (
@@ -155,7 +163,7 @@
 
   function renderVisual(vis) {
     if (!vis) return "";
-    var src = "img/" + vis.file;
+    var src = withAssetVer("img/" + vis.file);
     var capPlain = escapeAttr((vis.caption || vis.alt || "").replace(/<[^>]*>/g, ""));
     return (
       '<div class="visual-box">' +
