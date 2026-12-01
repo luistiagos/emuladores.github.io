@@ -195,6 +195,22 @@ function cmd() {
     return;
   }
 
+  if (mode === "t4") {
+    const out = {};
+    for (const [k, hstr] of [
+      ["xenia_app", "#console=one&jogo=xenia&pc=sim&usb=nao&passo=5"],
+      ["xenia_fb", "#console=one&jogo=xenia&modo=fallback&pc=sim&usb=nao&passo=5"],
+      ["ps2_app_one", "#console=one&jogo=ps2&pc=sim&usb=nao&passo=5"],
+      ["ps2_app_series", "#console=series&jogo=ps2&pc=sim&usb=nao&passo=5"],
+      ["retroarch", "#console=one&jogo=retroarch&pc=sim&usb=nao&passo=5"],
+    ]) {
+      const h = abrir(hstr);
+      out[k] = h.stageHtml();
+    }
+    console.log(JSON.stringify(out));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 

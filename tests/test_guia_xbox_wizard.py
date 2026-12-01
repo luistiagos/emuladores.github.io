@@ -106,5 +106,24 @@ class TestGuiaXboxT3(unittest.TestCase):
         self.assertIn("NTFS", html)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT4(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t4")
+
+    def test_aviso_antes_de_desinstalar_causa_correta_e_lembrete_game(self):
+        for chave, html in self.data.items():
+            with self.subTest(caminho=chave):
+                pos_aviso = html.find("ATENÇÃO ANTES DE DESINSTALAR")
+                pos_uninst = html.find("Uninstall")
+                self.assertGreater(pos_aviso, -1)
+                self.assertGreater(pos_uninst, pos_aviso)
+                self.assertIn("versão igual ou mais recente", html)
+                self.assertNotIn("versão antiga do Xenia", html)
+                self.assertIn("refaça o Passo 6", html)
+                self.assertIn("saves", html)
+
+
 if __name__ == "__main__":
     unittest.main()
