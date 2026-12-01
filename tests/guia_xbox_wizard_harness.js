@@ -1,0 +1,187 @@
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const GUIA = path.resolve(__dirname, "..", "guias", "xbox");
+const WIZARD_SRC = fs.readFileSync(path.join(GUIA, "wizard.js"), "utf8");
+
+function abrir(hash) {
+  const els = {};
+  const loc = { hash: hash || "", pathname: "/guias/xbox/index.html" };
+
+  function el() {
+    const ev = {};
+    return {
+      style: {},
+      textContent: "",
+      innerHTML: "",
+      classList: { add() {}, remove() {}, contains: () => false },
+      addEventListener(t, f) {
+        ev[t] = f;
+      },
+      click() {
+        if (ev.click) ev.click();
+      },
+      setAttribute() {},
+      getAttribute: () => null,
+      appendChild() {},
+      querySelectorAll(sel) {
+        if (sel === ".choice-btn") {
+          this.botoes = [...this.innerHTML.matchAll(/data-q="([^"]+)" data-val="([^"]+)"/g)].map((m) => {
+            const b = el();
+            b.q = m[1];
+            b.val = m[2];
+            b.getAttribute = (n) => (n === "data-q" ? m[1] : n === "data-val" ? m[2] : null);
+            return b;
+          });
+          return this.botoes;
+        }
+        if (sel === "[data-switch]") {
+          this.switches = [...this.innerHTML.matchAll(/data-switch='([^']+)'[^>]*>([^<]*)/g)].map((m) => {
+            const b = el();
+            b.raw = m[1];
+            b.label = m[2];
+            b.getAttribute = (n) => (n === "data-switch" ? m[1] : null);
+            return b;
+          });
+          return this.switches;
+        }
+        return [];
+      },
+    };
+  }
+
+  const window = { location: loc, addEventListener() {}, scrollTo() {} };
+  const ctx = {
+    window,
+    document: {
+      getElementById: (i) => (els[i] = els[i] || el()),
+      createElement: el,
+      body: el(),
+      addEventListener() {},
+    },
+    history: {
+      replaceState(_a, _b, url) {
+        loc.hash = String(url).startsWith("#") ? url : "";
+      },
+    },
+    URLSearchParams,
+  };
+
+  vm.createContext(ctx);
+  vm.runInContext(WIZARD_SRC, ctx, { filename: "wizard.js" });
+  const W = window.__xboxWizard;
+
+  return {
+    W,
+    S: W.state,
+    els,
+    hash: () => loc.hash,
+    stageHtml: () => els.stage ? els.stage.innerHTML : "",
+    responder(respostas) {
+      for (let n = 0; n < 8 && W.state.passo === 0; n++) {
+        const bs = (els.stage && els.stage.botoes) || [];
+        if (!bs.length) break;
+        const q = bs[0].q;
+        const b = bs.find((x) => x.val === respostas[q]);
+        if (!b) throw new Error("Pergunta sem resposta no harness: " + q);
+        b.click();
+        if (respostas.pararApos === q) return;
+      }
+    },
+  };
+}
+
+function cmd() {
+  const mode = process.argv[2];
+  if (mode === "t1") {
+    const out = { segundoPacote: [], linksEtapas: [], fallbackLinks: [], linksAntigos: [], passo2Texto: {}, passo2Preparado: "", passo7Escape: {} };
+
+    // 1. Segundo pacote em todos os 15 caminhos (console one e series)
+    for (const c of ["one", "series"]) {
+      for (const de of ["retroarch", "xenia", "ps2"]) {
+        const para = de === "retroarch" ? "xenia" : de === "xenia" ? "ps2" : "retroarch";
+        for (const [pc, usb] of [["sim", "sim"], ["sim", "nao"], ["nao", "nao"]]) {
+          const h = abrir("");
+          h.responder({ console: c, jogo: de, pc, usb });
+          h.S.passo = h.W.buildSteps().length;
+          h.W.render();
+          h.els["btn-finish"].click();
+          h.responder({ console: c, jogo: para, pc, usb });
+          out.segundoPacote.push({
+            combo: `${c}/${de}->${para} pc=${pc} usb=${usb}`,
+            passo: h.S.passo,
+            preparado: !!h.S.preparado,
+            hash: h.hash(),
+          });
+        }
+      }
+    }
+
+    // Passo 2 quando preparado === true
+    const hp2 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=2&prep=1");
+    out.passo2Preparado = hp2.stageHtml();
+
+    // 2. Links das paginas 1..6 + reload no meio das perguntas
+    const paginas = ["1-modo-dev.html", "2-device-portal.html", "3-emuladores.html", "4-xbox360-xenia.html", "5-classicos-retroarch.html", "6-ps2-xbsx2.html"];
+    for (const pg of paginas) {
+      const html = fs.readFileSync(path.join(GUIA, pg), "utf8");
+      const m = html.match(/location\.replace\("index\.html(#[^"]*)"\)/);
+      const hashInicial = m ? m[1] : "";
+      const resp = { console: "one", jogo: "retroarch", pc: "sim", usb: "nao" };
+
+      const h1 = abrir(hashInicial);
+      h1.responder(resp);
+
+      const h2a = abrir(hashInicial);
+      h2a.responder({ ...resp, pararApos: "console" });
+      const hashMeio = h2a.hash();
+      const h2b = abrir(hashMeio);
+      h2b.responder(resp);
+
+      out.linksEtapas.push({
+        pagina: pg,
+        hashInicial,
+        passo: h1.S.passo,
+        hashMeio,
+        passoAposReload: h2b.S.passo,
+        stageHtml: h1.stageHtml(),
+      });
+    }
+
+    // 3. Links modo=fallback sem passo/target
+    for (const jogo of ["xenia", "ps2"]) {
+      const h = abrir(`#jogo=${jogo}&modo=fallback`);
+      h.responder({ console: "one", jogo, pc: "sim", usb: "nao" });
+      out.fallbackLinks.push({
+        jogo,
+        passo: h.S.passo,
+        modo: jogo === "ps2" ? h.S.ps2Modo : h.S.xeniaModo,
+      });
+    }
+
+    // 4. Links antigos com passo e com target completo
+    for (const [label, hstr] of [
+      ["passo7", "#console=one&jogo=retroarch&pc=sim&usb=nao&passo=7"],
+      ["passo8", "#console=series&jogo=ps2&pc=sim&usb=sim&passo=8"],
+      ["target7completo", "#console=one&jogo=xenia&pc=sim&usb=nao&target=7"],
+    ]) {
+      const h = abrir(hstr);
+      out.linksAntigos.push({ label, passo: h.S.passo, jogo: h.S.jogo });
+    }
+
+    // 5. Texto do Passo 2 para os 3 pacotes na memoria interna
+    for (const jogo of ["retroarch", "xenia", "ps2"]) {
+      const h = abrir(`#console=one&jogo=${jogo}&pc=sim&usb=nao&passo=2`);
+      out.passo2Texto[jogo] = h.stageHtml();
+    }
+
+    console.log(JSON.stringify(out));
+    return;
+  }
+
+  throw new Error("Modo desconhecido: " + mode);
+}
+
+cmd();

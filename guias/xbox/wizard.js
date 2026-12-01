@@ -33,7 +33,8 @@
     xeniaModo: "app",  // "app" (principal: novo Xenia com catalogo) | "fallback" (Companion/portal)
     ps2Modo: "app",    // "app" (principal: novo XBSX2 com catalogo + BIOS embutida) | "fallback" (BIOS manual + portal)
     passo: 0,          // 1..N quando em execucao; 0 = nas perguntas iniciais
-    target: 0          // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
+    target: 0,         // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
+    preparado: false   // true quando o console ja tem Modo Dev/espaco preparados (2o pacote ou link direto)
   };
 
   // =========================================================================
@@ -49,6 +50,7 @@
     var pc = params.get("pc");
     var usb = params.get("usb");
     var modo = params.get("modo");
+    var prep = params.get("prep");
     var p = parseInt(params.get("passo") || "0", 10);
     var t = parseInt(params.get("target") || "0", 10);
 
@@ -63,8 +65,18 @@
       if (state.jogo === "ps2") state.ps2Modo = modo;
       else state.xeniaModo = modo;
     }
+    if (prep === "1") state.preparado = true;
     if (!isNaN(p) && p > 0) state.passo = p;
-    if (!isNaN(t) && t > 0) state.target = t;
+    if (!isNaN(t) && t > 0) {
+      state.target = t;
+      if (t >= 5) state.preparado = true;
+    }
+    // Links antigos de fallback (#jogo=xenia&modo=fallback) sem passo/target:
+    // vai direto para a instalacao do emulador (Passo 5) sem passar pela reserva de espaco.
+    if (modo === "fallback" && !state.passo && !state.target) {
+      state.target = 5;
+      state.preparado = true;
+    }
   }
 
   function writeHash() {
@@ -75,7 +87,12 @@
     if (state.usb && state.pc === "sim") params.set("usb", state.usb);
     if (state.jogo === "xenia" && state.xeniaModo === "fallback") params.set("modo", "fallback");
     if (state.jogo === "ps2" && state.ps2Modo === "fallback") params.set("modo", "fallback");
-    if (state.passo > 0) params.set("passo", String(state.passo));
+    if (state.preparado) params.set("prep", "1");
+    if (state.passo > 0) {
+      params.set("passo", String(state.passo));
+    } else if (state.target > 0) {
+      params.set("target", String(state.target));
+    }
     var h = params.toString();
     var target = h ? "#" + h : "";
     if (window.location.hash !== target) {
@@ -425,15 +442,15 @@
     });
 
     // -----------------------------------------------------------------------
-    // PASSO 2 — Reservar espaço (SOMENTE o valor do ramo dele!)
+    // PASSO 2 — Reservar espaço (30 GB na memoria interna ja cobre varios pacotes)
     // -----------------------------------------------------------------------
     var storageAmount = isUsb
-      ? "<strong>5 GB a 10 GB</strong> (como os jogos vão ficar no seu pendrive/HD externo, não precisa reservar muito espaço interno)."
+      ? "<strong>5 GB a 10 GB</strong> (como os jogos vão ficar no pendrive/HD externo, isso já cabe todos os emuladores — se pretender salvar outro pacote na memória interna depois, reserve <strong>30 GB ou mais</strong> já agora)."
       : (jogo === "retroarch"
-        ? "pelo menos <strong>20 GB</strong> (mínimo obrigatório de <strong>18 GB</strong> para o pacote de 10 GB extrair na memória interna)."
+        ? "pelo menos <strong>30 GB</strong> (o pacote de clássicos exige no mínimo <strong>18 GB</strong> para extrair na memória interna, e reservar <strong>30 GB ou mais</strong> já deixa espaço se você quiser instalar Xbox 360 ou PS2 depois sem mexer aqui de novo!)."
         : (jogo === "xenia"
-          ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, e você pode excluir jogos dentro do próprio Xenia depois sem perder seus saves!)."
-          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB, e você pode excluir jogos dentro do próprio XBSX2 depois sem perder seus saves no Memory Card!)."));
+          ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio Xenia sem perder seus saves!)."
+          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio XBSX2 sem perder seus saves no Memory Card!)."));
 
     var storageHelps = [
       {
@@ -2197,9 +2214,6 @@
   }
 
   function render() {
-    writeHash();
-    renderProfileChips();
-
     var stage = document.getElementById("stage");
     var progArea = document.getElementById("progress-area");
     var progLabel = document.getElementById("progress-label");
@@ -2209,6 +2223,14 @@
     var resetBtn = document.getElementById("btn-reset");
 
     var q = getNextQuestion();
+    if (!q && state.passo === 0 && state.target > 0) {
+      state.passo = state.target;
+      state.target = 0;
+    }
+
+    writeHash();
+    renderProfileChips();
+
     resetBtn.style.display = (state.console || state.jogo || state.pc) ? "inline-block" : "none";
 
     if (q) {
@@ -2285,6 +2307,29 @@
     var out = '<span class="stage-badge">Passo ' + state.passo + ' de ' + steps.length + ' · ' + step.badge + '</span>';
     out += '<h1 class="stage-title">' + step.title + '</h1>';
     out += '<p class="stage-sub">' + step.sub + '</p>';
+
+    if (state.preparado && state.passo === 2) {
+      out += '<div class="alert alert-danger"><strong>⚠️ ATENÇÃO: você já preparou o console para outro pacote!</strong>' +
+        'NÃO altere o <em>Manage dev storage</em> com emuladores já instalados — mudar esse espaço apaga os emuladores do seu Xbox. Volte direto para o Passo 5 para instalar o novo emulador.' +
+        '<div style="margin-top:10px;">' + renderActions([{ label: "Voltar para o Passo 5 (Instalar Emulador)", style: "btn-blue", switchBranch: { passo: 5 } }]) + '</div>' +
+      '</div>';
+    } else if (state.preparado && state.passo === 5) {
+      out += '<div class="alert alert-info"><strong>Console já preparado (Passos 1 a 4 pulados com segurança)</strong>' +
+        'Como seu Xbox já está no Modo Dev com o espaço reservado, você vai direto instalar este emulador — sem risco de mexer no <em>Manage dev storage</em>. Se fechou a página do Xbox Device Portal, abra de novo o endereço do Passo 3.' +
+        '<div style="margin-top:10px;">' + renderActions([
+          { label: "Ver endereço do Xbox (Passo 3)", style: "btn-secondary", switchBranch: { passo: 3 } },
+          { label: "Ainda não preparei o console (ir ao Passo 1)", style: "btn-secondary", switchBranch: { preparado: false, passo: 1 } }
+        ]) + '</div>' +
+      '</div>';
+    } else if (state.preparado && state.passo === 7) {
+      out += '<div class="alert alert-info"><strong>Você abriu direto na etapa de jogos</strong>' +
+        'Se ainda não ativou o Modo Dev ou não instalou o emulador deste pacote no seu Xbox, volte para a etapa certa:' +
+        '<div style="margin-top:10px;">' + renderActions([
+          { label: "Ainda não instalei o emulador (ir ao Passo 5)", style: "btn-secondary", switchBranch: { passo: 5 } },
+          { label: "Ainda não preparei o console (ir ao Passo 1)", style: "btn-secondary", switchBranch: { preparado: false, passo: 1 } }
+        ]) + '</div>' +
+      '</div>';
+    }
 
     if (step.actions) out += renderActions(step.actions);
     if (step.visual) out += renderVisual(step.visual);
@@ -2404,10 +2449,12 @@
     var finishBtn = document.getElementById("btn-finish");
     if (finishBtn) {
       finishBtn.addEventListener("click", function () {
+        state.preparado = true;
         state.jogo = null;
         state.xeniaModo = "app";
         state.ps2Modo = "app";
         state.passo = 0;
+        state.target = 5;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -2433,6 +2480,8 @@
     state.xeniaModo = "app";
     state.ps2Modo = "app";
     state.passo = 0;
+    state.target = 0;
+    state.preparado = false;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });

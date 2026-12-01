@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+"""Testes automatizados do guia interativo do Xbox One/Series (guias/xbox/wizard.js).
+
+Doc: docs/modules/chatbot-whatsapp/areas/prompt-kb/bugs/2026-12-01-guia-interativo-xbox-one-series-pode-apagar-emuladores-e-tem-prints-e-caminhos-errados.md
+"""
+import json
+import os
+import shutil
+import subprocess
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HARNESS = os.path.join(HERE, "guia_xbox_wizard_harness.js")
+NODE = shutil.which("node")
+
+
+def rodar(modo):
+    proc = subprocess.run(
+        [NODE, HARNESS, modo],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=60,
+    )
+    if proc.returncode != 0:
+        raise AssertionError(f"harness falhou ({modo}): {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT1(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t1")
+
+    def test_segundo_pacote_comeca_no_passo_5_e_nunca_no_passo_2(self):
+        self.assertEqual(len(self.data["segundoPacote"]), 18)
+        for item in self.data["segundoPacote"]:
+            with self.subTest(combo=item["combo"]):
+                self.assertEqual(item["passo"], 5)
+                self.assertTrue(item["preparado"])
+                self.assertIn("prep=1", item["hash"])
+
+    def test_passo_2_avisa_perigo_se_console_ja_preparado(self):
+        html = self.data["passo2Preparado"]
+        self.assertIn("alert-danger", html)
+        self.assertIn("Passo 5", html)
+
+    def test_links_de_etapas_e_jogos_abrem_no_passo_certo_e_resistem_a_reload(self):
+        esperado = {
+            "1-modo-dev.html": 1,
+            "2-device-portal.html": 2,
+            "3-emuladores.html": 5,
+            "4-xbox360-xenia.html": 7,
+            "5-classicos-retroarch.html": 7,
+            "6-ps2-xbsx2.html": 7,
+        }
+        for item in self.data["linksEtapas"]:
+            pg = item["pagina"]
+            with self.subTest(pagina=pg):
+                self.assertEqual(item["passo"], esperado[pg])
+                self.assertEqual(item["passoAposReload"], esperado[pg])
+                if pg.startswith(("4-", "5-", "6-")):
+                    self.assertIn("target=7", item["hashInicial"])
+                    self.assertIn("Passo 1", item["stageHtml"])
+
+    def test_links_fallback_sem_passo_abrem_no_passo_5(self):
+        for item in self.data["fallbackLinks"]:
+            with self.subTest(jogo=item["jogo"]):
+                self.assertEqual(item["passo"], 5)
+                self.assertEqual(item["modo"], "fallback")
+
+    def test_links_antigos_e_target_completo_continuam_funcionando(self):
+        mapa = {x["label"]: x for x in self.data["linksAntigos"]}
+        self.assertEqual(mapa["passo7"]["passo"], 7)
+        self.assertEqual(mapa["passo8"]["passo"], 8)
+        self.assertEqual(mapa["target7completo"]["passo"], 7)
+
+    def test_passo_2_recomenda_30_gb_na_memoria_interna_para_todos_os_pacotes(self):
+        for jogo in ("retroarch", "xenia", "ps2"):
+            with self.subTest(jogo=jogo):
+                self.assertIn("30 GB", self.data["passo2Texto"][jogo])
+
+
+if __name__ == "__main__":
+    unittest.main()
