@@ -147,5 +147,29 @@ class TestGuiaXboxT6(unittest.TestCase):
         self.assertNotIn("Se você instalou o Novo Xenia", lista)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT7(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t7")
+
+    def test_tabela_cobre_todas_as_19_pastas_com_3_colunas_e_nomes_da_tv(self):
+        table = self.data["table"]
+        self.assertEqual(len(table["headers"]), 3)
+        self.assertIn("Nome do sistema", table["headers"][1])
+        self.assertEqual(len(table["rows"]), 19)
+        texto_linhas = "\n".join(" | ".join(r) for r in table["rows"])
+        for pasta in ("a26", "a78", "arcade", "gb", "gba", "gbc", "genesis", "gg", "lynx",
+                      "n64", "nes", "ngc", "ngp", "pce", "psx", "sms", "snes", "ws", "wsc"):
+            with self.subTest(pasta=pasta):
+                self.assertIn(pasta, texto_linhas)
+        # Renderizacao HTML das 3 colunas e item de repetir para cada console
+        html = self.data["html"]
+        self.assertIn("Nintendo - Game Boy Advance (mGBA)", html)
+        self.assertIn("SNK - Neo Geo Pocket Color", html)
+        self.assertIn("Repita os itens 1 a 4 para cada console", html)
+        self.assertIn("PCSX ReARMed", html)
+
+
 if __name__ == "__main__":
     unittest.main()

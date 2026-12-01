@@ -1572,6 +1572,7 @@
           {
             where: "xbox",
             text: "Clique em <strong>Diretório de conteúdo</strong>, entre na pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>E:\\</code> ou <code>D:\\</code> &rarr; <code>roms</code>" : "em <code>LocalState/roms</code>") + ", ex.: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>) e clique lá no topo em <strong>&lt;Analisar este diretório&gt;</strong>.",
+            note: "💡 Os prints abaixo são de exemplo e mostram pastas com nomes longos (como <em>Nintendo - Game Boy</em>); no nosso pacote de 10 GB as pastas dentro de <code>roms</code> têm nomes curtos (<code>snes</code>, <code>genesis</code>, <code>gba</code>, <code>gb</code>, <code>psx</code>, <code>n64</code>...) — consulte a tabela completa logo abaixo!",
             print: isUsb
               ? {
                   file: "p8-retroarch-diretorio-usb.jpg",
@@ -1581,16 +1582,16 @@
               : {
                   file: "p8-retroarch-diretorio-interno.jpg",
                   alt: "Selecionando pasta de jogos em LocalState/ROMs no RetroArch",
-                  caption: "Entre na pasta do console dentro de <code>LocalState/ROMs</code> e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
+                  caption: "Entre na pasta do console dentro de <code>LocalState/roms</code> (ex.: <code>snes</code>, <code>genesis</code>, <code>gba</code>) e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
                 }
           },
           {
             where: "xbox",
-            text: "Em <strong>Nome do sistema</strong>, escolha o nome daquele console. Logo abaixo, em <strong>Núcleo padrão</strong>, escolha o nome exato da tabela abaixo.",
+            text: "Em <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong>, escolha os nomes exatos da tabela abaixo para a pasta que você abriu (ex.: para <code>gba</code>, escolha <em>Nintendo - Game Boy Advance</em> e <em>Nintendo - Game Boy Advance (mGBA)</em>).",
             print: {
               file: "p8-retroarch-sistema-nucleo.jpg",
               alt: "Escolhendo Nome do sistema e Núcleo padrão no RetroArch",
-              caption: "Preencha <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong> conforme a tabela abaixo."
+              caption: "Preencha <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong> exatamente conforme a tabela abaixo."
             }
           },
           {
@@ -1604,6 +1605,10 @@
           },
           {
             where: "xbox",
+            text: "<strong>Repita os itens 1 a 4 para cada console que você quiser jogar:</strong> abra a próxima pasta dentro de <code>roms</code> (ex.: <code>genesis</code>, <code>psx</code>, <code>n64</code>, <code>gba</code>...), preencha o <strong>Nome do sistema</strong> e o <strong>Núcleo padrão</strong> da tabela abaixo e clique em <strong>Iniciar análise</strong>."
+          },
+          {
+            where: "xbox",
             text: "<strong>Dica de ouro (como sair de um jogo para trocar):</strong> vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de atalho &rarr; Ativar Menu (Combo de Comandos)</strong> e marque <strong>Start + Select</strong> (os dois botõezinhos do meio do controle <code>⧉ + ☰</code>) ou <strong>L3 + R3</strong> (apertar os dois analógicos para dentro juntos). Depois salve em <em>Menu Principal → Arquivo de Configuração → Salvar Configuração Atual</em>.",
             print: {
               file: "p8-retroarch-atalho-sair.jpg",
@@ -1613,17 +1618,27 @@
           }
         ],
         table: {
-          headers: ["Videogame (pasta dentro de roms)", "Núcleo (motor) para escolher"],
+          headers: ["Videogame (pasta em roms)", "Nome do sistema (na TV)", "Núcleo padrão (na TV)"],
           rows: [
-            ["Super Nintendo — pasta snes", "Snes9x (Current)"],
-            ["Mega Drive (genesis) / Master System (sms)", "Genesis Plus GX"],
-            ["Nintendinho — pasta nes", "FCEUmm ou Nestopia UE"],
-            ["PlayStation 1 — pasta psx", "SwanStation ou PCSX ReARMed"],
-            ["Nintendo 64 — pasta n64", "Mupen64Plus-Next"],
-            ["Game Boy Advance — pasta gba", "mGBA"],
-            ["Game Boy (gb) / Color (gbc)", "Gambatte"],
-            ["Arcade / Fliperama — pasta arcade", "FinalBurn Neo (FBNeo)"],
-            ["Atari 2600 — pasta a26", "Stella"]
+            ["Super Nintendo — pasta snes", "Nintendo - Super Nintendo Entertainment System", "Nintendo - SNES / SFC (Snes9x - Current)"],
+            ["Mega Drive — pasta genesis", "Sega - Mega Drive - Genesis", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
+            ["Master System — pasta sms", "Sega - Master System - Mark III", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
+            ["Game Gear — pasta gg", "Sega - Game Gear", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
+            ["Nintendinho — pasta nes", "Nintendo - Nintendo Entertainment System", "Nintendo - NES / Famicom (FCEUmm) ou (Nestopia UE)"],
+            ["PlayStation 1 — pasta psx", "Sony - PlayStation", "Sony - PlayStation (PCSX ReARMed) ou (SwanStation)"],
+            ["Nintendo 64 — pasta n64", "Nintendo - Nintendo 64", "Nintendo - Nintendo 64 (Mupen64Plus-Next)"],
+            ["Game Boy Advance — pasta gba", "Nintendo - Game Boy Advance", "Nintendo - Game Boy Advance (mGBA)"],
+            ["Game Boy — pasta gb", "Nintendo - Game Boy", "Nintendo - Game Boy / Color (Gambatte)"],
+            ["Game Boy Color — pasta gbc", "Nintendo - Game Boy Color", "Nintendo - Game Boy / Color (Gambatte)"],
+            ["Arcade / Fliperama — pasta arcade", "FBNeo - Arcade Games", "Arcade (FinalBurn Neo)"],
+            ["Atari 2600 — pasta a26", "Atari - 2600", "Atari - 2600 (Stella)"],
+            ["Atari 7800 — pasta a78", "Atari - 7800", "Atari - 7800 (ProSystem)"],
+            ["Atari Lynx — pasta lynx", "Atari - Lynx", "Atari - Lynx (Handy) ou (Beetle Lynx)"],
+            ["PC Engine / TurboGrafx-16 — pasta pce", "NEC - PC Engine - TurboGrafx 16", "NEC - PC Engine / CD (Beetle PCE Fast)"],
+            ["Neo Geo Pocket — pasta ngp", "SNK - Neo Geo Pocket", "SNK - Neo Geo Pocket / Color (Beetle NeoPop)"],
+            ["Neo Geo Pocket Color — pasta ngc (não é GameCube)", "SNK - Neo Geo Pocket Color", "SNK - Neo Geo Pocket / Color (Beetle NeoPop)"],
+            ["WonderSwan — pasta ws", "Bandai - WonderSwan", "Bandai - WonderSwan/Color (Beetle Cygne)"],
+            ["WonderSwan Color — pasta wsc", "Bandai - WonderSwan Color", "Bandai - WonderSwan/Color (Beetle Cygne)"]
           ]
         },
         videos: [
@@ -1639,8 +1654,12 @@
             a: "<p><strong>Não clique em 'Download a Core'</strong>. Volte ao menu lateral e faça a <strong>Análise Manual</strong> acima escolhendo o <strong>Núcleo Padrão</strong> na tabela.</p>"
           },
           {
+            q: "Um jogo de PlayStation 1 (psx) pediu BIOS ou não abriu no SwanStation",
+            a: "<p>Use o núcleo <strong><code>Sony - PlayStation (PCSX ReARMed)</code></strong> na Análise Manual da pasta <code>psx</code> — ele funciona sem precisar adicionar arquivo de BIOS separado.</p>"
+          },
+          {
             q: "Abri um jogo e não sei como voltar para o menu do RetroArch",
-            a: "<p>Configure o atalho no item 5 acima (<strong>Start + Select</strong> — os dois botõezinhos do meio do controle — ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
+            a: "<p>Configure o atalho no item 6 acima (<strong>Start + Select</strong> — os dois botõezinhos do meio do controle — ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
           }
         ]
       });
@@ -2365,7 +2384,13 @@
       step.table.headers.forEach(function (h) { out += '<th>' + h + '</th>'; });
       out += '</tr></thead><tbody>';
       step.table.rows.forEach(function (r) {
-        out += '<tr><td><strong>' + r[0] + '</strong></td><td><code>' + r[1] + '</code></td></tr>';
+        out += '<tr>';
+        for (var c = 0; c < r.length; c++) {
+          if (c === 0) out += '<td><strong>' + r[c] + '</strong></td>';
+          else if (c === r.length - 1) out += '<td><code>' + r[c] + '</code></td>';
+          else out += '<td>' + r[c] + '</td>';
+        }
+        out += '</tr>';
       });
       out += '</tbody></table></div>';
     }

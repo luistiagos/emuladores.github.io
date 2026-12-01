@@ -267,6 +267,14 @@ function cmd() {
     return;
   }
 
+  if (mode === "t7") {
+    const h = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=8");
+    const steps = h.W.buildSteps();
+    const st = steps[7];
+    console.log(JSON.stringify({ table: st.table, html: h.stageHtml() }));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 
