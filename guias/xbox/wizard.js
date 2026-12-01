@@ -210,20 +210,17 @@
           }
         }
         var actionsHtml = it.actions ? '<div class="micro-actions">' + renderActions(it.actions) + '</div>' : '';
-        var noteHtml = "";
-        if (it.danger) {
-          noteHtml += '<div class="micro-note micro-note-danger">' + it.danger + '</div>';
-        }
-        if (it.note) {
-          noteHtml += '<div class="micro-note">' + it.note + '</div>';
-        }
+        var dangerHtml = it.danger ? '<div class="micro-note micro-note-danger">' + it.danger + '</div>' : '';
+        var tipHtml = it.note ? '<div class="micro-note">' + it.note + '</div>' : '';
         html += '<li class="micro-item">' +
           '<div class="micro-num">' + (i + 1) + '</div>' +
           '<div class="micro-text">' +
             renderWhere(it.where) +
+            (it.dangerFirst ? dangerHtml : '') +
             '<div>' + it.text + '</div>' +
             actionsHtml +
-            noteHtml +
+            (it.dangerFirst ? '' : dangerHtml) +
+            tipHtml +
             printsHtml +
           '</div>' +
         '</li>';
@@ -950,13 +947,14 @@
               },
               {
                 where: "usb",
-                text: "Plugue seu pendrive ou HD externo (32 GB ou mais recomendado) no PC, clique em <strong>Formatar e preparar para Xbox One / Series</strong> e aguarde aparecer <strong>Dispositivo pronto para o Xenia!</strong> (se o Windows pedir permissão, clique em <em>Sim</em>). Depois <strong>ejete o pendrive com segurança</strong> do PC.",
-                note: "💡 A formatação apaga o que havia antes no pendrive e libera automaticamente as permissões de gravação para o Xbox.",
+                dangerFirst: true,
+                danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD selecionado! Faça uma cópia de segurança do que for importante e <strong>confira a letra e o tamanho</strong> em <em>Dispositivo conectado</em> para não escolher o HD errado.<br>💡 <strong>O pendrive/HD já está em NTFS e já tem jogos que você não quer perder?</strong> Desmarque a caixinha verde <strong>Formatar e preparar do zero (NTFS)</strong> (veja no print abaixo) — assim o programa só libera as permissões do Xbox <strong>sem apagar seus jogos</strong>!",
+                text: "Plugue seu pendrive ou HD externo (32 GB ou mais recomendado) no PC e confira em <strong>Dispositivo conectado</strong> se é a letra certa (se não aparecer, clique em <em>Atualizar</em>). Se quiser preparar do zero, deixe marcada <em>Formatar e preparar do zero (NTFS)</em>; se já estiver em NTFS e quiser manter seus arquivos, <strong>desmarque</strong> essa caixinha. Depois clique em <strong>Formatar e preparar para Xbox One / Series</strong> e aguarde aparecer <strong>Dispositivo pronto para o Xenia!</strong> (se o Windows pedir permissão, clique em <em>Sim</em>). Por fim, <strong>ejete o pendrive com segurança</strong> do PC.",
                 prints: [
                   {
                     file: "xc-03-preparar-pendrive.jpg",
                     alt: "Tela preparando pendrive/HD para Xbox One / Series",
-                    caption: "Escolha seu pendrive/HD e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>."
+                    caption: "Confira a letra do pendrive em cima. Se já estiver em NTFS e quiser preservar jogos, <strong>desmarque</strong> <em>Formatar e preparar do zero (NTFS)</em>. Depois clique no botão azul."
                   },
                   {
                     file: "xc-05-dispositivo-pronto.jpg",
@@ -1120,12 +1118,13 @@
             },
             {
               where: "usb",
-              text: "Plugue seu pendrive ou HD externo no PC, confira se ele aparece selecionado em <strong>Dispositivo conectado</strong> (se não aparecer, clique em <em>Atualizar</em>) e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>.",
-              note: "💡 Recomendado usar pendrive/HD de <strong>32 GB ou mais</strong> (cada jogo de Xbox 360 ocupa em média 6 GB a 8 GB). A formatação apaga o que havia antes no pendrive.",
+              dangerFirst: true,
+              danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD escolhido! Faça cópia do que precisar antes e <strong>confira a letra e o tamanho</strong> em <em>Dispositivo conectado</em> para não apagar o drive errado.<br>💡 <strong>Já está em NTFS e tem jogos que você quer preservar?</strong> Desmarque a caixinha verde <strong>Formatar e preparar do zero (NTFS)</strong> — o programa só aplica as permissões do Xbox <strong>sem apagar nada</strong>!",
+              text: "Plugue seu pendrive ou HD externo (32 GB ou mais recomendado — cada jogo de Xbox 360 ocupa cerca de 6 GB a 8 GB) no PC, confira a letra certa em <strong>Dispositivo conectado</strong> (se não aparecer, clique em <em>Atualizar</em>), decida se mantém ou desmarca <em>Formatar e preparar do zero (NTFS)</em> e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>.",
               print: {
                 file: "xc-03-preparar-pendrive.jpg",
                 alt: "Tela preparando pendrive/HD para Xbox One / Series com botão azul Formatar e preparar",
-                caption: "Escolha seu pendrive/HD e clique no botão azul <strong>Formatar e preparar para Xbox One / Series</strong>."
+                caption: "Confira a letra do pendrive em cima. Se já estiver em NTFS e quiser preservar jogos, <strong>desmarque</strong> <em>Formatar e preparar do zero (NTFS)</em>. Depois clique no botão azul."
               }
             },
             {
@@ -1653,7 +1652,9 @@
             items: [
               {
                 where: "pc",
-                text: "Formate o seu pendrive ou HD externo (32 GB ou mais recomendado) no Windows em <strong>NTFS</strong> e libere as permissões de gravação para o Xbox usando o <strong>XboxMediaUSB v2.2</strong> (botão verde acima: selecione a letra do seu pendrive na direita e clique em <em>Add permissions to drive</em>) ou pelo <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>).",
+                dangerFirst: true,
+                danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD! Faça cópia do que precisar antes e <strong>confira a letra e o tamanho do drive</strong> no Windows para não formatar o disco errado.<br>💡 <strong>Já está em NTFS e tem jogos que você quer manter?</strong> <strong>NÃO precisa formatar!</strong> Pule para a etapa 2 abaixo e apenas libere as permissões (no <strong>XboxMediaUSB v2.2</strong> ou no <strong>Xbox 360 Companion</strong> desmarcando <em>Formatar e preparar do zero (NTFS)</em>).",
+                text: "<strong>1) Conferir ou formatar em NTFS no Windows (pendrive/HD de 32 GB+ recomendado):</strong> abra o <strong>Explorador de Arquivos</strong> (pasta amarela) &rarr; <strong>Este Computador</strong> &rarr; clique com o botão direito no seu pendrive/HD &rarr; <strong>Propriedades</strong>. Se em <em>Sistema de arquivos</em> já disser <strong>NTFS</strong>, pule para o item 2 abaixo! Se disser <em>FAT32</em> ou <em>exFAT</em>, clique com o botão direito no pendrive &rarr; <strong>Formatar...</strong> &rarr; em <em>Sistema de arquivos</em> escolha <strong>NTFS</strong> &rarr; marque <strong>Formatação rápida</strong> &rarr; clique em <strong>Iniciar</strong>.<br><strong>2) Liberar permissões para o Xbox:</strong> abra o <strong>XboxMediaUSB v2.2</strong> (botão verde acima), selecione a letra do seu pendrive na direita e clique em <strong>Add permissions to drive</strong> — ou use o <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>; se já estiver em NTFS, desmarque <em>Formatar e preparar do zero (NTFS)</em> para preservar seus jogos).",
                 note: "💡 Crie uma pasta chamada <code>ps2</code> dentro do pendrive/HD para guardar seus jogos organizados."
               },
               {

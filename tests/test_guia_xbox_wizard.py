@@ -82,5 +82,29 @@ class TestGuiaXboxT1(unittest.TestCase):
                 self.assertIn("30 GB", self.data["passo2Texto"][jogo])
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT3(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t3")
+
+    def test_alerta_vermelho_antes_da_acao_de_formatar_e_opcao_que_preserva(self):
+        for chave, html in self.data.items():
+            with self.subTest(caminho=chave):
+                pos_alerta = html.find("ATENÇÃO ANTES DE FORMATAR")
+                self.assertGreater(pos_alerta, -1)
+                self.assertIn("micro-note-danger", html)
+                self.assertIn("Formatar e preparar do zero (NTFS)", html)
+                self.assertIn("letra", html)
+                pos_acao = html.find("Formatar e preparar para Xbox One") if "xenia" in chave else html.find("Formatar...")
+                self.assertGreater(pos_acao, pos_alerta)
+
+    def test_ps2_usb_ensina_passo_a_passo_de_formatar_no_windows(self):
+        html = self.data["ps2_app_usb"]
+        self.assertIn("Explorador de Arquivos", html)
+        self.assertIn("Formatação rápida", html)
+        self.assertIn("NTFS", html)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -181,6 +181,20 @@ function cmd() {
     return;
   }
 
+  if (mode === "t3") {
+    const out = {};
+    for (const [k, hstr] of [
+      ["xenia_app_usb", "#console=one&jogo=xenia&pc=sim&usb=sim&passo=7"],
+      ["xenia_fb_usb", "#console=one&jogo=xenia&modo=fallback&pc=sim&usb=sim&passo=7"],
+      ["ps2_app_usb", "#console=one&jogo=ps2&pc=sim&usb=sim&passo=7"],
+    ]) {
+      const h = abrir(hstr);
+      out[k] = h.stageHtml();
+    }
+    console.log(JSON.stringify(out));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 
