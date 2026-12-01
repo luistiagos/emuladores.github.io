@@ -211,6 +211,62 @@ function cmd() {
     return;
   }
 
+  if (mode === "t6") {
+    const problemas = [];
+    const combos = [];
+    for (const c of ["one", "series"]) {
+      for (const jogo of ["retroarch", "xenia", "ps2"]) {
+        for (const modo of jogo === "retroarch" ? ["app"] : ["app", "fallback"]) {
+          for (const [pc, usb] of [["sim", "sim"], ["sim", "nao"], ["nao", "nao"]]) {
+            combos.push({ console: c, jogo, modo, pc, usb });
+          }
+        }
+      }
+    }
+    for (const c of combos) {
+      const h = abrir("");
+      Object.assign(h.S, {
+        console: c.console,
+        jogo: c.jogo,
+        pc: c.pc,
+        usb: c.usb,
+        xeniaModo: c.jogo === "xenia" ? c.modo : "app",
+        ps2Modo: c.jogo === "ps2" ? c.modo : "app",
+        passo: 1,
+        target: 0,
+        preparado: false,
+      });
+      const steps = h.W.buildSteps();
+      for (let i = 0; i < steps.length; i++) {
+        h.S.passo = i + 1;
+        h.W.render();
+        const html = h.stageHtml();
+        for (const m of html.matchAll(/data-switch='([^']+)'[^>]*>([^<]*)/g)) {
+          const patch = JSON.parse(m[1]);
+          const label = m[2];
+          if (c.pc === "nao" && patch.pc === "sim") {
+            problemas.push(`${c.console}/${c.jogo}/${c.modo} pc=nao p${i + 1}: "${label}" muda para pc=sim`);
+          }
+          const modoNovo = c.jogo === "ps2" ? patch.ps2Modo : patch.xeniaModo;
+          if (modoNovo && modoNovo !== c.modo && (patch.passo || 0) > 5) {
+            problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" troca modo e pula para passo ${patch.passo}`);
+          }
+          const antes = { ...h.S };
+          Object.assign(h.S, patch);
+          const n = h.W.buildSteps().length;
+          if ((patch.passo || 1) > n) {
+            problemas.push(`${c.console}/${c.jogo}/${c.modo} p${i + 1}: "${label}" vai para passo inexistente ${patch.passo}/${n}`);
+          }
+          Object.assign(h.S, antes);
+        }
+      }
+    }
+    const xeniaFbSemUsb = abrir("#console=one&jogo=xenia&modo=fallback&pc=nao&usb=nao&passo=7").stageHtml();
+    const xeniaFbUsbP8 = abrir("#console=one&jogo=xenia&modo=fallback&pc=sim&usb=sim&passo=8").stageHtml();
+    console.log(JSON.stringify({ problemas, xeniaFbSemUsb, xeniaFbUsbP8 }));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 

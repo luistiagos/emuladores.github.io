@@ -985,8 +985,8 @@
               },
               {
                 q: "Prefiro baixar os jogos no PC pelo Xbox 360 Companion em vez de baixar pela TV",
-                a: "<p>Sem problema! Você pode baixar os jogos pelo PC no <strong>Xbox 360 Companion</strong> e abrir no Xenia:</p>" +
-                  renderActions([{ label: "Mudar para método alternativo (Xbox 360 Companion no PC)", style: "btn-blue", switchBranch: { xeniaModo: "fallback", passo: 7 } }])
+                a: "<p>Você nem precisa trocar de emulador! Basta baixar os jogos no <strong>Xbox 360 Companion</strong> para este mesmo pendrive/HD, plugar no Xbox como <strong>Mídia</strong> e, no <strong>Novo Xenia</strong>, abrir a aba <strong>Salvos &rarr; Atualizar Lista</strong> (ou <em>Abrir Arquivo Manualmente</em>).<br>Só se quiser trocar para o <strong>Xenia Clássico (<code>Xbox360.appx</code>)</strong> no modo alternativo, comece pela instalação no Passo 5:</p>" +
+                  renderActions([{ label: "Trocar para Xenia Clássico — modo alternativo (Passo 5)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
               }
             ]
           });
@@ -1012,8 +1012,8 @@
           },
           {
             q: "Não consegui baixar pelo catálogo dentro do Xenia (usar método alternativo)",
-            a: "<p>Se por qualquer motivo o catálogo dentro do aplicativo não funcionar no seu console, toque no botão abaixo para usar o <strong>método alternativo</strong> (" + (isPc ? "Xbox 360 Companion + Pendrive/HD ou Portal de Jogos da loja" : "Portal de Jogos da loja pelo navegador") + "):</p>" +
-              renderActions([{ label: "Ir para o método alternativo (fallback)", style: "btn-blue", switchBranch: { xeniaModo: "fallback", passo: 7 } }])
+            a: "<p>Se o catálogo dentro do Novo Xenia não funcionar no seu console, você pode trocar para o <strong>Xenia Clássico (modo alternativo)</strong> começando pela instalação no Passo 5 (" + (isPc ? "com Xbox 360 Companion + Pendrive/HD ou portal de jogos" : "usando pendrive/OTG ou fale com o suporte") + "):</p>" +
+              renderActions([{ label: "Ir para o método alternativo — Xenia Clássico (Passo 5)", style: "btn-blue", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
           },
           {
             q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
@@ -1235,7 +1235,7 @@
             },
             {
               where: "xbox",
-              text: "Abra o <strong>Xenia Canary</strong> em <em>Games and apps</em>.<br>• <strong>Se você instalou o Novo Xenia (com abas Catalogo / Salvos):</strong> vá na aba <strong>Salvos</strong> e clique em <strong>Atualizar Lista</strong> ou em <strong>Abrir Arquivo Manualmente...</strong> (e se quiser que apareça sempre automático, adicione a pasta do pendrive na aba <em>Configuracoes</em>).<br>• <strong>Se você instalou o Xenia clássico (<code>Xbox360.appx</code>):</strong> abra a pasta de jogos e escolha a unidade do seu pendrive/HD (geralmente <code>E:</code> ou <code>D:</code>).",
+              text: "Abra o <strong>Xenia Clássico</strong> em <em>Games and apps</em>, abra a pasta de jogos e escolha a unidade do seu pendrive/HD (geralmente <code>E:</code> ou <code>D:</code>).",
               print: {
                 file: "p8-xenia-escolher-usb.jpg",
                 alt: "Tela do Xenia escolhendo a pasta no pendrive E:",
@@ -1271,8 +1271,12 @@
               a: "<p>O Xbox 360 Companion já prepara tudo. Só se o Xenia ainda não conseguir ler o pendrive, abra o Companion de novo e use a opção de corrigir permissões (ou use a ferramenta alternativa <strong>XboxMediaUSB v2.2</strong> no PC):</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.xboxMediaUsb + "\" target=\"_blank\" rel=\"noopener\">Baixar ferramenta alternativa XboxMediaUSB v2.2</a></p>"
             },
             {
-              q: "Preciso baixar a versão clássica do Xenia (Xbox360.appx)",
-              a: "<p>Se precisar substituir pelo instalador clássico (<code>Xbox360.appx</code>), volte para o Passo 5 do modo alternativo:</p>" +
+              q: "Ainda estou usando o Novo Xenia (com abas Catalogo / Salvos) em vez do Xenia clássico",
+              a: "<p>O pendrive preparado pelo Companion também funciona no <strong>Novo Xenia</strong>! Nele, basta ir na aba <strong>Salvos</strong> e clicar em <strong>Atualizar Lista</strong> (ou <em>Abrir Arquivo Manualmente...</em>; para salvar permanentemente, adicione a pasta na aba <em>Configuracoes</em>).</p>"
+            },
+            {
+              q: "Preciso instalar a versão clássica do Xenia (Xbox360.appx)",
+              a: "<p>Se ainda não instalou o instalador clássico (<code>Xbox360.appx</code>), volte para o Passo 5 do modo alternativo:</p>" +
                 renderActions([{ label: "Ir para o Passo 5 (Xenia clássico)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
             }
           ]
@@ -1282,44 +1286,58 @@
         // FALLBACK 2: XENIA SEM PENDRIVE (PC memoria interna OU Celular)
         // ===================================================================
         var extractTool = isPc
-          ? "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). Clique com o botão direito em cima dele no Windows &rarr; <strong>Extrair tudo</strong> (para abrir a pasta do jogo) até encontrar o arquivo chamado <code>default.xex</code>."
-          : "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). No <strong>Android</strong>, abra o app gratuito <strong>ZArchiver</strong> (da Play Store), toque no arquivo e escolha <strong>Extrair aqui</strong>. No <strong>iPhone</strong>, abra o app <strong>Arquivos</strong> e toque no arquivo <code>.zip</code> para extrair até ver a pasta com <code>default.xex</code>.";
+          ? "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). Clique com o botão direito em cima dele no Windows &rarr; <strong>Extrair tudo</strong> até obter a pasta inteira do jogo (com <code>default.xex</code> e todos os outros arquivos dentro)."
+          : "O jogo vem 'fechado/empacotado' (arquivo <code>.zip</code> ou <code>.rar</code>). No <strong>Android</strong>, abra o app gratuito <strong>ZArchiver</strong> (da Play Store), toque no arquivo e escolha <strong>Extrair aqui</strong>. No <strong>iPhone</strong>, abra o app <strong>Arquivos</strong> e toque no arquivo <code>.zip</code> para extrair a pasta completa (com <code>default.xex</code> e todos os outros arquivos).";
+
+        var xeniaFallbackNoUsbHelps = [
+          {
+            q: "Quero voltar para o método principal (Catálogo direto na TV — funciona sem pendrive!)",
+            a: "<p>Com o <strong>Novo Xenia com Catálogo Integrado</strong> você não precisa de pendrive nem precisa extrair arquivos — baixa tudo direto na TV pelo controle:</p>" +
+              renderActions([{ label: "Voltar para o Novo Xenia (Passo 5)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+          },
+          {
+            q: "O link do jogo não abriu no portal (lista reserva)",
+            a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva Xbox 360</a></p>"
+          },
+          {
+            q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
+            a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
+          }
+        ];
+        if (isPc) {
+          xeniaFallbackNoUsbHelps.splice(2, 0, {
+            q: "Consegui um pendrive/HD e quero ir pelo Xbox 360 Companion",
+            a: "<p>Toque no botão abaixo para trocar para o caminho com <strong>Xbox 360 Companion + Pendrive/HD</strong>:</p>" +
+              renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { usb: "sim", xeniaModo: "fallback", passo: 7 } }])
+          });
+        }
 
         steps.push({
           badge: "Método Alternativo · Portal de Jogos",
           title: "Baixe o jogo pelo portal, extraia e abra no Xenia",
-          sub: "Método alternativo caso o catálogo dentro do novo Xenia não funcione: você baixa o jogo pelo portal da loja e passa para o Xbox (preferencialmente com pendrive/HD, ou pelo navegador).",
+          sub: "Atenção: jogos de Xbox 360 extraídos têm centenas de arquivos e NÃO sobem pelo navegador (Device Portal). Sem pendrive/HD, o único caminho direto é o Novo Xenia com Catálogo na TV; com pendrive/HD (ou adaptador OTG), siga abaixo:",
           actions: [
+            { label: "Voltar para o Novo Xenia com Catálogo na TV (não precisa de pendrive)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } },
             { label: "Abrir portal de jogos Xbox 360 da loja", href: URLS.acesso }
           ],
           items: [
             {
               where: deviceWhere,
-              text: "Clique no botão verde acima, entre com o seu e-mail de compra e baixe o jogo desejado escolhendo a plataforma <strong>Xbox 360 (RGH)</strong>."
+              text: "Se você tem um <strong>pendrive/HD externo</strong>" + (isPc ? "" : " (com adaptador <strong>OTG</strong> no celular)") + ", clique em <em>Abrir portal de jogos Xbox 360</em> acima, entre com seu e-mail de compra e baixe o jogo escolhendo <strong>Xbox 360 (RGH)</strong>."
             },
             {
               where: deviceWhere,
               text: extractTool
             },
             {
-              where: deviceWhere,
-              text: "Se tiver um pendrive/HD externo (ou adaptador OTG no celular), copie a pasta inteira extraída para o pendrive e plugue no Xbox como <strong>Mídia</strong>. Se for tentar pela memória interna, abra o <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>Xenia</strong> &rarr; <strong>LocalState</strong>.",
-              note: "⚠️ Jogos extraídos de Xbox 360 têm vários arquivos e o navegador não envia pastas inteiras de uma vez — por isso o <strong>Novo Xenia com Catálogo na TV</strong> ou o <strong>PC + Pendrive/HD</strong> são muito mais recomendados!",
-              print: isPc
-                ? {
-                    file: "p7-retroarch-upload-roms.jpg",
-                    alt: "Tela File Explorer do Device Portal com botão Upload",
-                    caption: "No menu esquerdo clique em <strong>File Explorer</strong> para acessar a pasta <code>LocalState</code> do Xenia."
-                  }
-                : {
-                    file: "p7-retroarch-upload-roms-mobile.jpg",
-                    alt: "Tela File Explorer do Device Portal no celular com botão Upload",
-                    caption: "No celular: em <strong>File Explorer</strong> acesse a pasta <code>LocalState</code> do Xenia e toque em <strong>Choose File</strong> → <strong>Upload</strong>."
-                  }
+              where: "usb",
+              dangerFirst: true,
+              danger: "<strong>⚠️ NÃO tente enviar a pasta do jogo pelo navegador (Xbox Device Portal):</strong> o botão <em>Escolher arquivo</em> não envia pastas inteiras, e enviar apenas o arquivo <code>default.xex</code> sozinho não abre o jogo. Se você não tem pendrive/HD nem adaptador OTG, use o botão azul acima (<strong>Novo Xenia com Catálogo na TV</strong>) ou chame o suporte no WhatsApp!",
+              text: "Copie a <strong>pasta inteira extraída</strong> (com <code>default.xex</code> e todos os outros arquivos) para um <strong>pendrive ou HD externo</strong> em NTFS (com permissão liberada) e plugue na porta USB do Xbox escolhendo <strong>Usar para Mídia</strong> (nunca Formatar!)."
             },
             {
               where: "xbox",
-              text: "No Xbox, abra o <strong>Xenia</strong>, entre na pasta do jogo (em <em>Salvos &rarr; Abrir Arquivo Manualmente</em> no Novo Xenia, ou direto na pasta do Xenia clássico) e selecione o arquivo <strong><code>default.xex</code></strong> (ou o jogo na lista).",
+              text: "No Xbox, abra o <strong>Xenia Clássico</strong> em <em>Games and apps</em>, entre na unidade do pendrive/HD (<code>E:</code> ou <code>D:</code>), abra a pasta do jogo e selecione <strong><code>default.xex</code></strong> (ou aperte <strong>A</strong> no jogo da lista).",
               print: {
                 file: "p8-xenia-lista-jogos.jpg",
                 alt: "Lista de jogos no Xenia pronta para jogar",
@@ -1331,26 +1349,7 @@
             { src: "videos/MpMrSTa0Bbo/01-abrindo-jogo-xenia.mp4", start: 540, end: 625, title: "Como abrir o arquivo do jogo dentro do Xenia" }
           ],
           checkpoint: "O jogo abriu no Xenia! (Se um jogo específico travar, teste outro título para confirmar o emulador.)",
-          helps: [
-            {
-              q: "Quero voltar para o método principal (Catálogo direto na TV — muito mais fácil!)",
-              a: "<p>Com o novo Xenia você não precisa extrair nem subir arquivos pelo navegador — baixa tudo direto na TV pelo controle:</p>" +
-                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
-            },
-            {
-              q: "O link do jogo não abriu no portal (lista reserva)",
-              a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva Xbox 360</a></p>"
-            },
-            {
-              q: "Consegui um PC + pendrive/HD e quero ir pelo Xbox 360 Companion",
-              a: "<p>Toque no botão abaixo para trocar para o caminho com <strong>Xbox 360 Companion + Pendrive/HD</strong>:</p>" +
-                 renderActions([{ label: "Mudar para caminho PC + Pendrive/HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", xeniaModo: "fallback", passo: 7 } }])
-            },
-            {
-              q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
-              a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
-            }
-          ]
+          helps: xeniaFallbackNoUsbHelps
         });
       }
     } else if (jogo === "retroarch") {
@@ -1499,17 +1498,27 @@
                 { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" },
                 { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Navegando no File Explorer pelo celular" }
               ],
-          dangerBox: {
-            title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
-            body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro é um limite temporário do navegador em alguns Xbox One para arquivos muito grandes.<br><br>" +
-                  "<strong>Siga exatamente esta ordem:</strong><br>" +
-                  "1) <strong>1ª opção (recomendada):</strong> passe o <code>roms10gb.zip</code> por um <strong>pendrive ou HD externo</strong>.<br>" +
-                  "2) <strong>2ª opção (só se não tiver pendrive/HD):</strong> baixe jogos individuais menores pelo nosso <strong>portal de jogos</strong> e envie um por vez.",
-            actions: [
-              { label: "1ª Alternativa (mais fácil): Mudar para caminho Pendrive / HD", style: "btn-blue", switchBranch: { pc: "sim", usb: "sim", passo: 7 } },
-              { label: "2ª Alternativa (sem pendrive): Baixar jogos individuais no portal", style: "btn-secondary", href: URLS.acesso }
-            ]
-          },
+          dangerBox: isPc
+            ? {
+                title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
+                body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro pode ocorrer por falta de espaço reservado no Modo Dev (o pacote precisa de pelo menos 18 GB livres) ou por limite temporário do navegador para arquivos muito grandes.<br><br>" +
+                      "<strong>Siga exatamente esta ordem:</strong><br>" +
+                      "1) <strong>1ª opção (recomendada):</strong> extraia o <code>roms10gb.zip</code> em um <strong>pendrive ou HD externo</strong> (não copie o <code>.zip</code> fechado — extraia para criar a pasta <code>roms</code>).<br>" +
+                      "2) <strong>2ª opção (sem pendrive/HD):</strong> baixe <strong>jogos individuais menores</strong> pelo nosso <strong>portal de jogos</strong> e envie um por vez.",
+                actions: [
+                  { label: "1ª Alternativa (mais fácil): Mudar para caminho Pendrive / HD", style: "btn-blue", switchBranch: { usb: "sim", passo: 7 } },
+                  { label: "2ª Alternativa (sem pendrive): Baixar jogos individuais no portal", style: "btn-secondary", href: URLS.acesso }
+                ]
+              }
+            : {
+                title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
+                body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro pode ocorrer por falta de espaço reservado no Modo Dev (o pacote precisa de pelo menos 18 GB livres) ou por limite do navegador do celular para arquivos de 7,4 GB.<br><br>" +
+                      "<strong>Alternativa pelo celular (sem PC nem pendrive):</strong> baixe <strong>jogos individuais menores</strong> pelo nosso <strong>portal de jogos</strong> e envie um por vez em <code>LocalState/roms</code> (arquivos pequenos sobem em segundos!).<br>" +
+                      "<em>(Se depois conseguir acesso a um computador + pendrive/HD, toque em <strong>Recomeçar</strong> no topo e escolha 'Sim, tenho PC Windows' para extrair o pacote no pendrive.)</em>",
+                actions: [
+                  { label: "Alternativa pelo celular: Baixar jogos individuais menores no portal", style: "btn-blue", href: URLS.acesso }
+                ]
+              },
           checkpoint: "Apareceu o <strong>visto verde ✅ (<code>roms10gb.zip uploaded.</code>)</strong> e a pasta <strong><code>roms</code></strong> surgiu dentro de <code>LocalState</code> (com as pastas dos consoles dentro).",
           helps: [
             {
@@ -1679,9 +1688,12 @@
                   renderActions([{ label: "Mudar para Memória Interna do Xbox", style: "btn-blue", switchBranch: { usb: "nao", passo: 7 } }])
               },
               {
-                q: "Prefiro baixar os jogos de PS2 por fora (portal da loja) em vez do catálogo na TV",
-                a: "<p>Você pode alternar para o modo alternativo com portal de jogos e BIOS manual:</p>" +
-                  renderActions([{ label: "Mudar para método alternativo (fallback)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 7 } }])
+                q: "Prefiro baixar um jogo de PS2 por fora (portal da loja) em vez do catálogo na TV",
+                a: "<p>No <strong>Novo XBSX2</strong> você não precisa trocar de emulador nem baixar BIOS: baixe o arquivo <code>.iso</code> ou <code>.chd</code> no portal da loja, coloque dentro da pasta <code>ps2</code> (ou <code>roms</code>) configurada em <em>ROMs Directory</em> e aperte <strong>LT Atualizar</strong>!<br>Só se quiser instalar o <strong>XBSX2 clássico</strong> (versão antiga com BIOS manual), comece pela instalação no Passo 5:</p>" +
+                  renderActions([
+                    { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso, style: "btn-blue" },
+                    { label: "Trocar para XBSX2 Clássico — modo alternativo (Passo 5)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 5 } }
+                  ])
               }
             ]
           });
@@ -1702,10 +1714,10 @@
           },
           {
             q: "Um jogo apareceu com 'Download Indisponível' (sem nuvem azul na capa)",
-            a: "<p>Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto pela TV em alta velocidade. Para algum título específico sem nuvem azul, você pode baixar o arquivo <code>.iso</code> ou <code>.chd</code> pelo portal da loja e copiar para a pasta <code>roms</code> (depois aperte <strong>LT Atualizar</strong> no XBSX2):</p>" +
+            a: "<p>Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto pela TV em alta velocidade. Para algum título específico sem nuvem azul, baixe o arquivo <code>.iso</code> ou <code>.chd</code> pelo portal da loja, copie para a pasta <code>roms</code> (no pendrive/HD ou em <code>LocalState/roms</code>) e aperte <strong>LT Atualizar</strong> no próprio Novo XBSX2 (sem precisar de BIOS manual):</p>" +
               renderActions([
                 { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso, style: "btn-blue" },
-                { label: "Ver modo alternativo completo (fallback)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 7 } }
+                { label: "Trocar para XBSX2 Clássico — modo alternativo (Passo 5)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 5 } }
               ])
           },
           {
@@ -1714,8 +1726,8 @@
           },
           {
             q: "Não consegui baixar pelo catálogo dentro do XBSX2 (usar método alternativo)",
-            a: "<p>Se por qualquer motivo o catálogo dentro do aplicativo não funcionar no seu console, toque no botão abaixo para usar o <strong>método alternativo</strong> (Portal de Jogos da loja, planilha reserva e BIOS manual):</p>" +
-              renderActions([{ label: "Ir para o método alternativo (fallback)", style: "btn-blue", switchBranch: { ps2Modo: "fallback", passo: 7 } }])
+            a: "<p>Se o catálogo dentro do Novo XBSX2 não funcionar no seu console, você pode baixar os jogos <code>.iso</code>/<code>.chd</code> no portal acima e colocar na pasta <code>roms</code> (apertando <strong>LT Atualizar</strong>), ou trocar para o <strong>XBSX2 Clássico</strong> começando pela instalação no Passo 5:</p>" +
+              renderActions([{ label: "Ir para o método alternativo — XBSX2 Clássico (Passo 5)", style: "btn-blue", switchBranch: { ps2Modo: "fallback", passo: 5 } }])
           }
         ];
 

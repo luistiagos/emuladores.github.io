@@ -125,5 +125,27 @@ class TestGuiaXboxT4(unittest.TestCase):
                 self.assertIn("saves", html)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT6(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t6")
+
+    def test_todos_os_botoes_de_troca_sao_validos_nos_15_caminhos(self):
+        self.assertEqual(self.data["problemas"], [])
+
+    def test_xenia_fallback_sem_usb_nao_manda_subir_por_localstate_nem_usa_print_retroarch(self):
+        html = self.data["xeniaFbSemUsb"]
+        self.assertNotIn("LocalState", html)
+        self.assertNotIn("p7-retroarch-upload-roms", html)
+        self.assertIn("NÃO tente enviar a pasta do jogo pelo navegador", html)
+
+    def test_xenia_fallback_usb_passo_8_separa_app_antigo_do_novo(self):
+        html = self.data["xeniaFbUsbP8"]
+        lista = html.split('<div class="help-section">')[0]
+        self.assertIn("Xenia Clássico", lista)
+        self.assertNotIn("Se você instalou o Novo Xenia", lista)
+
+
 if __name__ == "__main__":
     unittest.main()
