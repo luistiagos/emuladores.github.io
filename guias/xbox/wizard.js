@@ -110,8 +110,8 @@
     return '<div><span class="where-pill ' + info.cls + '">' + info.label + '</span></div>';
   }
 
-  // Versao de cache-busting para prints e ilustracoes (Cloudflare serve imagens com max-age=31d)
-  var ASSET_VER = "20261201c";
+  // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261201-225000";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -140,7 +140,8 @@
     var durLabel = dur
       ? (dur >= 60 ? fmtTime(dur) + " min" : dur + " seg")
       : "vídeo";
-    var thumb = clip.poster || clip.src.replace(/\.mp4(\?.*)?$/i, ".jpg");
+    var src = withAssetVer(clip.src);
+    var thumb = withAssetVer(clip.poster || clip.src.replace(/\.mp4(\?.*)?$/i, ".jpg"));
 
     return (
       '<div class="video-card">' +
@@ -149,8 +150,8 @@
           '<span class="video-time">' + durLabel + '</span>' +
         '</div>' +
         '<div class="video-stage">' +
-          '<button type="button" class="video-poster" data-video-src="' + clip.src + '" data-video-poster="' + thumb + '">' +
-            '<img src="' + thumb + '" alt="Miniatura do vídeo ' + escapeAttr(clip.title) + '" loading="lazy">' +
+          '<button type="button" class="video-poster" data-video-src="' + escapeAttr(src) + '" data-video-poster="' + escapeAttr(thumb) + '">' +
+            '<img src="' + escapeAttr(thumb) + '" alt="Miniatura do vídeo ' + escapeAttr(clip.title) + '" loading="lazy">' +
             '<div class="video-play-overlay">' +
               '<div class="video-play-circle">&#9654;</div>' +
               '<span class="video-play-label">Tocar vídeo desta etapa (' + durLabel + ')</span>' +

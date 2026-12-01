@@ -4,8 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Guia Passo a Passo Interativo — Xbox One e Xbox Series</title>
-  <link rel="stylesheet" href="style.css?v=20261130f">
+  <link id="guide-css" rel="stylesheet" href="style.css?v=20261201-225000">
 </head>
 
 <body>
@@ -43,7 +46,45 @@
     </p>
   </div>
 
-  <script src="wizard.js?v=20261201c"></script>
+  <script data-cfasync="false">
+    (function () {
+      var FALLBACK_VER = "20261201-225000";
+      var loaded = false;
+
+      function boot(ver) {
+        if (loaded) return;
+        loaded = true;
+        var v = ver || FALLBACK_VER;
+        window.__XBOX_GUIDE_VER = v;
+
+        var css = document.getElementById("guide-css");
+        if (css && v !== FALLBACK_VER) {
+          css.href = "style.css?v=" + encodeURIComponent(v);
+        }
+
+        var s = document.createElement("script");
+        s.src = "wizard.js?v=" + encodeURIComponent(v);
+        document.body.appendChild(s);
+      }
+
+      if (window.location.protocol === "file:" || typeof window.fetch !== "function") {
+        boot(FALLBACK_VER);
+        return;
+      }
+
+      var timer = setTimeout(function () { boot(FALLBACK_VER); }, 2500);
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          clearTimeout(timer);
+          boot(data && data.v ? String(data.v) : FALLBACK_VER);
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          boot(FALLBACK_VER);
+        });
+    })();
+  </script>
 </body>
 
 </html>

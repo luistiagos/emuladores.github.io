@@ -39,3 +39,16 @@ change `docs/modules/lojas-produtos/changes/2026-10-12-captura-de-origem-em-toda
 repositório raiz. Enquanto ela não estiver no ar, página nova entra na lista de páginas dessa
 change, para receber a captura junto com as demais. Quando a captura existir, esta seção ganha o
 nome exato do script e do teste.
+
+## Atualização automática de cache no guia do Xbox (`guias/xbox/`)
+
+O Cloudflare faz cache de `.js`, `.css`, imagens e `.mp4` por 31 dias (`max-age=2678400`) e o
+GitHub Pages orienta o navegador a manter `.html` em cache por 10 minutos (`max-age=600`).
+Para garantir que **todo deploy atualize o guia imediatamente** sem exigir `Ctrl+F5`:
+
+- `guias/xbox/index.html` carrega `version.json?t=<timestamp>` com `cache: "no-store"` (e
+  `data-cfasync="false"`) e injeta `style.css?v=<v>`, `wizard.js?v=<v>` e `window.__XBOX_GUIDE_VER`
+  (usado em todos os prints, SVGs, miniaturas e vídeos).
+- O hook `.git/hooks/pre-commit` deste repositório atualiza `guias/xbox/version.json`
+  automaticamente com o timestamp UTC sempre que qualquer arquivo em `guias/xbox/` for commitado.
+- Se commitar de outra máquina sem o hook, atualize `guias/xbox/version.json` no mesmo commit.
