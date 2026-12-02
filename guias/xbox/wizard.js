@@ -423,11 +423,11 @@
       ],
       videos: isPc
         ? [
-            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita" },
+            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 261, title: "Escolher conta Individual Gratuita" },
             { src: "videos/52yO1shEK8g/02-digitar-codigo-entrar-modo-dev.mp4", start: 585, end: 760, title: "Digitar o código e entrar no Modo Dev" }
           ]
         : [
-            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 355, title: "Escolher conta Individual Gratuita (mesma opção no celular)" },
+            { src: "videos/52yO1shEK8g/01-escolher-conta-individual-gratuita.mp4", start: 240, end: 261, title: "Escolher conta Individual Gratuita (mesma opção no celular)" },
             { src: "videos/FNmAyz2xQEs/01-digitar-codigo-ativar-celular.mp4", start: 576, end: 666, title: "Digitar o código no celular e entrar no Modo Dev" }
           ],
       checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Modo Desenvolvedor (Dev Home)</strong> — com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita.",
