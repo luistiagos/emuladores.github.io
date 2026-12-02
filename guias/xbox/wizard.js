@@ -543,7 +543,7 @@
         {
           where: "xbox",
           text: "Marque a caixinha <strong>Enable Xbox Device Portal</strong> (ela precisa ficar com o visto verde ✅). Depois clique em <strong>Close</strong> lá embaixo.",
-          note: "💡 Não precisa criar senha em <em>Authentication</em> na rede da sua casa — pode deixar desmarcado para ficar mais fácil!",
+          note: "💡 Não precisa criar senha em <em>Authentication</em> na rede da sua casa — pode deixar desmarcado para ficar mais fácil! <em>(No vídeo abaixo essa caixinha já aparecia marcada de antes, mas você não precisa marcá-la.)</em>",
           print: {
             file: "p3-enable-device-portal.jpg",
             alt: "Caixinha Enable Xbox Device Portal marcada em verde",
@@ -557,7 +557,7 @@
         }
       ],
       videos: [
-        { src: "videos/52yO1shEK8g/03-ativar-remote-access-ip.mp4", start: 830, end: 935, title: "Ativar Remote Access e localizar o endereço IP" }
+        { src: "videos/52yO1shEK8g/03-ativar-remote-access-ip.mp4", start: 830, end: 854, title: "Ativar Remote Access e localizar o endereço IP" }
       ],
       checkpoint: "A caixinha <strong>Enable Xbox Device Portal</strong> está marcada ✅ e você tem o endereço <code>https://192.168...:11443</code> anotado.",
       helps: [
@@ -665,7 +665,7 @@
       items: step4Items,
       videos: isPc
         ? [
-            { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 160, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
+            { src: "videos/SPRt7lwKtkY/01-abrir-endereco-xbox-pular-aviso.mp4", start: 90, end: 111, title: "Abrir o endereço do Xbox e pular o aviso de segurança" }
           ]
         : [
             { src: "videos/gbCBdMu9x8M/01-abrir-device-portal-celular.mp4", start: 276, end: 345, title: "Abrir o endereço do Xbox no celular e pular o aviso de segurança" }
@@ -864,7 +864,7 @@
       ],
       videos: isPc
         ? [
-            { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 245, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
+            { src: "videos/SPRt7lwKtkY/02-enviar-emulador-device-portal.mp4", start: 160, end: 235, title: "Enviando o emulador pelo Device Portal (Add → Start)" }
           ]
         : [
             { src: "videos/gbCBdMu9x8M/02-instalar-emulador-celular.mp4", start: 345, end: 390, title: "Enviando o emulador pelo celular (Add → Escolher arquivo → Start)" }
@@ -1538,11 +1538,11 @@
           ],
           videos: isPc
             ? [
-                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 930, end: 1190, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" },
+                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 1061, end: 1089, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" },
                 { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Enviando o arquivo .zip e clicando em OK para o Xbox extrair sozinho" }
               ]
             : [
-                { src: "videos/gQoqeR43lmE/01-subir-jogos-file-explorer-celular.mp4", start: 126, end: 290, title: "Navegando no File Explorer pelo celular" },
+                { src: "videos/gQoqeR43lmE/02-navegar-localstate-celular.mp4", start: 126, end: 174, title: "Navegando até LocalState no File Explorer pelo celular" },
                 { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" }
               ],
           dangerBox: isPc
@@ -2100,7 +2100,7 @@
         }
       ],
       videos: [
-        { src: "videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4", start: 655, end: 725, title: "Saindo do Modo Dev sem apagar nenhum emulador" }
+        { src: "videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4", start: 198, end: 275, title: "Saindo do Modo Dev sem apagar nenhum emulador" }
       ],
       checkpoint: "Tudo pronto! Bom divertimento com os seus jogos no Xbox!",
       helps: []
