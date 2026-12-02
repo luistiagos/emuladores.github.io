@@ -294,5 +294,34 @@ class TestGuiaXboxT14(unittest.TestCase):
         self.assertEqual(m.group(1), ver)
 
 
+class TestGuiaXboxT17(unittest.TestCase):
+    def test_index_carrega_wizard_em_paralelo_sem_tela_branca_nem_timeout_bloqueante(self):
+        guia = os.path.normpath(os.path.join(HERE, "..", "guias", "xbox"))
+        with open(os.path.join(guia, "version.json"), encoding="utf-8") as f:
+            ver = json.load(f)["v"]
+        with open(os.path.join(guia, "index.html"), encoding="utf-8") as f:
+            html = f.read()
+        self.assertIn(f'src="wizard.js?v={ver}" defer data-cfasync="false"', html)
+        self.assertIn("background:#0b0f14", html)
+        self.assertIn("Carregando seu guia passo a passo", html)
+        self.assertIn("data:image/svg+xml", html)
+        self.assertNotIn("setTimeout(function () { boot(", html)
+
+    def test_redirecionamentos_1_a_6_sem_rocket_loader_e_sem_css_externo(self):
+        guia = os.path.normpath(os.path.join(HERE, "..", "guias", "xbox"))
+        for fname in (
+            "1-modo-dev.html",
+            "2-device-portal.html",
+            "3-emuladores.html",
+            "4-xbox360-xenia.html",
+            "5-classicos-retroarch.html",
+            "6-ps2-xbsx2.html",
+        ):
+            with open(os.path.join(guia, fname), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn('<script data-cfasync="false">window.location.replace(', html, fname)
+            self.assertNotIn('href="style.css"', html, fname)
+
+
 if __name__ == "__main__":
     unittest.main()
