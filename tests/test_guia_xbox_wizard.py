@@ -237,5 +237,40 @@ class TestGuiaXboxT12(unittest.TestCase):
         self.assertNotIn("parte=1", self.data["p2StaleHash"])
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT13(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t13")
+
+    def test_ps2_fallback_usb_tem_preparo_ntfs_permissoes_e_alerta_antes_de_formatar(self):
+        html = self.data["ps2FbUsbP7"]
+        pos_alerta = html.find("ATENÇÃO ANTES DE FORMATAR")
+        pos_formatar = html.find("Formatar...")
+        self.assertGreater(pos_alerta, -1)
+        self.assertGreater(pos_formatar, pos_alerta)
+        self.assertIn("NTFS", html)
+        self.assertIn("XboxMediaUSB v2.2", html)
+
+    def test_ps2_fallback_sem_usb_usa_pasta_roms_alinhada_ao_print(self):
+        html = self.data["ps2FbMobP8"]
+        self.assertIn("pasta <code>roms</code>", html)
+        self.assertNotIn("pasta <code>games</code>", html)
+
+    def test_ps2_app_usb_cita_pasta_ps2_no_passo_8(self):
+        self.assertIn("<code>ps2</code>", self.data["ps2AppUsbP8"])
+
+    def test_passo_5_celular_nao_cita_windows_na_ajuda(self):
+        html = self.data["p5Mob"]
+        self.assertNotIn("Windows deu erro de certificado", html)
+        self.assertIn("no celular e ele não abriu", html)
+
+    def test_xenia_fallback_usb_passo_7_dividido_em_duas_partes(self):
+        self.assertIn("Parte 1 de 2", self.data["xFbUsbP7P1"])
+        self.assertIn("Pendrive/HD preparado encontrado", self.data["xFbUsbP7P1"])
+        self.assertIn("Parte 2 de 2", self.data["xFbUsbP7P2"])
+        self.assertIn("Filtrar títulos", self.data["xFbUsbP7P2"])
+
+
 if __name__ == "__main__":
     unittest.main()

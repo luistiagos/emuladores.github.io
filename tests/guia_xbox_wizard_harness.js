@@ -347,6 +347,19 @@ function cmd() {
     return;
   }
 
+  if (mode === "t13") {
+    const ps2FbUsbP7 = abrir("#console=one&jogo=ps2&modo=fallback&pc=sim&usb=sim&passo=7").stageHtml();
+    const ps2FbMobP8 = abrir("#console=one&jogo=ps2&modo=fallback&pc=nao&usb=nao&passo=8").stageHtml();
+    const ps2AppUsbP8 = abrir("#console=one&jogo=ps2&pc=sim&usb=sim&passo=8").stageHtml();
+    const p5Mob = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=5").stageHtml();
+    const xFbUsbP7 = abrir("#console=one&jogo=xenia&modo=fallback&pc=sim&usb=sim&passo=7");
+    const xFbUsbP7P1 = xFbUsbP7.stageHtml();
+    xFbUsbP7.els["btn-next"].click();
+    const xFbUsbP7P2 = xFbUsbP7.stageHtml();
+    console.log(JSON.stringify({ ps2FbUsbP7, ps2FbMobP8, ps2AppUsbP8, p5Mob, xFbUsbP7P1, xFbUsbP7P2 }));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 

@@ -754,8 +754,12 @@
             : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar outra versão por cima).<br>1) <strong>Confira primeiro na TV em Games and apps:</strong> se o emulador já aparece lá, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6 (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) <strong>Só se precisar substituir pelo arquivo da loja:</strong> após ler o aviso vermelho acima, desinstale o emulador atual (na TV, selecione ele e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
       },
       {
-        q: "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado",
-        a: "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
+        q: isPc
+          ? "Cliquei no arquivo .appx / .msix / .msixbundle no PC e o Windows deu erro de certificado"
+          : "Toquei no arquivo .appx / .msix / .msixbundle no celular e ele não abriu / deu erro",
+        a: isPc
+          ? "<p>Você <strong>não deve abrir</strong> o arquivo no Windows! Feche essa janela e envie o arquivo <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Device Portal (print do item 2).</p>"
+          : "<p>Você <strong>não deve abrir nem instalar</strong> esse arquivo no celular! Ele serve apenas para enviar <strong>para o Xbox</strong> usando o botão verde <strong>Add</strong> no Xbox Device Portal (print do item 2).</p>"
       },
       {
         q: "A tela pediu 'Choose any necessary dependencies' — o que eu coloco?",
@@ -1116,6 +1120,8 @@
           badge: "Método Alternativo · PC + Pendrive/HD",
           title: "Prepare o pendrive e baixe jogos pelo Xbox 360 Companion",
           sub: "Método alternativo pelo computador: o programa Xbox 360 Companion prepara o pendrive/HD no formato certo do Xbox (NTFS), libera o acesso do console e baixa os jogos prontos para jogar!",
+          splitAt: 5,
+          partTitles: ["Parte 1 de 2 · Preparar pendrive/HD", "Parte 2 de 2 · Baixar jogos no catálogo"],
           actions: [
             { label: "Baixar Xbox 360 Companion (Windows)", href: URLS.xboxCompanion }
           ],
@@ -1210,11 +1216,7 @@
           checkpoint: "Os jogos terminaram de baixar (100% na Fila) para o pendrive/HD e você ejetou o pendrive/HD com segurança do PC.",
           helps: [
             {
-              q: "Quero voltar para o método principal (baixar direto na TV pelo Novo Xenia)",
-              a: "<p>Pelo novo Xenia com catálogo integrado você baixa e joga direto na TV usando o controle:</p>" +
-                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
-            },
-            {
+              part: 0,
               q: "Já preparei esse pendrive antes e apareceu 'Pendrive/HD preparado encontrado!'",
               a: "<p>Ótimo! Isso significa que o programa já reconheceu seu pendrive pronto para o Xbox One / Series. Não precisa formatar de novo — basta clicar em <strong>Ir para o catálogo de jogos (Xbox One / Series)</strong>!</p>",
               print: {
@@ -1224,14 +1226,29 @@
               }
             },
             {
+              part: 0,
+              q: "Quero voltar para o método principal (baixar direto na TV pelo Novo Xenia)",
+              a: "<p>Pelo novo Xenia com catálogo integrado você baixa e joga direto na TV usando o controle:</p>" +
+                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+            },
+            {
+              part: 1,
+              q: "Quero voltar para o método principal (baixar direto na TV pelo Novo Xenia)",
+              a: "<p>Pelo novo Xenia com catálogo integrado você baixa e joga direto na TV usando o controle:</p>" +
+                renderActions([{ label: "Voltar para o Novo Xenia (Catálogo na TV)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+            },
+            {
+              part: 1,
               q: "Prefiro baixar um jogo individual pelo navegador sem o Companion",
               a: "<p>Você pode baixar jogos individuais (escolha a plataforma <strong>Xbox 360 RGH</strong>) pelo nosso portal de jogos:</p><p><a class=\"btn btn-blue\" href=\"" + URLS.acesso + "\" target=\"_blank\" rel=\"noopener\">Abrir portal de jogos da loja</a></p>"
             },
             {
+              part: 1,
               q: "Não encontrei ou não abriu um jogo no Companion nem no portal (link reserva)",
               a: "<p>Use a planilha reserva de jogos Xbox 360:</p><p><a class=\"btn btn-secondary\" href=\"" + URLS.planilha360 + "\" target=\"_blank\" rel=\"noopener\">Abrir lista reserva de jogos Xbox 360</a></p>"
             },
             {
+              part: 1,
               q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
               a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
             }
@@ -1764,7 +1781,7 @@
           },
           {
             q: "Um jogo apareceu com 'Download Indisponível' (sem nuvem azul na capa)",
-            a: "<p>Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto pela TV em alta velocidade. Para algum título específico sem nuvem azul, baixe o arquivo <code>.iso</code> ou <code>.chd</code> pelo portal da loja, copie para a pasta <code>roms</code> (no pendrive/HD ou em <code>LocalState/roms</code>) e aperte <strong>LT Atualizar</strong> no próprio Novo XBSX2 (sem precisar de BIOS manual):</p>" +
+            a: "<p>Jogos com o <strong>ícone de nuvem azul</strong> na capa baixam direto pela TV em alta velocidade. Para algum título específico sem nuvem azul, baixe o arquivo <code>.iso</code> ou <code>.chd</code> pelo portal da loja, copie para a pasta " + (isUsb ? "<code>ps2</code> (ou <code>roms</code>) configurada em <em>ROMs Directory</em> no pendrive/HD" : "<code>LocalState/roms</code> (ou a pasta configurada em <em>ROMs Directory</em>)") + " e aperte <strong>LT Atualizar</strong> no próprio Novo XBSX2 (sem precisar de BIOS manual):</p>" +
               renderActions([
                 { label: "Abrir portal de jogos PS2 da loja", href: URLS.acesso, style: "btn-blue" },
                 { label: "Trocar para XBSX2 Clássico — modo alternativo (Passo 5)", style: "btn-secondary", switchBranch: { ps2Modo: "fallback", passo: 5 } }
@@ -1776,7 +1793,7 @@
           },
           {
             q: "Não consegui baixar pelo catálogo dentro do XBSX2 (usar método alternativo)",
-            a: "<p>Se o catálogo dentro do Novo XBSX2 não funcionar no seu console, você pode baixar os jogos <code>.iso</code>/<code>.chd</code> no portal acima e colocar na pasta <code>roms</code> (apertando <strong>LT Atualizar</strong>), ou trocar para o <strong>XBSX2 Clássico</strong> começando pela instalação no Passo 5:</p>" +
+            a: "<p>Se o catálogo dentro do Novo XBSX2 não funcionar no seu console, você pode baixar os jogos <code>.iso</code>/<code>.chd</code> no portal acima e colocar na pasta " + (isUsb ? "<code>ps2</code> (ou <code>roms</code>) no pendrive/HD" : "<code>roms</code>") + " (apertando <strong>LT Atualizar</strong>), ou trocar para o <strong>XBSX2 Clássico</strong> começando pela instalação no Passo 5:</p>" +
               renderActions([{ label: "Ir para o método alternativo — XBSX2 Clássico (Passo 5)", style: "btn-blue", switchBranch: { ps2Modo: "fallback", passo: 5 } }])
           }
         ];
@@ -1860,61 +1877,83 @@
         // ===================================================================
         // PASSO 7 PS2 — BIOS (obrigatorio no XBSX2 classico!)
         var biosDest = isUsb
-          ? "Crie uma pasta chamada <code>bios</code> no seu <strong>pendrive ou HD externo</strong> e cole os 5 arquivos extraídos dentro dela."
-          : "No <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>bios</code> e suba os 5 arquivos extraídos lá.";
+          ? "Crie uma pasta chamada <code>bios</code> no seu <strong>pendrive ou HD externo</strong> (já preparado em NTFS com permissão liberada acima) e cole os 5 arquivos extraídos dentro dela. Depois ejete com segurança e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (nunca Formatar!)."
+          : "No <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; pasta do <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, entre na pasta <code>bios</code> (se ainda não existir, crie em <strong>Create New Folder</strong>) e suba os 5 arquivos extraídos lá.";
+
+        var ps2FbStep7Actions = [
+          { label: "Abrir pasta oficial da BIOS PS2 (5 arquivos)", href: URLS.biosPs2 },
+          { label: "Voltar para o Novo XBSX2 com Catálogo + BIOS já inclusa (mais fácil)", style: "btn-blue", switchBranch: { ps2Modo: "app", passo: 5 } }
+        ];
+        if (isUsb) {
+          ps2FbStep7Actions.push({ label: "Baixar XboxMediaUSB v2.2 (libera permissões do pendrive/HD)", href: URLS.xboxMediaUsb, style: "btn-secondary" });
+        }
+
+        var ps2FbStep7Items = [];
+        if (isUsb) {
+          ps2FbStep7Items.push({
+            where: "pc",
+            dangerFirst: true,
+            danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD! Faça cópia do que precisar antes e <strong>confira a letra e o tamanho</strong> do drive no Windows para não formatar o disco errado.<br>💡 <strong>Já está em NTFS e tem jogos que você quer manter?</strong> NÃO precisa formatar! Pule para a etapa 2 abaixo e apenas libere as permissões (no <strong>XboxMediaUSB v2.2</strong> ou no <strong>Xbox 360 Companion</strong> desmarcando <em>Formatar e preparar do zero (NTFS)</em>).",
+            text: "<strong>1) Conferir ou formatar em NTFS no Windows (pendrive/HD de 32 GB+ recomendado):</strong> abra <strong>Este Computador</strong> &rarr; clique com o botão direito no seu pendrive/HD &rarr; <strong>Propriedades</strong>. Se em <em>Sistema de arquivos</em> já disser <strong>NTFS</strong>, pule para a etapa 2! Se disser <em>FAT32</em> ou <em>exFAT</em>, clique com o botão direito no pendrive &rarr; <strong>Formatar...</strong> &rarr; escolha <strong>NTFS</strong> &rarr; marque <strong>Formatação rápida</strong> &rarr; clique em <strong>Iniciar</strong>.<br><strong>2) Liberar permissões para o Xbox:</strong> abra o <strong>XboxMediaUSB v2.2</strong> (botão acima), selecione a letra do seu pendrive na direita e clique em <strong>Add permissions to drive</strong> — ou use o <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>; se já estiver em NTFS, desmarque <em>Formatar e preparar do zero (NTFS)</em> para preservar seus jogos).",
+            print: {
+              file: "p7-retroarch-xboxmediausb.jpg",
+              alt: "XboxMediaUSB v2.2 com letra do pendrive selecionada e botão Add permissions to drive",
+              caption: "No <strong>XboxMediaUSB v2.2</strong>, escolha a letra do seu pendrive na direita e clique em <strong>Add permissions to drive</strong>."
+            }
+          });
+        }
+        ps2FbStep7Items.push(
+          {
+            where: deviceWhere,
+            text: "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar)."
+          },
+          {
+            where: isUsb ? "usb" : deviceWhere,
+            text: biosDest,
+            print: (!isUsb && !isPc)
+              ? {
+                  file: "p7-retroarch-file-explorer-mobile.jpg",
+                  alt: "Pasta LocalState do XBSX2 no File Explorer do Device Portal pelo celular",
+                  caption: "No celular: dentro de <code>LocalState</code> do XBSX2, se a pasta <code>bios</code> já aparecer na lista (esquerda), basta entrar nela e subir os 5 arquivos; se não existir, toque em <strong>Create New Folder</strong> (como na direita) para criar."
+                }
+              : null
+          },
+          {
+            where: "xbox",
+            text: "No Xbox, abra o <strong>XBSX2</strong> e clique em <strong>Configurações</strong> (<em>Settings</em>).",
+            print: {
+              file: "p7-ps2-configuracoes.jpg",
+              alt: "Tela inicial do XBSX2 com Configurações selecionado",
+              caption: "No menu principal do XBSX2, entre em <strong>Configurações</strong>."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Vá até a aba de <strong>Diretórios</strong> (ícone de pasta) &rarr; clique em <strong>BIOS</strong>, navegue até a pasta <code>bios</code> que você criou (" + (isUsb ? "no seu pendrive/HD <code>D:\\bios</code> ou <code>E:\\bios</code>" : "em <code>LocalState\\bios</code>") + "), <strong>entre dentro dela</strong> e selecione <strong>&lt;Usar esse diretório&gt;</strong>.",
+            note: "💡 Os prints abaixo são de exemplo (mostram uma pasta chamada <em>BIOS PS2</em>); no seu console selecione a sua pasta <code>bios</code> e depois aperte <strong>&lt;Usar esse diretório&gt;</strong> no topo da lista.",
+            print: {
+              file: "p7-ps2-bios-diretorio.jpg",
+              alt: "Selecionando a pasta de BIOS dentro do XBSX2",
+              caption: "Exemplo de tela: entre na sua pasta <code>bios</code> e clique em <strong>&lt;Usar esse diretório&gt;</strong> no topo."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Confira se o caminho da pasta da BIOS ficou preenchido certinho (como no exemplo abaixo).",
+            print: {
+              file: "p7-ps2-bios-selecionada.jpg",
+              alt: "Caminho da pasta BIOS configurado no XBSX2",
+              caption: "Quando aparecer o caminho da sua pasta embaixo de <strong>BIOS</strong>, está configurado!"
+            }
+          }
+        );
 
         steps.push({
           badge: "PlayStation 2 · Modo Alternativo (BIOS)",
           title: "Coloque os 5 arquivos da BIOS no XBSX2",
           sub: "No XBSX2 clássico (modo alternativo), a BIOS é obrigatória — sem esses 5 arquivos nenhum jogo abre (aparece 'Select BIOS' ou tela vermelha). Dica: no Novo XBSX2 com Catálogo a BIOS já vem pronta!",
-          actions: [
-            { label: "Abrir pasta oficial da BIOS PS2 (5 arquivos)", href: URLS.biosPs2 },
-            { label: "Voltar para o Novo XBSX2 com Catálogo + BIOS já inclusa (mais fácil)", style: "btn-blue", switchBranch: { ps2Modo: "app", passo: 5 } }
-          ],
-          items: [
-            {
-              where: deviceWhere,
-              text: "Clique no botão verde acima e baixe os <strong>5 arquivos da BIOS</strong> no seu " + deviceLabel + " (se baixar em <code>.zip</code>, <strong>extraia</strong> antes de copiar)."
-            },
-            {
-              where: isUsb ? "usb" : deviceWhere,
-              text: biosDest,
-              print: (!isUsb && !isPc)
-                ? {
-                    file: "p7-retroarch-file-explorer-mobile.jpg",
-                    alt: "Criando pasta no File Explorer do Device Portal pelo celular",
-                    caption: "No celular: dentro de <code>LocalState</code> do XBSX2, toque em <strong>Create New Folder</strong> para criar a pasta <code>bios</code> (se ainda não existir) e envie os 5 arquivos."
-                  }
-                : null
-            },
-            {
-              where: "xbox",
-              text: "No Xbox, abra o <strong>XBSX2</strong> e clique em <strong>Configurações</strong> (<em>Settings</em>).",
-              print: {
-                file: "p7-ps2-configuracoes.jpg",
-                alt: "Tela inicial do XBSX2 com Configurações selecionado",
-                caption: "No menu principal do XBSX2, entre em <strong>Configurações</strong>."
-              }
-            },
-            {
-              where: "xbox",
-              text: "Vá até a aba de <strong>Diretórios</strong> (ícone de pasta) &rarr; clique em <strong>BIOS</strong>, navegue até a pasta <code>bios</code> que você criou e selecione <strong>&lt;Usar esse diretório&gt;</strong>.",
-              print: {
-                file: "p7-ps2-bios-diretorio.jpg",
-                alt: "Selecionando a pasta BIOS PS2 dentro do XBSX2",
-                caption: "Entre na sua pasta da BIOS e clique em <strong>&lt;Usar esse diretório&gt;</strong>."
-              }
-            },
-            {
-              where: "xbox",
-              text: "Confira se o caminho da pasta da BIOS ficou preenchido certinho (como no print abaixo).",
-              print: {
-                file: "p7-ps2-bios-selecionada.jpg",
-                alt: "Caminho da pasta BIOS configurado no XBSX2",
-                caption: "Quando aparecer o caminho da sua pasta embaixo de <strong>BIOS</strong>, está configurado!"
-              }
-            }
-          ],
+          actions: ps2FbStep7Actions,
+          items: ps2FbStep7Items,
           videos: [
             { src: "videos/eiE5KkCLMVM/01-apontando-pasta-bios-xbsx2.mp4", start: 158, end: 230, title: "Apontando a pasta da BIOS dentro do XBSX2" }
           ],
@@ -1922,15 +1961,15 @@
           helps: [
             {
               q: "A lista de BIOS apareceu vazia dentro do XBSX2",
-              a: "<p>Confira se os 5 arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code> ou <code>.rar</code>).</p>"
+              a: "<p>Confira se os 5 arquivos da BIOS foram <strong>extraídos</strong> (eles não podem ficar dentro de um arquivo <code>.zip</code> ou <code>.rar</code>)." + (isUsb ? " Se estiver usando pendrive/HD, confirme também se ele está em <strong>NTFS</strong> com permissão liberada pelo <strong>XboxMediaUSB v2.2</strong>." : "") + "</p>"
             }
           ]
         });
 
         // PASSO 8 PS2 — Jogos (fallback)
         var ps2Copy = isUsb
-          ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (⚠️ nunca Formatar!)."
-          : "Pelo <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>games</code> e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo.";
+          ? "Coloque os arquivos extraídos (<code>.iso</code> ou <code>.chd</code>) dentro de uma pasta <code>ps2</code> no seu <strong>pendrive/HD externo</strong> (já preparado em NTFS no Passo 7) e plugue no Xbox escolhendo <strong>Usar para Mídia</strong> (⚠️ nunca Formatar!)."
+          : "Pelo <strong>Xbox Device Portal</strong> &rarr; <strong>File Explorer</strong> &rarr; <strong>LocalAppData</strong> &rarr; <strong>XBSX2</strong> &rarr; <strong>LocalState</strong>, crie a pasta <code>roms</code> (se ainda não existir) e envie o arquivo <code>.iso</code> ou <code>.chd</code> do jogo dentro dela.";
 
         steps.push({
           badge: "Jogos de PlayStation 2 · Modo Alternativo",
