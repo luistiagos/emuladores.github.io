@@ -272,5 +272,27 @@ class TestGuiaXboxT13(unittest.TestCase):
         self.assertIn("Filtrar títulos", self.data["xFbUsbP7P2"])
 
 
+class TestGuiaXboxT14(unittest.TestCase):
+    def test_versoes_reserva_e_pagina_sair_sincronizadas_com_version_json(self):
+        import re
+        guia = os.path.normpath(os.path.join(HERE, "..", "guias", "xbox"))
+        with open(os.path.join(guia, "version.json"), encoding="utf-8") as f:
+            ver = json.load(f)["v"]
+        self.assertTrue(ver)
+        for fname in ("index.html", "7-sair-modo-dev.html"):
+            with open(os.path.join(guia, fname), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn(f'style.css?v={ver}', html, fname)
+            self.assertIn(f'var FALLBACK_VER = "{ver}";', html, fname)
+            self.assertIn('version.json?t=', html, fname)
+            self.assertNotIn("20261201-225000", html, fname)
+            self.assertNotIn("20261129c", html, fname)
+        with open(os.path.join(guia, "wizard.js"), encoding="utf-8") as f:
+            js = f.read()
+        m = re.search(r'var ASSET_VER = window\.__XBOX_GUIDE_VER \|\| "([^"]+)";', js)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), ver)
+
+
 if __name__ == "__main__":
     unittest.main()

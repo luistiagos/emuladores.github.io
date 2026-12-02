@@ -132,7 +132,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261201-225000";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261202-031651";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;

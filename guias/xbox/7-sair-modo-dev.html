@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Voltar ao Xbox normal sem apagar nada — Modo Desenvolvedor</title>
-  <link rel="stylesheet" href="style.css?v=20261129c">
+  <link id="guide-css" rel="stylesheet" href="style.css?v=20261202-031651">
 </head>
 <body>
   <div class="wrap">
@@ -75,7 +78,7 @@
           <span class="video-time">1:17 min</span>
         </div>
         <div class="video-stage">
-          <button type="button" class="video-poster" onclick="var v=document.createElement('video');v.src='videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4';v.poster='videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.jpg';v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';this.parentElement.innerHTML='';this.parentElement.appendChild(v);">
+          <button type="button" class="video-poster" data-video-src="videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.mp4" data-video-poster="videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.jpg">
             <img src="videos/WluFIguGPq4/01-saindo-modo-dev-sem-apagar.jpg" alt="Vídeo saindo do Modo Dev sem apagar jogos" loading="lazy">
             <div class="video-play-overlay">
               <div class="video-play-circle">&#9654;</div>
@@ -101,8 +104,55 @@
     <div id="img-lightbox-caption" class="img-lightbox-caption"></div>
     <button type="button" id="img-lightbox-close" class="img-lightbox-close">✕ Fechar imagem</button>
   </div>
-  <script>
+  <script data-cfasync="false">
     (function () {
+      var FALLBACK_VER = "20261202-031651";
+      var activeVer = FALLBACK_VER;
+      function withVer(url, v) {
+        if (!url || url.indexOf("v=") !== -1) return url;
+        return url + (url.indexOf("?") === -1 ? "?" : "&") + "v=" + encodeURIComponent(v);
+      }
+      function applyVersion(ver) {
+        var v = ver || FALLBACK_VER;
+        activeVer = v;
+        var css = document.getElementById("guide-css");
+        if (css && v !== FALLBACK_VER) {
+          css.href = "style.css?v=" + encodeURIComponent(v);
+        }
+        document.querySelectorAll("img[src]").forEach(function (img) {
+          var raw = img.getAttribute("data-orig-src") || img.getAttribute("src");
+          img.setAttribute("data-orig-src", raw);
+          img.src = withVer(raw, v);
+        });
+        document.querySelectorAll("[data-zoom-src]").forEach(function (el) {
+          var raw = el.getAttribute("data-orig-zoom") || el.getAttribute("data-zoom-src");
+          el.setAttribute("data-orig-zoom", raw);
+          el.setAttribute("data-zoom-src", withVer(raw, v));
+        });
+      }
+      if (window.location.protocol !== "file:" && typeof window.fetch === "function") {
+        fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) { applyVersion(data && data.v ? String(data.v) : FALLBACK_VER); })
+          .catch(function () { applyVersion(FALLBACK_VER); });
+      } else {
+        applyVersion(FALLBACK_VER);
+      }
+
+      document.querySelectorAll(".video-poster").forEach(function (poster) {
+        poster.addEventListener("click", function () {
+          var v = document.createElement("video");
+          v.src = withVer(poster.getAttribute("data-video-src"), activeVer);
+          v.poster = withVer(poster.getAttribute("data-video-poster"), activeVer);
+          v.controls = true;
+          v.autoplay = true;
+          v.playsInline = true;
+          v.preload = "metadata";
+          poster.parentElement.innerHTML = "";
+          poster.parentElement.appendChild(v);
+        });
+      });
+
       var lb = document.getElementById("img-lightbox");
       var pic = document.getElementById("img-lightbox-pic");
       var cap = document.getElementById("img-lightbox-caption");
