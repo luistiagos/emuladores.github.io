@@ -53,6 +53,7 @@
     var modo = params.get("modo");
     var prep = params.get("prep");
     var p = parseInt(params.get("passo") || "0", 10);
+    var pt = parseInt(params.get("parte") || "0", 10);
     var t = parseInt(params.get("target") || "0", 10);
 
     if (c === "series" || c === "one") state.console = c;
@@ -68,6 +69,7 @@
     }
     if (prep === "1") state.preparado = true;
     if (!isNaN(p) && p > 0) state.passo = p;
+    if (pt === 1) state.parte = 1;
     if (!isNaN(t) && t > 0) {
       state.target = t;
       if (t >= 5) state.preparado = true;
@@ -91,6 +93,7 @@
     if (state.preparado) params.set("prep", "1");
     if (state.passo > 0) {
       params.set("passo", String(state.passo));
+      if (state.parte === 1) params.set("parte", "1");
     } else if (state.target > 0) {
       params.set("target", String(state.target));
     }
@@ -430,18 +433,22 @@
       checkpoint: "O Xbox reiniciou e abriu na tela escura do <strong>Modo Desenvolvedor (Dev Home)</strong> — com <em>Games and apps</em> à esquerda e <em>Remote Access</em> à direita.",
       helps: [
         {
+          part: 0,
           q: "O site pediu cartão de crédito ou cobrou US$ 19 / US$ 99",
           a: "<p>Você entrou na opção de <strong>Empresa</strong>. Volte ao início em <a href=\"" + URLS.storeDeveloper + "\" target=\"_blank\" rel=\"noopener\">storedeveloper.microsoft.com</a> e escolha <strong>Desenvolvedor individual (Livre / gratuita)</strong>, usando a mesma conta Microsoft do seu Xbox.</p>"
         },
         {
+          part: 0,
           q: "A foto do documento (RG/selfie) deu erro 'Ops! Algo deu errado'",
           a: "<p>Abra o site pelo navegador <strong>Microsoft Edge</strong> no seu " + deviceLabel + " — a verificação de documento costuma passar de primeira no Edge.</p>"
         },
         {
+          part: 1,
           q: "Na página 'Gerenciar dispositivos do Xbox' não aparece onde digitar o código",
           a: "<p>Clique no sinal de <strong>+</strong> no canto direito da página (como no print do item 5 acima). Só depois disso aparece a opção <em>Enter activation code</em>.</p>"
         },
         {
+          part: 1,
           q: "Ficou vários minutos carregando depois do Mudar e reiniciar",
           a: "<p><strong>Não desligue da tomada!</strong> Na primeira entrada no Modo Dev, o Xbox demora mesmo alguns minutos para preparar o sistema. Se <strong>passar de 10 minutos</strong> sem sair do logo verde, tire foto da tela e chame o suporte no WhatsApp.</p>"
         }
@@ -1553,6 +1560,7 @@
               a: "<p><strong>Não travou!</strong> O Xbox Device Portal não mostra barra de porcentagem durante o envio e extração. Como o <code>roms10gb.zip</code> tem 7,4 GB, leva em média <strong>5 a 20 minutos</strong> no Wi-Fi. Mantenha a aba aberta e a tela acesa até aparecer o visto verde ✅. <em>(Se aparecer mensagem vermelha de erro <code>0x80070070</code> ou <code>File move failed</code>, siga as alternativas da caixa vermelha acima.)</em></p>"
             },
             {
+              part: 0,
               q: "Não achei a pasta do RetroArch (1e4cf179...) dentro de LocalAppData",
               a: "<p>A pasta só é criada pelo Xbox depois que você abre o emulador pela primeira vez. <strong>Abra o RetroArch uma vez na TV</strong>, aguarde chegar no menu principal, feche e atualize a página do Device Portal no navegador.</p>"
             },
@@ -2359,6 +2367,7 @@
     var hasSplit = !!(step.splitAt && step.items && step.items.length > step.splitAt);
     if (!hasSplit) state.parte = 0;
     else if (state.parte !== 0 && state.parte !== 1) state.parte = 0;
+    writeHash();
 
     var pct = Math.round((state.passo / steps.length) * 100);
 
@@ -2455,8 +2464,13 @@
       out += '<div class="alert alert-ok"><strong>Como saber que deu certo:</strong>' + step.checkpoint + '</div>';
     }
 
-    if (!hasSplit || state.parte === 1) {
-      out += renderHelps(step.helps);
+    if (step.helps && step.helps.length) {
+      var visibleHelps = hasSplit
+        ? step.helps.filter(function (h) {
+            return h.part === undefined ? state.parte === 1 : h.part === state.parte;
+          })
+        : step.helps;
+      out += renderHelps(visibleHelps);
     }
 
     // Botoes de navegacao Voltar / Proximo

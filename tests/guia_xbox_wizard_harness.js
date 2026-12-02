@@ -314,6 +314,39 @@ function cmd() {
     return;
   }
 
+  if (mode === "t12") {
+    const hp1 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=1");
+    const p1Parte1 = hp1.stageHtml();
+    hp1.els["btn-next"].click();
+    const p1HashParte2 = hp1.hash();
+    const p1Parte2 = hp1.stageHtml();
+    const hp1Reload = abrir(p1HashParte2);
+
+    const hp7 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=7");
+    const p7Parte1 = hp7.stageHtml();
+    hp7.els["btn-next"].click();
+    const p7HashParte2 = hp7.hash();
+    const p7Parte2 = hp7.stageHtml();
+    const hp7Reload = abrir(p7HashParte2);
+
+    // Passo nao dividido com parte=1 na URL deve normalizar para parte=0
+    const hp2Stale = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=2&parte=1");
+
+    console.log(JSON.stringify({
+      p1Parte1,
+      p1Parte2,
+      p1HashParte2,
+      p1ReloadParte: hp1Reload.S.parte,
+      p7Parte1,
+      p7Parte2,
+      p7HashParte2,
+      p7ReloadParte: hp7Reload.S.parte,
+      p2StaleParte: hp2Stale.S.parte,
+      p2StaleHash: hp2Stale.hash(),
+    }));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 

@@ -207,5 +207,35 @@ class TestGuiaXboxT8(unittest.TestCase):
         self.assertIn("Passo 7", self.data["whatsappNote"])
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT12(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t12")
+
+    def test_passo_1_parte_1_mostra_ajudas_de_cobranca_e_documento(self):
+        p1 = self.data["p1Parte1"]
+        self.assertIn("pediu cartão de crédito ou cobrou US$ 19 / US$ 99", p1)
+        self.assertIn("foto do documento (RG/selfie)", p1)
+        self.assertNotIn("não aparece onde digitar o código", p1)
+
+        p2 = self.data["p1Parte2"]
+        self.assertIn("não aparece onde digitar o código", p2)
+        self.assertIn("Mudar e reiniciar", p2)
+        self.assertNotIn("pediu cartão de crédito ou cobrou US$ 19 / US$ 99", p2)
+
+    def test_passo_7_classicos_parte_1_mostra_ajuda_da_pasta_retroarch(self):
+        self.assertIn("1e4cf179", self.data["p7Parte1"])
+        self.assertIn("Extract zip file contents", self.data["p7Parte2"])
+
+    def test_parte_preservada_no_hash_ao_recarregar_e_limpa_em_passo_simples(self):
+        self.assertIn("parte=1", self.data["p1HashParte2"])
+        self.assertEqual(self.data["p1ReloadParte"], 1)
+        self.assertIn("parte=1", self.data["p7HashParte2"])
+        self.assertEqual(self.data["p7ReloadParte"], 1)
+        self.assertEqual(self.data["p2StaleParte"], 0)
+        self.assertNotIn("parte=1", self.data["p2StaleHash"])
+
+
 if __name__ == "__main__":
     unittest.main()
