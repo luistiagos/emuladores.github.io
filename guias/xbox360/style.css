@@ -238,6 +238,39 @@ body {
   background: #000;
 }
 
+/* Primary action button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--green);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin: 4px 0 0;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background: var(--green-hover);
+  transform: translateY(-1px);
+}
+
+.download-meta {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* Alerts */
 .alert {
   border-radius: 12px;

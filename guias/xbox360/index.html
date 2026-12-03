@@ -16,7 +16,7 @@
     .wiz-brand{font-size:13px;font-weight:700;color:#4ade80;letter-spacing:.03em;text-transform:uppercase}
     .stage-card{background:#141b24;border:1px solid #2a3647;border-radius:16px;padding:22px 18px;margin-bottom:16px}
   </style>
-  <link id="guide-css" rel="stylesheet" href="style.css?v=20261203-012700">
+  <link id="guide-css" rel="stylesheet" href="style.css?v=20261203-040700">
 </head>
 
 <body>
@@ -28,10 +28,23 @@
     <main class="stage-card">
       <span class="stage-badge">Xbox 360 · Tutoriais em Vídeo</span>
       <h1 class="stage-title">Guia do Xbox 360 — Pendrive e HD</h1>
-      <p class="stage-sub">Assista aos vídeos abaixo para preparar seu pendrive ou HD e aprender como adicionar ou trocar jogos no seu Xbox 360.</p>
+      <p class="stage-sub">Siga os passos abaixo para baixar o programa no computador e assistir aos vídeos de preparo e troca de jogos no seu Xbox 360.</p>
+
+      <section id="download-companion" class="video-section" aria-labelledby="titulo-download">
+        <span class="video-step-pill">1º Passo · Download</span>
+        <h2 id="titulo-download" class="video-section-title">Baixar o Xbox 360 Companion</h2>
+        <p class="video-section-desc">Primeiro, faça o download do programa <strong>Xbox 360 Companion</strong> no seu computador Windows para preparar o pendrive/HD e instalar os jogos.</p>
+
+        <a class="btn" href="https://versions.digitalstoregames.com/xboxcompanion.exe" target="_blank" rel="noopener">
+          &#11015; Baixar Xbox 360 Companion (xboxcompanion.exe)
+        </a>
+        <p class="download-meta">Versão oficial para Windows · Após baixar, abra o arquivo para seguir os vídeos abaixo.</p>
+      </section>
+
+      <hr class="section-divider">
 
       <section id="video-1" class="video-section" aria-labelledby="titulo-video-1">
-        <span class="video-step-pill">Vídeo 1</span>
+        <span class="video-step-pill">2º Passo · Vídeo 1</span>
         <h2 id="titulo-video-1" class="video-section-title">Preparar Pendrive/HD e Instalar Jogos</h2>
         <p class="video-section-desc">Como preparar um pendrive/hd e colocar jogos nele para jogar no seu Xbox 360</p>
 
@@ -55,7 +68,7 @@
       <hr class="section-divider">
 
       <section id="video-2" class="video-section" aria-labelledby="titulo-video-2">
-        <span class="video-step-pill">Vídeo 2</span>
+        <span class="video-step-pill">3º Passo · Vídeo 2</span>
         <h2 id="titulo-video-2" class="video-section-title">Trocar Jogos no Pendrive/HD</h2>
         <p class="video-section-desc">Alterando os jogos no pendrive/hd</p>
 
@@ -89,7 +102,7 @@
 
   <script data-cfasync="false">
     (function () {
-      var FALLBACK_VER = "20261203-012700";
+      var FALLBACK_VER = "20261203-040700";
       var activeVer = FALLBACK_VER;
 
       function withVer(url, v) {
