@@ -8,6 +8,8 @@
   --green: #16a34a;
   --green-hover: #15803d;
   --green-soft: rgba(22, 163, 74, 0.15);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.15);
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.14);
   --radius: 16px;
@@ -283,6 +285,16 @@ body {
 .alert strong {
   display: block;
   margin-bottom: 4px;
+}
+
+.alert-info {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: #dbeafe;
+}
+
+.req-box {
+  margin: 0 0 22px;
 }
 
 .alert-warn {
