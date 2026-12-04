@@ -7,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Guia em Vídeo — Xbox 360 (Pendrive / HD)</title>
+  <title>Guia em Vídeo — Xbox 360 (Xbox 360 Companion)</title>
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23fff'%3EX%3C/text%3E%3C/svg%3E">
   <style>
@@ -49,156 +49,72 @@
       padding: 22px 18px;
       margin-bottom: 16px
     }
+
+    .boot-loading {
+      margin: 0;
+      color: #9fb0c4;
+      font-size: .98rem
+    }
   </style>
-  <link id="guide-css" rel="stylesheet" href="style.css?v=20261203-041300">
+  <link id="guide-css" rel="stylesheet" href="style.css?v=20261204-014900">
+  <script data-cfasync="false">var FALLBACK_VER = "20261204-014900"; window.__XBOX360_GUIDE_VER = FALLBACK_VER;</script>
+  <script id="guide-js" src="wizard.js?v=20261204-014900" defer data-cfasync="false"></script>
 </head>
 
 <body>
   <div class="wrap">
     <div class="wiz-header">
       <div class="wiz-brand">Guia em Vídeo · Xbox 360</div>
+      <button id="btn-reset" class="wiz-reset-btn" type="button" style="display:none;">Recomeçar</button>
     </div>
 
-    <main class="stage-card">
-      <span class="stage-badge">Xbox 360 · Tutoriais em Vídeo</span>
-      <h1 class="stage-title">Guia do Xbox 360 — Pendrive e HD</h1>
-      <p class="stage-sub">Siga os passos abaixo para baixar o programa no computador e assistir aos vídeos de preparo e
-        troca de jogos no seu Xbox 360.</p>
-
-      <div class="alert alert-info req-box" role="note">
-        <strong>O que você precisa antes de começar</strong>
-        É necessário ter um <strong>pendrive ou HD externo</strong> e um <strong>computador/notebook</strong>.
+    <div id="progress-area" class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">Passo 1 de 3 · Identificar seu Xbox 360</span>
+        <span id="progress-pct">33%</span>
       </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width:33%"></div>
+      </div>
+    </div>
 
-      <section id="download-companion" class="video-section" aria-labelledby="titulo-download">
-        <span class="video-step-pill">1º Passo · Download</span>
-        <h2 id="titulo-download" class="video-section-title">Baixar o Xbox 360 Companion</h2>
-        <p class="video-section-desc">Primeiro, faça o download do programa <strong>Xbox 360 Companion</strong> no seu
-          computador Windows para preparar o pendrive/HD e instalar os jogos.</p>
+    <div id="profile-chips" class="profile-chips" style="display:none;"></div>
 
-        <a class="btn" href="https://versions.digitalstoregames.com/xboxcompanion.exe" target="_blank" rel="noopener">
-          &#11015; Baixar Xbox 360 Companion (xboxcompanion.exe)
-        </a>
-        <p class="download-meta">Versão oficial para Windows · Após baixar, abra o arquivo para seguir os vídeos abaixo.
-        </p>
-      </section>
-
-      <hr class="section-divider">
-
-      <section id="video-1" class="video-section" aria-labelledby="titulo-video-1">
-        <span class="video-step-pill">2º Passo · Vídeo 1</span>
-        <h2 id="titulo-video-1" class="video-section-title">Preparar Pendrive/HD e Instalar Jogos</h2>
-        <p class="video-section-desc">Como preparar um pendrive/hd e colocar jogos nele para jogar no seu Xbox 360</p>
-
-        <div class="video-card">
-          <div class="video-header">
-            <span>Tutorial completo: preparo do pendrive/HD e jogos</span>
-            <span class="video-time">4:16 min</span>
-          </div>
-          <div class="video-stage">
-            <button type="button" class="video-poster" data-video-src="videos/tutorialxboxcompanion_pendrivehd.mp4"
-              data-video-poster="videos/tutorialxboxcompanion_pendrivehd.jpg"
-              aria-label="Reproduzir vídeo: Preparar Pendrive/HD e Instalar Jogos">
-              <img src="videos/tutorialxboxcompanion_pendrivehd.jpg"
-                alt="Miniatura do vídeo Como preparar um pendrive/hd e colocar jogos nele para jogar no seu Xbox 360"
-                loading="lazy">
-              <div class="video-play-overlay">
-                <div class="video-play-circle">&#9654;</div>
-                <span class="video-play-label">Tocar vídeo (4:16 min)</span>
-              </div>
-            </button>
-          </div>
+    <main id="stage" class="stage-card" aria-live="polite">
+      <p class="boot-loading">Carregando seu guia em vídeo do Xbox 360...</p>
+      <noscript>
+        <div class="alert alert-warn">
+          <strong>Ative o JavaScript no navegador</strong>
+          Este guia interativo precisa do JavaScript ativado para mostrar os vídeos exatos do seu Xbox 360.
         </div>
-      </section>
-
-      <hr class="section-divider">
-
-      <section id="video-2" class="video-section" aria-labelledby="titulo-video-2">
-        <span class="video-step-pill">3º Passo · Vídeo 2</span>
-        <h2 id="titulo-video-2" class="video-section-title">Trocar Jogos no Pendrive/HD</h2>
-        <p class="video-section-desc">Alterando os jogos no pendrive/hd</p>
-
-        <div class="video-card">
-          <div class="video-header">
-            <span>Tutorial rápido: removendo e adicionando novos jogos</span>
-            <span class="video-time">2:19 min</span>
-          </div>
-          <div class="video-stage">
-            <button type="button" class="video-poster"
-              data-video-src="videos/tutorial-xbox360-companion-trocar-jogos-pendrive.mp4"
-              data-video-poster="videos/tutorial-xbox360-companion-trocar-jogos-pendrive.jpg"
-              aria-label="Reproduzir vídeo: Trocar Jogos no Pendrive/HD">
-              <img src="videos/tutorial-xbox360-companion-trocar-jogos-pendrive.jpg"
-                alt="Miniatura do vídeo Alterando os jogos no pendrive/hd" loading="lazy">
-              <div class="video-play-overlay">
-                <div class="video-play-circle">&#9654;</div>
-                <span class="video-play-label">Tocar vídeo (2:19 min)</span>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <div class="alert alert-warn" role="note">
-          <strong>Atenção</strong>
-          Necessita do pendrive/hd preparado, se ainda não preparou <a href="#video-1">veja o vídeo acima</a>.
-        </div>
-      </section>
+      </noscript>
     </main>
 
-    <p class="whatsapp-note">
-      Ficou com alguma dúvida? Mande uma mensagem no nosso WhatsApp informando em qual vídeo você está.
+    <p class="whatsapp-note" id="whatsapp-note">
+      Ficou com alguma dúvida em alguma tela? Tire uma foto da TV ou do computador e mande no nosso WhatsApp.
     </p>
   </div>
 
   <script data-cfasync="false">
     (function () {
-      var FALLBACK_VER = "20261203-041300";
-      var activeVer = FALLBACK_VER;
-
-      function withVer(url, v) {
-        if (!url || url.indexOf("v=") !== -1) return url;
-        return url + (url.indexOf("?") === -1 ? "?" : "&") + "v=" + encodeURIComponent(v);
-      }
-
-      function applyVersion(ver) {
-        var v = ver || FALLBACK_VER;
-        activeVer = v;
-        var css = document.getElementById("guide-css");
-        if (css && v !== FALLBACK_VER) {
-          css.href = "style.css?v=" + encodeURIComponent(v);
-        }
-        document.querySelectorAll("img[src]").forEach(function (img) {
-          var raw = img.getAttribute("data-orig-src") || img.getAttribute("src");
-          img.setAttribute("data-orig-src", raw);
-          img.src = withVer(raw, v);
-        });
-      }
-
-      if (window.location.protocol !== "file:" && typeof window.fetch === "function") {
-        fetch("version.json?t=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) { applyVersion(data && data.v ? String(data.v) : FALLBACK_VER); })
-          .catch(function () { applyVersion(FALLBACK_VER); });
-      } else {
-        applyVersion(FALLBACK_VER);
-      }
-
-      document.querySelectorAll(".video-poster").forEach(function (poster) {
-        poster.addEventListener("click", function () {
-          document.querySelectorAll(".video-stage video").forEach(function (other) {
-            if (!other.paused) other.pause();
-          });
-          var v = document.createElement("video");
-          v.src = withVer(poster.getAttribute("data-video-src"), activeVer);
-          v.poster = withVer(poster.getAttribute("data-video-poster"), activeVer);
-          v.controls = true;
-          v.autoplay = true;
-          v.playsInline = true;
-          v.preload = "metadata";
-          poster.parentElement.innerHTML = "";
-          poster.parentElement.appendChild(v);
-        });
-      });
+      if (window.location.protocol === "file:" || typeof window.fetch !== "function") return;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var v = data && data.v ? String(data.v) : "";
+          if (!v || v === window.__XBOX360_GUIDE_VER) return;
+          window.__XBOX360_GUIDE_VER = v;
+          var css = document.getElementById("guide-css");
+          if (css) css.href = "style.css?v=" + encodeURIComponent(v);
+          var btn = document.getElementById("btn-reset");
+          if (btn && btn.parentNode) btn.parentNode.replaceChild(btn.cloneNode(true), btn);
+          var stage = document.getElementById("stage");
+          if (stage && stage.parentNode) stage.parentNode.replaceChild(stage.cloneNode(false), stage);
+          var s = document.createElement("script");
+          s.src = "wizard.js?v=" + encodeURIComponent(v);
+          document.body.appendChild(s);
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
