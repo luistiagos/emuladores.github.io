@@ -1,0 +1,120 @@
+1
+00:00:00,525 --> 00:00:06,927
+Olá! Veja como baixar jogos no celular e copiar direto
+
+2
+00:00:06,927 --> 00:00:12,087
+para o pendrive usando o cabo OTG, sem computador.
+
+3
+00:00:13,225 --> 00:00:16,504
+Conecte o pendrive já preparado no cabo OTG
+
+4
+00:00:16,504 --> 00:00:19,288
+e plugue na entrada de carregamento do celular.
+
+5
+00:00:20,258 --> 00:00:24,664
+Acesse o catálogo clicando no botão abaixo deste vídeo,
+
+6
+00:00:24,664 --> 00:00:28,683
+digite o nome do jogo e toque na capa desejada.
+
+7
+00:00:29,658 --> 00:00:36,930
+Confira o tamanho do arquivo e toque em Baixar Jogo.
+
+8
+00:00:37,858 --> 00:00:43,390
+Toque em Baixar no Chrome e espere concluir 100%
+
+9
+00:00:43,390 --> 00:00:44,553
+antes de abrir o ZArchiver.
+
+10
+00:00:45,592 --> 00:00:52,305
+No ZArchiver, entre em Download, dê um toque no arquivo
+
+11
+00:00:52,305 --> 00:00:53,825
+e escolha Extrair aqui.
+
+12
+00:00:54,792 --> 00:00:59,779
+Espere terminar: surge uma pasta amarela nova.
+
+13
+00:00:59,779 --> 00:01:06,025
+É essa pasta extraída que você deve copiar para o pendrive.
+
+14
+00:01:07,058 --> 00:01:11,999
+Segure o dedo na pasta amarela extraída do jogo
+
+15
+00:01:11,999 --> 00:01:13,258
+e toque na opção Copiar.
+
+16
+00:01:14,292 --> 00:01:19,659
+Toque no topo em Downloads e escolha o seu pendrive USB
+
+17
+00:01:19,659 --> 00:01:22,374
+que aparece logo abaixo da Memória Interna.
+
+18
+00:01:23,475 --> 00:01:31,993
+Se saiu pasta com o nome do jogo ➔ cole dentro de games.
+
+19
+00:01:31,993 --> 00:01:38,279
+Se saiu pasta Content ➔ cole em Content > 0000000000000000.
+
+20
+00:01:39,458 --> 00:01:42,380
+Dentro da pasta games (ou Content),
+
+21
+00:01:42,380 --> 00:01:46,991
+toque no botão azul no canto inferior direito para colar.
+
+22
+00:01:47,992 --> 00:01:54,065
+Aguarde chegar em 100% sem desconectar o cabo:
+
+23
+00:01:54,065 --> 00:01:57,535
+a pasta do jogo aparece gravada dentro do pendrive.
+
+24
+00:01:58,558 --> 00:02:06,260
+Antes de puxar o OTG: Configurações > Armazenamento,
+
+25
+00:02:06,260 --> 00:02:09,799
+toque nos 3 pontinhos do pendrive e escolha Ejetar.
+
+26
+00:02:10,925 --> 00:02:21,805
+Plugue no Xbox (travado/LT: sempre sem internet até a Aurora abrir).
+
+27
+00:02:21,805 --> 00:02:26,608
+Se precisar atualizar a lista: Start > Content > Scan Now.
+
+28
+00:02:27,658 --> 00:02:36,033
+Em segundos o jogo aparece com capa na Aurora — aperte A e jogue!
+
+29
+00:02:37,125 --> 00:02:45,904
+Tudo pronto! Só apague o arquivo do celular depois de testar no Xbox.
+
+30
+00:02:45,904 --> 00:02:47,355
+Bom divertimento!
+

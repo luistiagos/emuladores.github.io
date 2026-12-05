@@ -1,0 +1,316 @@
+1
+00:00:00,575 --> 00:00:06,373
+Vamos fazer juntos, bem devagar, o desbloqueio do Xbox 360
+
+2
+00:00:06,373 --> 00:00:12,714
+usando apenas o celular Android, sem precisar de computador.
+
+3
+00:00:14,042 --> 00:00:18,860
+Você só precisa de um celular Android,
+
+4
+00:00:18,860 --> 00:00:23,264
+um adaptador OTG e um pendrive.
+
+5
+00:00:24,508 --> 00:00:33,644
+Passo 1: espete o pendrive no Xbox 360 e vá em
+
+6
+00:00:33,644 --> 00:00:37,430
+Configurações → Sistema → Armazenamento.
+
+7
+00:00:38,608 --> 00:00:45,308
+Destaque o seu pendrive na lista
+
+8
+00:00:45,308 --> 00:00:48,352
+e aperte o botão amarelo Y no controle.
+
+9
+00:00:49,642 --> 00:00:57,921
+Escolha sempre a opção Formatar e aperte A.
+
+10
+00:00:59,158 --> 00:01:06,975
+Confirme em Sim e aguarde a barra concluir.
+
+11
+00:01:06,975 --> 00:01:08,742
+Pronto! O pendrive já está no formato que o Xbox lê.
+
+12
+00:01:10,042 --> 00:01:17,030
+Retire o pendrive do Xbox, encaixe no adaptador OTG
+
+13
+00:01:17,030 --> 00:01:20,830
+e conecte na entrada de carregamento do celular.
+
+14
+00:01:22,192 --> 00:01:28,196
+Passo 2: na Play Store, pesquise por ZArchiver.
+
+15
+00:01:28,196 --> 00:01:33,631
+Pule o anúncio azul e toque no ícone verde (ZArchiver).
+
+16
+00:01:34,908 --> 00:01:39,030
+Toque no botão azul Instalar e aguarde concluir.
+
+17
+00:01:39,030 --> 00:01:42,652
+(No vídeo aparece Abrir porque já estava instalado.)
+
+18
+00:01:44,025 --> 00:01:53,408
+Passo 3: abra o link do badavatar-1.3.zip no navegador.
+
+19
+00:01:53,408 --> 00:01:57,071
+Toque no botão azul Baixar e aguarde concluir.
+
+20
+00:01:58,492 --> 00:02:01,263
+Abra o ZArchiver, entre na pasta Download
+
+21
+00:02:01,263 --> 00:02:09,161
+e dê 1 toque rápido em badavatar-1.3.zip.
+
+22
+00:02:10,442 --> 00:02:17,201
+Escolha a 4ª opção: Extrair… (com três pontinhos).
+
+23
+00:02:17,201 --> 00:02:20,905
+Não use a opção de cima.
+
+24
+00:02:22,208 --> 00:02:27,814
+Toque no topo da tela para abrir a lista de memórias
+
+25
+00:02:27,814 --> 00:02:33,921
+e escolha o seu Pendrive USB abaixo da Memória Interna.
+
+26
+00:02:35,208 --> 00:02:40,850
+Fique na tela inicial (sem abrir LOST.DIR nem Android)
+
+27
+00:02:40,850 --> 00:02:47,155
+e toque no botão azul no canto inferior direito.
+
+28
+00:02:48,442 --> 00:02:52,592
+Aguarde a barra chegar a 100%.
+
+29
+00:02:52,592 --> 00:02:56,914
+Não desconecte o cabo durante a cópia.
+
+30
+00:02:58,692 --> 00:03:08,789
+Confira as pastas Aurora, Content e games soltas na raiz.
+
+31
+00:03:08,789 --> 00:03:13,537
+Puxe a barra do celular e toque em Ejetar antes de desconectar!
+
+32
+00:03:15,092 --> 00:03:25,313
+Passo 4: com o Xbox desligado e sem internet,
+
+33
+00:03:25,313 --> 00:03:28,770
+plugue o pendrive na porta USB e ligue o console.
+
+34
+00:03:30,092 --> 00:03:39,461
+Apareceu o perfil ABadAvatar? NÃO clique em nenhum perfil!
+
+35
+00:03:39,461 --> 00:03:43,344
+Solte o controle e aguarde até 2 minutos nesta tela.
+
+36
+00:03:44,825 --> 00:03:52,216
+A tela preta com letras amarelas é completamente normal!
+
+37
+00:03:52,216 --> 00:03:56,689
+Não desligue o console — a Aurora já vai abrir sozinha.
+
+38
+00:03:58,058 --> 00:04:06,246
+Pronto! Quando a Aurora abrir, o desbloqueio funcionou.
+
+39
+00:04:06,246 --> 00:04:12,120
+No seu Xbox, Street Fighter II já vem pronto para testar!
+
+40
+00:04:13,625 --> 00:04:19,354
+Ligue sempre sem internet e aguarde na tela de perfis.
+
+41
+00:04:19,354 --> 00:04:27,976
+No próximo vídeo: como baixar e enviar mais jogos. Bom jogo!
+
+42
+00:04:29,792 --> 00:04:36,153
+Olá! Nesta Parte 2, você vai aprender a baixar jogos direto no celular
+
+43
+00:04:36,153 --> 00:04:42,728
+e enviar para o Xbox 360 pelo Wi-Fi, sem computador e sem pendrive.
+
+44
+00:04:43,859 --> 00:04:50,133
+Primeiro, na Aurora, aperte Start no controle,
+
+45
+00:04:50,133 --> 00:04:53,040
+entre em Modules e abra a opção FTP Server.
+
+46
+00:04:54,025 --> 00:04:59,433
+Confira se Enabled está marcado, porta em 21,
+
+47
+00:04:59,433 --> 00:05:01,970
+e anote o usuário e a senha padrão: xboxftp.
+
+48
+00:05:02,959 --> 00:05:11,023
+Aperte Back para abrir System e anote o IP Address do Xbox.
+
+49
+00:05:11,023 --> 00:05:14,109
+Esse número varia conforme o Wi-Fi de cada casa.
+
+50
+00:05:15,192 --> 00:05:24,726
+Na Play Store, pesquise por File Manager Plus e pule os anúncios.
+
+51
+00:05:24,726 --> 00:05:29,460
+Instale o Gerenciador de arquivos da pasta laranja com a letra F.
+
+52
+00:05:30,525 --> 00:05:34,931
+Acesse o catálogo clicando no botão abaixo deste vídeo,
+
+53
+00:05:34,931 --> 00:05:38,950
+digite o nome do jogo na busca e toque na capa dele.
+
+54
+00:05:39,892 --> 00:05:45,103
+Toque no botão verde Baixar Jogo para iniciar o download.
+
+55
+00:05:46,059 --> 00:05:51,962
+Toque em Baixar no Chrome e espere concluir 100%
+
+56
+00:05:51,962 --> 00:05:53,660
+antes de abrir o ZArchiver.
+
+57
+00:05:54,692 --> 00:06:01,639
+No ZArchiver, entre em Download, dê um toque no arquivo
+
+58
+00:06:01,639 --> 00:06:03,172
+e escolha Extrair aqui.
+
+59
+00:06:04,159 --> 00:06:09,009
+Espere chegar em 100%: vai surgir uma pasta amarela nova.
+
+60
+00:06:09,009 --> 00:06:11,779
+É essa pasta extraída que você vai enviar para o Xbox.
+
+61
+00:06:12,842 --> 00:06:23,310
+Se saiu pasta com o nome do jogo ➔ cole em Hdd1 > Games.
+
+62
+00:06:23,310 --> 00:06:33,182
+Se saiu pasta Content ➔ cole em Hdd1 > Content > 0000000000000000.
+
+63
+00:06:34,359 --> 00:06:38,650
+Abra o Gerenciador de arquivos + e toque em Remoto.
+
+64
+00:06:39,592 --> 00:06:44,817
+Toque em Adicionar uma localização remota e escolha FTP.
+
+65
+00:06:45,759 --> 00:06:52,692
+Atenção: mude a bolinha de FTPS para FTP normal,
+
+66
+00:06:52,692 --> 00:06:58,406
+senão o celular não conecta no console.
+
+67
+00:06:59,425 --> 00:07:08,602
+Digite o IP do seu Xbox em Host, Porta 21, usuário e senha xboxftp
+
+68
+00:07:08,602 --> 00:07:14,778
+e toque em OK. Se o Google pedir para salvar, toque em Agora não.
+
+69
+00:07:15,859 --> 00:07:22,934
+Volte e abra Armaz. principal > Downloads.
+
+70
+00:07:22,934 --> 00:07:29,784
+Segure o dedo na pasta extraída (não no .7z) e toque em Copiar.
+
+71
+00:07:30,825 --> 00:07:38,486
+Vá em Remoto > IP do Xbox > Hdd1 > Games
+
+72
+00:07:38,486 --> 00:07:40,940
+e toque no botão Colar lá embaixo.
+
+73
+00:07:41,859 --> 00:07:47,863
+Acompanhe o envio pelo Wi-Fi em tempo real
+
+74
+00:07:47,863 --> 00:07:53,600
+e aguarde chegar em 100% sem fechar o aplicativo.
+
+75
+00:07:54,625 --> 00:08:00,226
+Na Aurora, aperte Start, entre em Content
+
+76
+00:08:00,226 --> 00:08:03,147
+e aperte A em Scan Now dentro de Manage Paths.
+
+77
+00:08:04,159 --> 00:08:11,971
+Em instantes o jogo aparece na Aurora — aperte A e jogue!
+
+78
+00:08:12,992 --> 00:08:18,817
+Tudo pronto! Nas próximas vezes o FTP já fica salvo em Remoto.
+
+79
+00:08:18,817 --> 00:08:24,733
+Apague o arquivo .7z só depois do jogo testar bem. Bom jogo!
+

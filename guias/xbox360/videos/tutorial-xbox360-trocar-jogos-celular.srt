@@ -1,0 +1,84 @@
+1
+00:00:00,525 --> 00:00:09,661
+Olá! Veja como apagar um jogo antigo para liberar espaço
+
+2
+00:00:09,661 --> 00:00:11,634
+e colocar outro pelo celular, sem perder seus saves.
+
+3
+00:00:12,792 --> 00:00:20,948
+No pendrive via OTG: abra o ZArchiver, toque no topo
+
+4
+00:00:20,948 --> 00:00:23,360
+e escolha o seu Pendrive USB.
+
+5
+00:00:24,358 --> 00:00:31,282
+Entre em games (ou Content) para apagar apenas jogos.
+
+6
+00:00:31,282 --> 00:00:34,890
+Nunca apague as pastas Aurora ou BadUpdatePayload.
+
+7
+00:00:35,925 --> 00:00:40,358
+Segure o dedo na pasta do jogo antigo
+
+8
+00:00:40,358 --> 00:00:41,672
+e toque em Excluir.
+
+9
+00:00:42,658 --> 00:00:50,704
+Toque em Sim para confirmar e liberar o espaço no pendrive.
+
+10
+00:00:51,858 --> 00:01:00,549
+Para apagar direto na TV: vá até a capa do jogo na Aurora
+
+11
+00:01:00,549 --> 00:01:02,962
+e aperte Y (Details) no controle.
+
+12
+00:01:03,992 --> 00:01:10,898
+Desça até o ícone de lixeira (Delete) na barra esquerda
+
+13
+00:01:10,898 --> 00:01:11,978
+e aperte A.
+
+14
+00:01:12,958 --> 00:01:19,419
+Mude para Yes e aperte A para confirmar a exclusão.
+
+15
+00:01:20,558 --> 00:01:27,450
+Ou pelo celular (FTP): Remoto > IP do Xbox > Hdd1 > Games,
+
+16
+00:01:27,450 --> 00:01:33,310
+segure na pasta do jogo e toque em Excluir.
+
+17
+00:01:34,358 --> 00:01:40,783
+Toque em OK para confirmar e depois cole o novo jogo na pasta.
+
+18
+00:01:41,892 --> 00:01:47,355
+Com o novo jogo copiado: na Aurora aperte Start,
+
+19
+00:01:47,355 --> 00:01:50,194
+entre em Content e selecione Scan Now.
+
+20
+00:01:51,292 --> 00:02:00,702
+Tudo pronto! Seus saves continuam salvos no Xbox.
+
+21
+00:02:00,702 --> 00:02:02,154
+Bom divertimento!
+

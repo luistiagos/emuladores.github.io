@@ -1,8 +1,10 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = window.__XBOX360_GUIDE_VER || "20261204-014900";
+  var ASSET_VER = window.__XBOX360_GUIDE_VER || "20261205-130500";
   var DOWNLOAD_URL = "https://versions.digitalstoregames.com/xboxcompanion.exe";
+  var BADAVATAR_URL = "https://versions.digitalstoregames.com/XBOX360Companion/badavatar-1.3.zip";
+  var CATALOG_URL = "https://digitalmemberarea.digitalstoregames.com/acesso/xbox360rgh";
 
   var VIDEOS = {
     identificar: {
@@ -12,6 +14,46 @@
       duration: "1:12 min",
       aria: "Reproduzir vídeo: Como descobrir se o Xbox 360 é Bloqueado, LT ou RGH",
       alt: "Miniatura do vídeo Como descobrir se o Xbox 360 é Bloqueado, LT ou RGH"
+    },
+    celCompleto: {
+      src: "videos/tutorial-xbox360-badavatar-jogos-celular-completo.mp4",
+      poster: "videos/tutorial-xbox360-badavatar-jogos-celular-completo.jpg",
+      header: "Guia Completo pelo Celular: BadAvatar (OTG) + Jogos via Wi-Fi (FTP)",
+      duration: "8:25 min",
+      aria: "Reproduzir vídeo: Guia completo pelo celular preparando pendrive via OTG e enviando jogos via Wi-Fi",
+      alt: "Miniatura do vídeo Guia Completo pelo Celular (BadAvatar OTG + Wi-Fi FTP)"
+    },
+    celParte1: {
+      src: "videos/tutorial-xbox360-badavatar-celular-otg.mp4",
+      poster: "videos/tutorial-xbox360-badavatar-celular-otg.jpg",
+      header: "Parte 1 · Preparar o pendrive BadAvatar pelo celular (OTG)",
+      duration: "4:29 min",
+      aria: "Reproduzir vídeo: Parte 1 preparar pendrive BadAvatar no celular com cabo OTG",
+      alt: "Miniatura do vídeo Parte 1 Preparar pendrive BadAvatar pelo celular"
+    },
+    celParte2: {
+      src: "videos/tutorial-xbox360-jogos-celular-ftp.mp4",
+      poster: "videos/tutorial-xbox360-jogos-celular-ftp.jpg",
+      header: "Parte 2 · Baixar jogos no celular e enviar por Wi-Fi (FTP)",
+      duration: "3:56 min",
+      aria: "Reproduzir vídeo: Baixar jogos no celular e enviar via Wi-Fi FTP para a Aurora",
+      alt: "Miniatura do vídeo Baixar e enviar jogos pelo celular via Wi-Fi (FTP)"
+    },
+    celOtgJogos: {
+      src: "videos/tutorial-xbox360-jogos-celular-otg.mp4",
+      poster: "videos/tutorial-xbox360-jogos-celular-otg.jpg",
+      header: "Colocar mais jogos no pendrive pelo celular (Cabo OTG)",
+      duration: "2:48 min",
+      aria: "Reproduzir vídeo: Baixar jogos no celular e copiar para o pendrive via cabo OTG",
+      alt: "Miniatura do vídeo Colocar jogos no pendrive pelo celular (Cabo OTG)"
+    },
+    celTrocar: {
+      src: "videos/tutorial-xbox360-trocar-jogos-celular.mp4",
+      poster: "videos/tutorial-xbox360-trocar-jogos-celular.jpg",
+      header: "Trocar ou apagar jogos pelo celular (OTG, Aurora ou FTP)",
+      duration: "2:03 min",
+      aria: "Reproduzir vídeo: Trocar ou apagar jogos pelo celular sem computador",
+      alt: "Miniatura do vídeo Trocar ou apagar jogos pelo celular"
     },
     ltPendrive: {
       src: "videos/tutorialxboxcompanion_pendrivehd.mp4",
@@ -174,6 +216,155 @@
       showFtpTip: true,
       backStep: "rgh-aurora"
     },
+    "lt-celular-ftp": {
+      id: "lt-celular-ftp",
+      isMobile: true,
+      label: "Celular Android (OTG + Wi-Fi) · Bloqueado/LT",
+      chips: ["Xbox Bloqueado / LT", "Pelo Celular (Sem PC)", "Pendrive OTG + Wi-Fi FTP"],
+      badge: "Seu Guia · Pelo Celular (OTG + Wi-Fi)",
+      title: "Desbloquear via OTG e enviar jogos pelo Wi-Fi sem computador",
+      sub: "Você usa o celular e um cabo OTG apenas na primeira vez para preparar o pendrive com o BadAvatar. Depois envia os jogos pelo Wi-Fi direto para o HD interno do Xbox.",
+      requirements: [
+        "Um <strong>celular Android</strong> com o app gratuito <strong>ZArchiver</strong> e <strong>File Manager Plus</strong> (mostramos como instalar nos vídeos)",
+        "Um <strong>cabo OTG / adaptador</strong> e um <strong>pendrive de até 32 GB</strong> (apenas para iniciar a Aurora no Xbox)",
+        "<strong>HD interno com espaço livre</strong> no Xbox 360 e celular/Xbox no <strong>mesmo Wi-Fi</strong>",
+        "Xbox 360 atualizado na <strong>versão 17559 com avatares</strong>"
+      ],
+      showVersionHelp: true,
+      downloadType: "badavatar",
+      setupTitle: "Passo a passo completo pelo celular (Parte 1 + Parte 2)",
+      setupDesc: "O vídeo abaixo mostra tudo seguido com calma: preparar o pendrive via OTG, abrir a Aurora offline, baixar o jogo no catálogo, extrair no celular e enviar por Wi-Fi.",
+      setupVideo: VIDEOS.celCompleto,
+      showCatalogBtnAfterSetup: true,
+      splitVideos: {
+        summary: "Prefere assistir em duas partes separadas (Parte 1 OTG e Parte 2 Wi-Fi)?",
+        first: VIDEOS.celParte1,
+        second: VIDEOS.celParte2
+      },
+      setupAlert: {
+        type: "warn",
+        title: "Regra de ouro no Xbox Bloqueado ou LT",
+        text: "Ligue sempre o Xbox 360 <strong>SEM INTERNET</strong> (sem cabo e sem Wi-Fi) até a tela da Aurora abrir. Só conecte o Wi-Fi depois, já dentro da Aurora, para enviar os jogos pelo celular."
+      },
+      editTitle: "Para depois: como trocar ou apagar um jogo pelo celular",
+      editDesc: "Quando o espaço encher, veja como apagar um jogo antigo (pela Aurora na TV, pelo File Manager Plus no FTP ou direto no pendrive) sem apagar seus saves.",
+      editVideo: VIDEOS.celTrocar,
+      editNote: "Não precisa fazer isso agora — use só quando quiser liberar espaço para novos jogos.",
+      showCelOtgTip: true,
+      backStep: "lt-celular-destino"
+    },
+    "lt-celular-otg": {
+      id: "lt-celular-otg",
+      isMobile: true,
+      label: "Celular Android (Tudo via OTG) · Bloqueado/LT",
+      chips: ["Xbox Bloqueado / LT", "Pelo Celular (Sem PC)", "Jogos no Pendrive (OTG)"],
+      badge: "Seu Guia · Tudo no Pendrive pelo Celular",
+      title: "Preparar o pendrive e colocar seus jogos via cabo OTG",
+      sub: "Ideal se o seu Xbox não tiver HD interno com espaço (4 GB) ou não estiver conectado no Wi-Fi: tudo fica no próprio pendrive.",
+      requirements: [
+        "Um <strong>celular Android</strong> com o app gratuito <strong>ZArchiver</strong>",
+        "Um <strong>cabo OTG / adaptador</strong> compatível com a entrada do seu celular (USB-C ou micro-USB)",
+        "Um <strong>pendrive de até 32 GB</strong> com espaço para o BadAvatar (~1 GB) e seus jogos",
+        "Xbox 360 atualizado na <strong>versão 17559 com avatares</strong>"
+      ],
+      showVersionHelp: true,
+      downloadType: "badavatar",
+      setupTitle: "1º Vídeo · Preparar o pendrive BadAvatar (Parte 1)",
+      setupDesc: "Mostra como formatar o pendrive no Xbox, baixar o pacote BadAvatar 1.3 no celular, extrair direto no pendrive pelo cabo OTG e abrir a Aurora com Street Fighter II pronto.",
+      setupVideo: VIDEOS.celParte1,
+      setupAlert: {
+        type: "warn",
+        title: "Regra de ouro no Xbox Bloqueado ou LT",
+        text: "Ligue sempre o Xbox 360 <strong>SEM INTERNET</strong> até a tela da Aurora abrir e sempre use a opção <strong>Ejetar</strong> no celular antes de puxar o cabo OTG."
+      },
+      extraSection: {
+        pill: "2º Vídeo · Colocar mais jogos",
+        title: "Baixar novos jogos e copiar para o pendrive via OTG",
+        desc: "Depois que o pendrive já estiver abrindo a Aurora no Xbox, use este vídeo para baixar novos jogos no catálogo, extrair no ZArchiver e copiar para a pasta certa do pendrive.",
+        video: VIDEOS.celOtgJogos,
+        showCatalogBtn: true
+      },
+      editTitle: "Para depois · Trocar ou apagar um jogo no pendrive",
+      editDesc: "Quando o pendrive encher, veja como apagar apenas o jogo antigo pelo ZArchiver (sem tocar nas pastas Aurora/BadUpdatePayload) e colocar outro.",
+      editVideo: VIDEOS.celTrocar,
+      editNote: "Use só quando precisar liberar espaço no pendrive para colocar um jogo novo.",
+      backStep: "lt-celular-destino"
+    },
+    "rgh-celular-ftp": {
+      id: "rgh-celular-ftp",
+      isMobile: true,
+      label: "RGH com Aurora · Pelo Celular (Wi-Fi FTP)",
+      chips: ["Xbox RGH / JTAG", "Já tem Aurora", "Pelo Celular (Wi-Fi FTP)"],
+      badge: "Seu Guia · RGH pelo Celular (Wi-Fi)",
+      title: "Baixar e enviar jogos direto pelo celular via Wi-Fi (FTP)",
+      sub: "Como seu Xbox RGH já abre a Aurora, não precisa de computador nem de pendrive: baixe os jogos pelo celular e envie direto para o HD interno via Wi-Fi.",
+      requirements: [
+        "Um <strong>celular Android</strong> com os apps gratuitos <strong>ZArchiver</strong> e <strong>File Manager Plus</strong>",
+        "Xbox 360 RGH com a <strong>Aurora aberta</strong> e conectado no <strong>mesmo Wi-Fi</strong> do celular",
+        "<strong>Não precisa de computador</strong> nem de pendrive"
+      ],
+      showVersionHelp: false,
+      downloadType: "catalog-only",
+      setupTitle: "Como baixar o jogo no catálogo e enviar pela rede",
+      setupDesc: "Mostra como ver o IP na Aurora, baixar o jogo pelo botão abaixo, extrair com ZArchiver e colar em Hdd1 > Games pelo File Manager Plus.",
+      setupVideo: VIDEOS.celParte2,
+      showCatalogBtnAfterSetup: true,
+      setupAlert: {
+        type: "success",
+        title: "Dica rápida ao terminar o envio",
+        text: "Volte para a TV na Aurora e aperte <strong>Start → Content → Manage Paths → Scan Now</strong> para o jogo novo aparecer com capa na hora."
+      },
+      editTitle: "Para depois · Trocar ou apagar um jogo pelo celular",
+      editDesc: "Quando quiser liberar espaço no HD interno, veja como apagar um jogo pela Aurora na TV ou direto pelo File Manager Plus no celular.",
+      editVideo: VIDEOS.celTrocar,
+      editNote: "Seus saves continuam salvos normalmente no console mesmo após apagar um jogo.",
+      showCelOtgTip: true,
+      backStep: "rgh-metodo"
+    },
+    "rgh-celular-otg": {
+      id: "rgh-celular-otg",
+      isMobile: true,
+      label: "RGH · Jogos no Pendrive pelo Celular (OTG)",
+      chips: ["Xbox RGH / JTAG", "Pelo Celular (Sem PC)", "Pendrive via Cabo OTG"],
+      badge: "Seu Guia · RGH no Pendrive pelo Celular",
+      title: "Baixar jogos no celular e copiar para o pendrive via OTG",
+      sub: "Para quem já tem a Aurora funcionando no pendrive/HD externo e prefere copiar os jogos pelo cabo OTG sem depender de Wi-Fi no Xbox.",
+      requirements: [
+        "Um <strong>celular Android</strong> com o app gratuito <strong>ZArchiver</strong>",
+        "Um <strong>cabo OTG / adaptador</strong> e o pendrive/HD já preparado com a Aurora",
+        "<strong>Não precisa de computador</strong> nem de Wi-Fi no Xbox"
+      ],
+      showVersionHelp: false,
+      downloadType: "catalog-only",
+      setupTitle: "Baixar jogos e copiar para o pendrive pelo cabo OTG",
+      setupDesc: "Mostra passo a passo como baixar o jogo no catálogo pelo botão abaixo, extrair com ZArchiver, copiar para a pasta games (ou Content) e ejetar com segurança.",
+      setupVideo: VIDEOS.celOtgJogos,
+      showCatalogBtnAfterSetup: true,
+      setupAlert: {
+        type: "success",
+        title: "Ejete sempre antes de desconectar",
+        text: "Antes de tirar o pendrive do celular, vá em <strong>Configurações → Armazenamento → ⋮ → Ejetar</strong> para não corromper nenhum arquivo."
+      },
+      editTitle: "Para depois · Trocar ou apagar jogos no pendrive",
+      editDesc: "Quando o espaço encher, veja como apagar um jogo antigo direto pelo ZArchiver mantendo sua Aurora intacta.",
+      editVideo: VIDEOS.celTrocar,
+      editNote: "Use só quando o pendrive encher e você quiser trocar algum jogo.",
+      backStep: "rgh-metodo"
+    },
+    "trocar-celular": {
+      id: "trocar-celular",
+      isMobile: true,
+      isQuickSwap: true,
+      label: "Troca rápida · Pelo Celular (OTG ou Wi-Fi)",
+      chips: ["Troca de jogos", "Pelo Celular (Sem PC)"],
+      badge: "Troca de Jogos · Pelo Celular",
+      title: "Apagar um jogo antigo e colocar outro pelo celular",
+      sub: "Veja como liberar espaço no pendrive via OTG, direto na Aurora pela TV ou pelo File Manager Plus (FTP) — seus saves não são apagados.",
+      video: VIDEOS.celTrocar,
+      showCatalogBtn: true,
+      note: "Nunca apague as pastas Aurora, BadUpdatePayload ou arquivos da raiz do pendrive — apague apenas os jogos dentro de games ou pela Aurora.",
+      backStep: "troca-metodo"
+    },
     "trocar-pendrive": {
       id: "trocar-pendrive",
       label: "Troca rápida · Pendrive ou HD externo",
@@ -234,7 +425,34 @@
     );
   }
 
-  function renderDownloadSection(compact) {
+  function renderCatalogCta() {
+    return (
+      '<div class="catalog-cta" style="margin-top:14px;">' +
+        '<a class="btn" href="' + CATALOG_URL + '" target="_blank" rel="noopener">' +
+          "&#127918; Acessar Catálogo de Jogos Xbox 360" +
+        "</a>" +
+        '<p class="download-meta">Abre o catálogo oficial para buscar e baixar seus jogos direto no celular.</p>' +
+      "</div>"
+    );
+  }
+
+  function renderDownloadSection(compact, downloadType) {
+    if (downloadType === "catalog-only") {
+      return "";
+    }
+    if (downloadType === "badavatar") {
+      return (
+        '<section id="download-badavatar" class="video-section" aria-labelledby="titulo-download-ba">' +
+          '<span class="video-step-pill">1º Passo · Pacote BadAvatar no Celular</span>' +
+          '<h2 id="titulo-download-ba" class="video-section-title">Baixar o pacote BadAvatar 1.3</h2>' +
+          '<p class="video-section-desc">Este é o pacote único (~349 MB) que prepara o pendrive com o desbloqueio, a Aurora e <strong>Street Fighter II</strong> pronto para testar.</p>' +
+          '<a class="btn" href="' + BADAVATAR_URL + '" target="_blank" rel="noopener">' +
+            "&#11015; Baixar pacote BadAvatar 1.3 (badavatar-1.3.zip)" +
+          "</a>" +
+          '<p class="download-meta">Arquivo oficial (~349 MB) · Baixe no celular e extraia na raiz do pendrive seguindo o vídeo abaixo.</p>' +
+        "</section>"
+      );
+    }
     if (compact) {
       return (
         '<div class="alert alert-info req-box" role="note">' +
@@ -266,12 +484,12 @@
       '<h1 class="stage-title">Qual é o tipo do seu Xbox 360?</h1>' +
       '<p class="stage-sub">Assista a este vídeo rápido de 1 minuto antes de escolher — muitos aparelhos parecem iguais por fora, mas o passo a passo muda conforme o tipo do Xbox.</p>' +
       '<div class="pc-inline-note" role="note">' +
-        "<strong>Importante:</strong> você vai precisar de um <strong>computador ou notebook com Windows</strong> para usar o programa Xbox 360 Companion." +
+        "<strong>PC ou Celular:</strong> escolha abaixo como o seu Xbox liga — nas próximas etapas você escolhe se vai fazer pelo <strong>computador Windows</strong> ou direto pelo <strong>celular Android</strong>." +
       "</div>" +
       renderVideoCard(VIDEOS.identificar, true) +
       '<h2 class="choice-prompt">Assistiu ao vídeo? Agora toque no que aconteceu no seu Xbox:</h2>' +
       '<div class="choices">' +
-        '<button type="button" class="choice-btn" data-action="go" data-step="lt-destino">' +
+        '<button type="button" class="choice-btn" data-action="go" data-step="lt-dispositivo">' +
           '<div class="choice-top">' +
             '<span class="choice-title">Liga na tela normal do Xbox</span>' +
             '<span class="choice-pill choice-pill-muted">Bloqueado ou LT</span>' +
@@ -294,9 +512,63 @@
     );
   }
 
+  function renderLtDispositivo() {
+    return (
+      '<span class="stage-badge">2º Passo · Computador ou Celular</span>' +
+      '<h1 class="stage-title">Você vai fazer pelo computador ou pelo celular?</h1>' +
+      '<p class="stage-sub">Dá para preparar seu pendrive e enviar jogos tanto pelo Windows quanto usando apenas um celular Android com cabo OTG.</p>' +
+      '<div class="choices">' +
+        '<button type="button" class="choice-btn recommended" data-action="go" data-step="lt-destino">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Tenho computador ou notebook Windows</span>' +
+            '<span class="choice-pill">Mais rápido · Recomendado</span>' +
+          "</div>" +
+          '<span class="choice-desc">Você usa o programa <strong>Xbox 360 Companion</strong> no computador para preparar o pendrive e instalar jogos automaticamente.</span>' +
+        "</button>" +
+        '<button type="button" class="choice-btn" data-action="go" data-step="lt-celular-destino">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Não tenho computador — fazer tudo pelo celular Android</span>' +
+            '<span class="choice-pill choice-pill-muted">Sem PC (OTG)</span>' +
+          "</div>" +
+          '<span class="choice-desc">Você conecta o pendrive no celular usando um <strong>cabo OTG / adaptador</strong> e faz tudo passo a passo sem precisar de PC.</span>' +
+        "</button>" +
+      "</div>" +
+      '<div class="nav-row">' +
+        '<button type="button" class="nav-btn" data-action="go" data-step="start">&larr; Voltar</button>' +
+      "</div>"
+    );
+  }
+
+  function renderLtCelularDestino() {
+    return (
+      '<span class="stage-badge">3º Passo · Como enviar os jogos pelo celular</span>' +
+      '<h1 class="stage-title">Onde quer guardar seus jogos depois do pendrive pronto?</h1>' +
+      '<p class="stage-sub">Você sempre usa o pendrive no cabo OTG para preparar o desbloqueio na primeira vez. Depois, escolha como prefere mandar mais jogos:</p>' +
+      '<div class="choices">' +
+        '<button type="button" class="choice-btn recommended" data-action="result" data-flow="lt-celular-ftp">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Enviar jogos do celular pelo Wi-Fi (para o HD interno)</span>' +
+            '<span class="choice-pill">Mais prático · Recomendado</span>' +
+          "</div>" +
+          '<span class="choice-desc">O pendrive fica espetado no Xbox para abrir a Aurora, e depois você manda qualquer jogo do celular direto para o HD interno pelo <strong>Wi-Fi (FTP)</strong>.</span>' +
+        "</button>" +
+        '<button type="button" class="choice-btn" data-action="result" data-flow="lt-celular-otg">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Gravar todos os jogos direto no pendrive (cabo OTG)</span>' +
+            '<span class="choice-pill choice-pill-muted">Sem Wi-Fi no Xbox</span>' +
+          "</div>" +
+          '<span class="choice-desc">Ideal para Xbox sem HD interno grande (4 GB) ou sem Wi-Fi: você espeta o pendrive no celular pelo cabo OTG sempre que quiser adicionar jogos.</span>' +
+        "</button>" +
+      "</div>" +
+      '<div class="nav-row">' +
+        '<button type="button" class="nav-btn" data-action="go" data-step="lt-dispositivo">&larr; Voltar</button>' +
+      "</div>"
+    );
+  }
+
   function renderLtDestino() {
     return (
-      '<span class="stage-badge">2º Passo · Onde salvar os jogos</span>' +
+      '<span class="stage-badge">3º Passo · Onde salvar os jogos</span>' +
       '<h1 class="stage-title">Onde você quer guardar os jogos?</h1>' +
       '<p class="stage-sub">Escolha onde os jogos vão ficar para ver os vídeos exatos do seu caso.</p>' +
       '<div class="choices">' +
@@ -316,7 +588,7 @@
         "</button>" +
       "</div>" +
       '<div class="nav-row">' +
-        '<button type="button" class="nav-btn" data-action="go" data-step="start">&larr; Voltar</button>' +
+        '<button type="button" class="nav-btn" data-action="go" data-step="lt-dispositivo">&larr; Voltar</button>' +
       "</div>"
     );
   }
@@ -355,20 +627,27 @@
     return (
       '<span class="stage-badge">3º Passo · Como passar os jogos</span>' +
       '<h1 class="stage-title">Como você prefere passar os jogos para o Xbox?</h1>' +
-      '<p class="stage-sub">Como o seu Xbox RGH já tem a Aurora, você pode enviar pela rede sem precisar de pendrive — ou usar pendrive/HD externo se preferir.</p>' +
+      '<p class="stage-sub">Como o seu Xbox RGH já tem a Aurora, você pode enviar pela rede (pelo computador ou direto do celular) ou gravar em pendrive/HD.</p>' +
       '<div class="choices">' +
         '<button type="button" class="choice-btn recommended" data-action="result" data-flow="rgh-ftp">' +
           '<div class="choice-top">' +
-            '<span class="choice-title">Pela rede (Wi-Fi ou cabo) — direto para o HD interno</span>' +
+            '<span class="choice-title">Pelo computador via rede (Wi-Fi ou cabo)</span>' +
             '<span class="choice-pill">Sem pendrive · Mais prático</span>' +
           "</div>" +
-          '<span class="choice-desc"><strong>Não precisa de pendrive.</strong> O computador e o Xbox ficam na mesma rede e os jogos vão direto para o HD interno do console (via FTP).</span>' +
+          '<span class="choice-desc"><strong>Não precisa de pendrive.</strong> O computador Windows e o Xbox ficam na mesma rede e o Companion envia direto para o HD interno (via FTP).</span>' +
+        "</button>" +
+        '<button type="button" class="choice-btn" data-action="result" data-flow="rgh-celular-ftp" data-from="rgh-metodo">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Sem computador — enviar pelo celular Android (Wi-Fi FTP)</span>' +
+            '<span class="choice-pill choice-pill-muted">Pelo Celular</span>' +
+          "</div>" +
+          '<span class="choice-desc">Baixe os jogos direto no celular, extraia no ZArchiver e envie para o HD interno do Xbox pelo Wi-Fi sem usar computador.</span>' +
         "</button>" +
         '<button type="button" class="choice-btn" data-action="result" data-flow="rgh-pendrive" data-from="rgh-metodo">' +
           '<div class="choice-top">' +
-            '<span class="choice-title">Usando um Pendrive ou HD externo</span>' +
+            '<span class="choice-title">Pelo computador usando um Pendrive ou HD externo</span>' +
           "</div>" +
-          '<span class="choice-desc">Você grava os jogos no pendrive/HD externo pelo computador e espeta no Xbox. Ideal se o Xbox não estiver na mesma rede ou se quiser usar um HD externo.</span>' +
+          '<span class="choice-desc">Você grava os jogos no pendrive/HD externo pelo computador e espeta no Xbox. Ideal se o Xbox não estiver na mesma rede.</span>' +
         "</button>" +
       "</div>" +
       '<div class="nav-row">' +
@@ -380,18 +659,25 @@
   function renderTrocaMetodo() {
     return (
       '<span class="stage-badge">Edição · Trocar jogos</span>' +
-      '<h1 class="stage-title">Onde ficam os jogos que você quer trocar?</h1>' +
-      '<p class="stage-sub">Escolha como os seus jogos foram instalados para ver o vídeo rápido de troca.</p>' +
+      '<h1 class="stage-title">Como você quer trocar ou apagar um jogo?</h1>' +
+      '<p class="stage-sub">Escolha se vai fazer direto pelo celular (sem PC) ou usando o computador.</p>' +
       '<div class="choices">' +
+        '<button type="button" class="choice-btn recommended" data-action="result" data-flow="trocar-celular">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Pelo celular (Pendrive OTG, Wi-Fi FTP ou direto na Aurora)</span>' +
+            '<span class="choice-pill">Sem PC</span>' +
+          "</div>" +
+          '<span class="choice-desc">Veja como apagar um jogo antigo pelo ZArchiver (OTG), pela TV na Aurora ou pelo File Manager Plus e liberar espaço sem perder seus saves.</span>' +
+        "</button>" +
         '<button type="button" class="choice-btn" data-action="result" data-flow="trocar-pendrive">' +
           '<div class="choice-top">' +
-            '<span class="choice-title">No Pendrive ou HD externo</span>' +
+            '<span class="choice-title">No Pendrive ou HD externo (pelo computador)</span>' +
           "</div>" +
           '<span class="choice-desc">Eu tiro o pendrive/HD do Xbox e coloco no computador para apagar um jogo e gravar outro.</span>' +
         "</button>" +
         '<button type="button" class="choice-btn" data-action="result" data-flow="trocar-ftp">' +
           '<div class="choice-top">' +
-            '<span class="choice-title">No HD interno do Xbox (enviados pelo Wi-Fi ou cabo)</span>' +
+            '<span class="choice-title">No HD interno do Xbox pela rede (pelo computador)</span>' +
             '<span class="choice-pill choice-pill-muted">Via FTP</span>' +
           "</div>" +
           '<span class="choice-desc">Eu apago o jogo direto na tela da Aurora no Xbox e envio outro pelo computador pela rede.</span>' +
@@ -413,11 +699,12 @@
         '<h1 class="stage-title">' + flow.title + "</h1>" +
         '<p class="stage-sub">' + flow.sub + "</p>" +
         renderVideoCard(flow.video) +
+        (flow.showCatalogBtn ? renderCatalogCta() : "") +
         '<div class="alert alert-warn" role="note">' +
           "<strong>Atenção</strong>" +
           flow.note +
         "</div>" +
-        renderDownloadSection(true) +
+        (flow.isMobile ? "" : renderDownloadSection(true)) +
         '<div class="nav-row">' +
           '<button type="button" class="nav-btn" data-action="go" data-step="troca-metodo">&larr; Voltar</button>' +
           '<button type="button" class="nav-btn" data-action="go" data-step="start">Fazer configuração inicial</button>' +
@@ -432,7 +719,7 @@
     var versionHelp = flow.showVersionHelp
       ? '<details class="details-help">' +
           "<summary>Como ver a versão do meu Xbox 360?</summary>" +
-          "<p>No menu normal do Xbox vá em <strong>Configurações → Sistema → Configurações do Console → Informações do Sistema</strong> e confira o número do Painel (ex.: 2.0.<strong>17559</strong>.0). O próprio Xbox 360 Companion também orienta como conferir.</p>" +
+          "<p>No menu normal do Xbox vá em <strong>Configurações → Sistema → Configurações do Console → Informações do Sistema</strong> e confira o número do Painel (ex.: 2.0.<strong>17559</strong>.0).</p>" +
         "</details>"
       : "";
 
@@ -443,6 +730,29 @@
         "</div>"
       : "";
 
+    var splitVideosHtml = flow.splitVideos
+      ? '<details class="details-help" style="margin-top:16px;padding-top:12px;">' +
+          "<summary>" + flow.splitVideos.summary + "</summary>" +
+          '<div style="margin-top:14px;">' +
+            renderVideoCard(flow.splitVideos.first) +
+            '<div style="height:14px;"></div>' +
+            renderVideoCard(flow.splitVideos.second) +
+            renderCatalogCta() +
+          "</div>" +
+        "</details>"
+      : "";
+
+    var extraSectionHtml = flow.extraSection
+      ? '<hr class="section-divider">' +
+        '<section class="video-section video-section-highlight">' +
+          '<span class="video-step-pill video-step-pill-primary">' + flow.extraSection.pill + "</span>" +
+          '<h2 class="video-section-title">' + flow.extraSection.title + "</h2>" +
+          '<p class="video-section-desc">' + flow.extraSection.desc + "</p>" +
+          renderVideoCard(flow.extraSection.video) +
+          (flow.extraSection.showCatalogBtn ? renderCatalogCta() : "") +
+        "</section>"
+      : "";
+
     var ftpTipHtml = flow.showFtpTip
       ? '<div class="alert alert-info" role="note">' +
           "<strong>Dica para depois (opcional)</strong>" +
@@ -451,6 +761,16 @@
         "</div>"
       : "";
 
+    var celOtgTipHtml = flow.showCelOtgTip
+      ? '<div class="alert alert-info" role="note">' +
+          "<strong>Xbox sem Wi-Fi ou sem HD interno com espaço?</strong>" +
+          "Você também pode baixar os jogos no celular e gravar direto no pendrive usando o cabo OTG (sem depender de Wi-Fi no Xbox)." +
+          '<div><button type="button" class="tip-action-btn" data-action="result" data-flow="' + (flow.id === "rgh-celular-ftp" ? "rgh-celular-otg" : "lt-celular-otg") + '">Ver vídeo colocando jogos pelo cabo OTG &rarr;</button></div>' +
+        "</div>"
+      : "";
+
+    var downloadHtml = renderDownloadSection(false, flow.downloadType);
+    var setupBadgeNum = flow.downloadType === "catalog-only" ? "1º Passo" : "2º Passo";
     var backStep = flow.id === "rgh-pendrive" && state.rghBackToMetodo ? "rgh-metodo" : flow.backStep;
 
     return (
@@ -464,17 +784,20 @@
         versionHelp +
       "</div>" +
 
-      renderDownloadSection(false) +
-
-      '<hr class="section-divider">' +
+      downloadHtml +
+      (downloadHtml ? '<hr class="section-divider">' : "") +
 
       '<section id="video-configuracao" class="video-section video-section-highlight" aria-labelledby="titulo-video-1">' +
-        '<span class="video-step-pill video-step-pill-primary">2º Passo · Primeira vez · Comece por aqui</span>' +
+        '<span class="video-step-pill video-step-pill-primary">' + setupBadgeNum + " · Comece por aqui</span>" +
         '<h2 id="titulo-video-1" class="video-section-title">' + flow.setupTitle + "</h2>" +
         '<p class="video-section-desc">' + flow.setupDesc + "</p>" +
         renderVideoCard(flow.setupVideo) +
+        (flow.showCatalogBtnAfterSetup ? renderCatalogCta() : "") +
+        splitVideosHtml +
         setupAlertHtml +
       "</section>" +
+
+      extraSectionHtml +
 
       '<hr class="section-divider">' +
 
@@ -490,6 +813,7 @@
       "</section>" +
 
       ftpTipHtml +
+      celOtgTipHtml +
 
       '<div class="nav-row">' +
         '<button type="button" class="nav-btn" data-action="go" data-step="' + backStep + '">&larr; Voltar uma etapa</button>' +
@@ -502,8 +826,11 @@
     if (state.step === "start") {
       return { label: "Passo 1 de 3 · Identificar seu Xbox 360", pct: 33 };
     }
-    if (state.step === "lt-destino") {
-      return { label: "Passo 2 de 3 · Onde guardar os jogos", pct: 66 };
+    if (state.step === "lt-dispositivo") {
+      return { label: "Passo 2 de 4 · Computador ou Celular", pct: 50 };
+    }
+    if (state.step === "lt-celular-destino" || state.step === "lt-destino") {
+      return { label: "Passo 3 de 4 · Onde guardar os jogos", pct: 75 };
     }
     if (state.step === "rgh-aurora") {
       return { label: "Passo 2 de 3 · Conferir a tela Aurora", pct: 66 };
@@ -512,13 +839,15 @@
       return { label: "Passo 3 de 4 · Como enviar os jogos", pct: 75 };
     }
     if (state.step === "troca-metodo") {
-      return { label: "Troca rápida · Escolha onde estão os jogos", pct: 50 };
+      return { label: "Troca rápida · Escolha como quer trocar", pct: 50 };
     }
     return { label: "Guia pronto · Siga os vídeos abaixo", pct: 100 };
   }
 
   function getChips() {
-    if (state.step === "lt-destino") return ["Xbox Bloqueado / LT"];
+    if (state.step === "lt-dispositivo") return ["Xbox Bloqueado / LT"];
+    if (state.step === "lt-destino") return ["Xbox Bloqueado / LT", "Pelo Computador"];
+    if (state.step === "lt-celular-destino") return ["Xbox Bloqueado / LT", "Pelo Celular (Sem PC)"];
     if (state.step === "rgh-aurora") return ["Xbox RGH / JTAG"];
     if (state.step === "rgh-metodo") return ["Xbox RGH / JTAG", "Já tem Aurora"];
     if (state.step === "troca-metodo") return ["Troca de jogos"];
@@ -587,6 +916,8 @@
 
     var html = "";
     if (state.step === "start") html = renderStart();
+    else if (state.step === "lt-dispositivo") html = renderLtDispositivo();
+    else if (state.step === "lt-celular-destino") html = renderLtCelularDestino();
     else if (state.step === "lt-destino") html = renderLtDestino();
     else if (state.step === "rgh-aurora") html = renderRghAurora();
     else if (state.step === "rgh-metodo") html = renderRghMetodo();
@@ -628,7 +959,7 @@
           "\" e em qual vídeo você está.";
       } else {
         whatsappNote.textContent =
-          "Ficou com alguma dúvida em alguma tela? Tire uma foto da TV ou do computador e mande no nosso WhatsApp.";
+          "Ficou com alguma dúvida em alguma tela? Tire uma foto da TV ou print do computador/celular e mande no nosso WhatsApp.";
       }
     }
 
