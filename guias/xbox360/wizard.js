@@ -1,9 +1,10 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = window.__XBOX360_GUIDE_VER || "20261205-130500";
+  var ASSET_VER = window.__XBOX360_GUIDE_VER || "20261205-232000";
   var DOWNLOAD_URL = "https://versions.digitalstoregames.com/xboxcompanion.exe";
   var BADAVATAR_URL = "https://versions.digitalstoregames.com/XBOX360Companion/badavatar-1.3.zip";
+  var AURORA_RGH_URL = "https://versions.digitalstoregames.com/XBOX360Companion/aurora-rgh.zip";
   var CATALOG_URL = "https://digitalmemberarea.digitalstoregames.com/acesso/xbox360rgh";
 
   var VIDEOS = {
@@ -54,6 +55,14 @@
       duration: "2:03 min",
       aria: "Reproduzir vídeo: Trocar ou apagar jogos pelo celular sem computador",
       alt: "Miniatura do vídeo Trocar ou apagar jogos pelo celular"
+    },
+    rghCelPreparo: {
+      src: "videos/tutorial-xbox360-rgh-celular-otg.mp4",
+      poster: "videos/tutorial-xbox360-rgh-celular-otg.jpg",
+      header: "Preparar o pendrive com Aurora pelo celular (RGH · OTG)",
+      duration: "2:11 min",
+      aria: "Reproduzir vídeo: Preparar pendrive com Aurora para Xbox 360 RGH pelo celular com cabo OTG",
+      alt: "Miniatura do vídeo Preparar pendrive com Aurora para Xbox 360 RGH pelo celular (OTG)"
     },
     ltPendrive: {
       src: "videos/tutorialxboxcompanion_pendrivehd.mp4",
@@ -214,7 +223,43 @@
       editVideo: VIDEOS.trocarPendrive,
       editNote: "Requer o pendrive/HD já preparado no vídeo acima. Obs. para RGH: ao terminar, basta espetar o pendrive no Xbox e ligar normalmente (não precisa desligar a internet).",
       showFtpTip: true,
-      backStep: "rgh-aurora"
+      backStep: "rgh-preparo-dispositivo"
+    },
+    "rgh-celular-preparo": {
+      id: "rgh-celular-preparo",
+      isMobile: true,
+      label: "Celular Android (OTG) · RGH sem Aurora",
+      chips: ["Xbox RGH / JTAG", "Pelo Celular (Sem PC)", "Pendrive OTG"],
+      badge: "Seu Guia · RGH pelo Celular (Sem PC)",
+      title: "Preparar o pendrive com Aurora pelo celular",
+      sub: "Você usa o celular Android e um cabo OTG para colocar a Aurora pronta no pendrive. Ao ligar o Xbox 360 RGH com esse pendrive, ele já abre direto na Aurora.",
+      requirements: [
+        "Um <strong>celular Android</strong> com o app gratuito <strong>ZArchiver</strong> (mostramos como instalar no vídeo)",
+        "Um <strong>cabo OTG / adaptador</strong> e um <strong>pendrive ou HD externo</strong> em FAT32",
+        "No modo RGH, <strong>não precisa</strong> de BadAvatar e nem da versão 17559"
+      ],
+      showVersionHelp: false,
+      downloadType: "aurora-rgh",
+      setupTitle: "Preparar o pendrive com Aurora pelo celular (OTG)",
+      setupDesc: "Mostra do zero como baixar o pacote Aurora RGH (28 MB), extrair direto na raiz do pendrive pelo ZArchiver, ejetar com segurança e ligar no Xbox.",
+      setupVideo: VIDEOS.rghCelPreparo,
+      setupAlert: {
+        type: "success",
+        title: "No RGH é só plugar e ligar",
+        text: "Ao ligar o Xbox 360 RGH com esse pendrive conectado, ele já lê o arquivo launch.ini e abre direto na Aurora — pronto para receber jogos pelo cabo OTG ou pelo Wi-Fi."
+      },
+      extraSection: {
+        pill: "Próximo passo · Colocar jogos",
+        title: "Baixar jogos no celular e copiar para o pendrive (OTG)",
+        desc: "Com o pendrive já preparado, assista a este vídeo para baixar jogos no celular e copiar para a pasta games pelo cabo OTG.",
+        video: VIDEOS.celOtgJogos,
+        showCatalogBtn: true
+      },
+      editTitle: "Como trocar ou apagar jogos pelo celular",
+      editDesc: "Só precisa assistir este vídeo <strong>depois</strong>, quando o espaço encher e você quiser apagar um jogo e colocar outro direto pelo celular.",
+      editVideo: VIDEOS.celTrocar,
+      editNote: "Funciona tanto pelo cabo OTG quanto na própria Aurora ou via Wi-Fi (FTP), sem precisar de computador.",
+      backStep: "rgh-preparo-dispositivo"
     },
     "lt-celular-ftp": {
       id: "lt-celular-ftp",
@@ -440,6 +485,19 @@
     if (downloadType === "catalog-only") {
       return "";
     }
+    if (downloadType === "aurora-rgh") {
+      return (
+        '<section id="download-aurora-rgh" class="video-section" aria-labelledby="titulo-download-rgh">' +
+          '<span class="video-step-pill">1º Passo · Pacote Aurora RGH no Celular</span>' +
+          '<h2 id="titulo-download-rgh" class="video-section-title">Baixar o pacote Aurora RGH</h2>' +
+          '<p class="video-section-desc">Este é o pacote leve (<strong>~28 MB</strong>) já configurado com a <strong>Aurora</strong> e o <strong>launch.ini</strong> para Xbox 360 RGH abrir direto na tela de jogos.</p>' +
+          '<a class="btn" href="' + AURORA_RGH_URL + '" target="_blank" rel="noopener">' +
+            "&#11015; Baixar pacote Aurora RGH (aurora-rgh.zip)" +
+          "</a>" +
+          '<p class="download-meta">Arquivo oficial (~28 MB) · Baixe no celular e extraia na raiz do pendrive seguindo o vídeo abaixo.</p>' +
+        "</section>"
+      );
+    }
     if (downloadType === "badavatar") {
       return (
         '<section id="download-badavatar" class="video-section" aria-labelledby="titulo-download-ba">' +
@@ -609,16 +667,43 @@
           "</div>" +
           '<span class="choice-desc">Quando ligo meu Xbox 360, aparece exatamente essa tela de capas acima.</span>' +
         "</button>" +
-        '<button type="button" class="choice-btn recommended" data-action="result" data-flow="rgh-pendrive" data-from="rgh-aurora">' +
+        '<button type="button" class="choice-btn recommended" data-action="go" data-step="rgh-preparo-dispositivo">' +
           '<div class="choice-top">' +
             '<span class="choice-title">Não tenho Aurora / É outra tela / Não tenho certeza</span>' +
             '<span class="choice-pill">Caminho seguro</span>' +
           "</div>" +
-          '<span class="choice-desc">Sem problema! Vamos preparar um pendrive ou HD externo já com a Aurora pronta e os jogos juntos — funciona em qualquer Xbox RGH.</span>' +
+          '<span class="choice-desc">Sem problema! Vamos preparar um pendrive ou HD externo já com a Aurora pronta — pelo computador ou direto pelo celular Android.</span>' +
         "</button>" +
       "</div>" +
       '<div class="nav-row">' +
         '<button type="button" class="nav-btn" data-action="go" data-step="start">&larr; Voltar</button>' +
+      "</div>"
+    );
+  }
+
+  function renderRghPreparoDispositivo() {
+    return (
+      '<span class="stage-badge">3º Passo · Computador ou Celular</span>' +
+      '<h1 class="stage-title">Como você quer preparar o pendrive com a Aurora?</h1>' +
+      '<p class="stage-sub">Você pode fazer pelo computador Windows (que já instala a Aurora e seus primeiros jogos juntos) ou direto pelo celular Android usando um cabo OTG.</p>' +
+      '<div class="choices">' +
+        '<button type="button" class="choice-btn recommended" data-action="result" data-flow="rgh-pendrive" data-from="rgh-preparo-dispositivo">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Tenho computador ou notebook Windows</span>' +
+            '<span class="choice-pill">Mais completo</span>' +
+          "</div>" +
+          '<span class="choice-desc">O Xbox 360 Companion formata e prepara o pendrive/HD com a Aurora e já grava os jogos tudo de uma vez.</span>' +
+        "</button>" +
+        '<button type="button" class="choice-btn" data-action="result" data-flow="rgh-celular-preparo">' +
+          '<div class="choice-top">' +
+            '<span class="choice-title">Não tenho computador — fazer pelo celular Android (OTG)</span>' +
+            '<span class="choice-pill choice-pill-muted">Pelo Celular</span>' +
+          "</div>" +
+          '<span class="choice-desc">Baixe o pacote leve Aurora RGH (28 MB) no celular, extraia na raiz do pendrive com o cabo OTG e ligue direto no Xbox.</span>' +
+        "</button>" +
+      "</div>" +
+      '<div class="nav-row">' +
+        '<button type="button" class="nav-btn" data-action="go" data-step="rgh-aurora">&larr; Voltar</button>' +
       "</div>"
     );
   }
@@ -835,6 +920,9 @@
     if (state.step === "rgh-aurora") {
       return { label: "Passo 2 de 3 · Conferir a tela Aurora", pct: 66 };
     }
+    if (state.step === "rgh-preparo-dispositivo") {
+      return { label: "Passo 3 de 4 · Computador ou Celular", pct: 75 };
+    }
     if (state.step === "rgh-metodo") {
       return { label: "Passo 3 de 4 · Como enviar os jogos", pct: 75 };
     }
@@ -849,6 +937,7 @@
     if (state.step === "lt-destino") return ["Xbox Bloqueado / LT", "Pelo Computador"];
     if (state.step === "lt-celular-destino") return ["Xbox Bloqueado / LT", "Pelo Celular (Sem PC)"];
     if (state.step === "rgh-aurora") return ["Xbox RGH / JTAG"];
+    if (state.step === "rgh-preparo-dispositivo") return ["Xbox RGH / JTAG", "Sem Aurora"];
     if (state.step === "rgh-metodo") return ["Xbox RGH / JTAG", "Já tem Aurora"];
     if (state.step === "troca-metodo") return ["Troca de jogos"];
     if (state.step === "result" && FLOWS[state.resultId]) {
@@ -920,6 +1009,7 @@
     else if (state.step === "lt-celular-destino") html = renderLtCelularDestino();
     else if (state.step === "lt-destino") html = renderLtDestino();
     else if (state.step === "rgh-aurora") html = renderRghAurora();
+    else if (state.step === "rgh-preparo-dispositivo") html = renderRghPreparoDispositivo();
     else if (state.step === "rgh-metodo") html = renderRghMetodo();
     else if (state.step === "troca-metodo") html = renderTrocaMetodo();
     else if (state.step === "result") html = renderResult(state.resultId);

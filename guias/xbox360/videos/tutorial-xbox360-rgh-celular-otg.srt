@@ -1,0 +1,96 @@
+1
+00:00:00,195 --> 00:00:06,249
+Se o seu Xbox 360 tem RGH e ainda não abre na Aurora,
+
+2
+00:00:06,249 --> 00:00:11,038
+dá para preparar o pendrive direto pelo celular, sem PC.
+
+3
+00:00:11,362 --> 00:00:18,693
+Você precisa de: celular Android, cabo OTG, pendrive FAT32
+
+4
+00:00:18,693 --> 00:00:27,105
+e do pacote aurora-rgh.zip (apenas 28 MB).
+
+5
+00:00:27,105 --> 00:00:33,240
+No RGH não precisa de BadAvatar nem da versão 17559.
+
+6
+00:00:33,562 --> 00:00:40,857
+Toque no botão Baixar Aurora RGH aqui na página.
+
+7
+00:00:40,857 --> 00:00:44,767
+Confira aurora-rgh.zip no Chrome e toque em Baixar.
+
+8
+00:00:45,095 --> 00:00:50,311
+Na Play Store, procure por ZArchiver (ícone verde)
+
+9
+00:00:50,311 --> 00:00:55,531
+e toque em Instalar.
+
+10
+00:00:55,862 --> 00:01:00,616
+Conecte o pendrive no celular pelo cabo OTG,
+
+11
+00:01:00,616 --> 00:01:03,482
+abra o ZArchiver e toque na pasta Download.
+
+12
+00:01:03,795 --> 00:01:09,748
+Na pasta Download, dê um toque em aurora-rgh.zip.
+
+13
+00:01:10,028 --> 00:01:15,936
+Toque em Extrair... (com três pontinhos).
+
+14
+00:01:15,936 --> 00:01:21,151
+NÃO toque em Extrair aqui!
+
+15
+00:01:21,462 --> 00:01:25,112
+Toque na barra do topo e escolha o seu pendrive USB.
+
+16
+00:01:25,112 --> 00:01:29,714
+Não deixe no Armazenamento interno.
+
+17
+00:01:30,028 --> 00:01:34,131
+Na raiz do pendrive, sem entrar em nenhuma pasta,
+
+18
+00:01:34,131 --> 00:01:40,665
+toque no botão azul no canto inferior direito.
+
+19
+00:01:40,995 --> 00:01:48,029
+Ao terminar, nunca puxe o cabo direto:
+
+20
+00:01:48,029 --> 00:01:49,192
+toque em Ejetar nas configurações ou na notificação.
+
+21
+00:01:49,528 --> 00:01:49,799
+Com o Xbox desligado, plugue o pendrive e ligue o console.
+
+22
+00:01:49,799 --> 00:02:01,173
+O Xbox RGH já abre direto na Aurora!
+
+23
+00:02:01,495 --> 00:02:07,307
+Pronto! Agora escolha logo abaixo nesta página
+
+24
+00:02:07,307 --> 00:02:10,750
+como enviar seus jogos: por OTG ou Wi-Fi (FTP).
+
