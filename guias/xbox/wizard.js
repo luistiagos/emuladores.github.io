@@ -132,7 +132,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261202-141404";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-012412";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -382,7 +382,7 @@
           text: "No painel do Partner Center, no menu da esquerda clique em <strong>Xbox development consoles</strong> (ou <strong>Consoles de desenvolvimento do Xbox</strong> / <strong>Gerenciar dispositivos do Xbox</strong> — se o menu mostrar apenas <em>Página Inicial, Aplicativos e jogos, Ganhos, Insights</em>, clique primeiro em <strong>Aplicativos e jogos &rarr; Serviços do Xbox &rarr; Xbox development consoles</strong>). Em seguida, clique no sinal de <strong>+</strong> no canto direito e escolha <strong>Enter activation code</strong> (<em>Inserir o código de ativação</em>).",
           note: isPc
             ? "💡 Se ficar em dúvida onde clicar no site da Microsoft, dê play no vídeo logo abaixo — ele mostra clique por clique!"
-            : "💡 No celular, se o botão <strong>+</strong> ficar escondido no canto direito, toque nos 3 pontinhos (<strong>⋮</strong>) do navegador e marque <strong>Para computador</strong> — o vídeo abaixo mostra exatamente no celular!",
+            : "💡 No celular, se <strong>Aplicativos e jogos</strong> não mostrar seta para expandir (ou se <strong>Xbox development consoles</strong> / o botão <strong>+</strong> ficarem escondidos), toque nos 3 pontinhos (<strong>⋮</strong>) do navegador, marque <strong>Versão para computador</strong> (<em>Para computador</em>) e abra o menu de novo!",
           print: isPc
             ? {
                 file: "p1-gerenciar-dispositivos-mais.jpg",
@@ -441,6 +441,11 @@
           part: 0,
           q: "A foto do documento (RG/selfie) deu erro 'Ops! Algo deu errado'",
           a: "<p>Abra o site pelo navegador <strong>Microsoft Edge</strong> no seu " + deviceLabel + " — a verificação de documento costuma passar de primeira no Edge.</p>"
+        },
+        {
+          part: 1,
+          q: "No menu da Central de Parceiros só aparece 'Início' e 'Ajuda + suporte' (sem Aplicativos e jogos)",
+          a: "<p>Isso significa que essa conta Microsoft ainda <strong>não concluiu o cadastro de Desenvolvedor individual</strong> (acontece quando você abre <code>aka.ms/activatexbox</code> antes do cadastro). Volte em <a href=\"" + URLS.storeDeveloper + "\" target=\"_blank\" rel=\"noopener\">storedeveloper.microsoft.com</a>, escolha <strong>Desenvolvedor individual (Gratuito)</strong> e conclua o perfil — só depois o item <strong>Xbox development consoles</strong> aparece.</p>"
         },
         {
           part: 1,

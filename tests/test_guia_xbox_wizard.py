@@ -222,6 +222,9 @@ class TestGuiaXboxT12(unittest.TestCase):
         p2 = self.data["p1Parte2"]
         self.assertIn("não aparece onde digitar o código", p2)
         self.assertIn("Mudar e reiniciar", p2)
+        self.assertIn("Versão para computador", p2)
+        self.assertIn("storedeveloper.microsoft.com", p2)
+        self.assertIn("Ajuda + suporte", p2)
         self.assertNotIn("pediu cartão de crédito ou cobrou US$ 19 / US$ 99", p2)
 
     def test_passo_7_classicos_parte_1_mostra_ajuda_da_pasta_retroarch(self):
