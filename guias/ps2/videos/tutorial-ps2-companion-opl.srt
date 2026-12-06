@@ -1,0 +1,192 @@
+1
+00:00:00,422 --> 00:00:09,041
+Olá! Seja muito bem-vindo. Neste vídeo, você vai aprender do zero
+
+2
+00:00:09,041 --> 00:00:14,344
+como colocar jogos no pendrive e jogar no PlayStation 2 pelo OPL.
+
+3
+00:00:15,025 --> 00:00:17,626
+Primeiro, abra o navegador no PC
+
+4
+00:00:17,626 --> 00:00:20,286
+e acesse o link da descrição para baixar.
+
+5
+00:00:20,592 --> 00:00:26,385
+Espere baixar e dê 2 cliques em ps2companion.exe.
+
+6
+00:00:26,385 --> 00:00:29,631
+Ele já abre direto na hora, sem precisar instalar.
+
+7
+00:00:30,022 --> 00:00:36,440
+Plugue o pendrive no computador. Ele aparece na tela inicial.
+
+8
+00:00:36,440 --> 00:00:38,957
+Clique no botão azul Preparar OPL.
+
+9
+00:00:39,259 --> 00:00:45,076
+Se quiser limpar o pendrive do zero, deixe marcada a caixinha
+
+10
+00:00:45,076 --> 00:00:49,338
+Formatar dispositivo antes com a opção FAT32.
+
+11
+00:00:49,625 --> 00:00:53,489
+Se o pendrive já estiver vazio, desmarque a caixinha
+
+12
+00:00:53,489 --> 00:00:56,358
+e clique no botão azul Confirmar Preparação.
+
+13
+00:00:58,125 --> 00:01:04,127
+Em segundos, o programa prepara todas as pastas sozinho.
+
+14
+00:01:04,127 --> 00:01:07,008
+Agora clique em Ir para o Catálogo de Jogos.
+
+15
+00:01:07,325 --> 00:01:14,251
+Digite o nome do jogo na barra de pesquisa lá em cima
+
+16
+00:01:14,251 --> 00:01:15,870
+e clique no botão azul Escolher versão.
+
+17
+00:01:18,725 --> 00:01:23,305
+Prefira versões em português ou americana em verde no topo,
+
+18
+00:01:23,305 --> 00:01:25,653
+para o jogo rodar colorido na sua TV.
+
+19
+00:01:25,939 --> 00:01:28,388
+Agora clique em Confirmar para começar.
+
+20
+00:01:30,459 --> 00:01:39,186
+Pronto! Agora o aplicativo baixa o jogo pela internet sozinho.
+
+21
+00:01:39,525 --> 00:01:44,122
+Logo depois, ele mesmo salva e organiza o jogo no pendrive.
+
+22
+00:01:44,525 --> 00:01:48,391
+Quando aparecer Concluído em verde, está pronto!
+
+23
+00:01:48,391 --> 00:01:51,624
+Clique ali em cima em Jogos no USB para conferir.
+
+24
+00:01:53,055 --> 00:01:57,896
+O jogo já aparece com capa e mostra quanto espaço livre
+
+25
+00:01:57,896 --> 00:02:00,855
+ainda sobrou no pendrive para colocar mais jogos.
+
+26
+00:02:03,705 --> 00:02:09,301
+Antes de puxar o pendrive do PC, clique perto do relógio,
+
+27
+00:02:09,301 --> 00:02:12,143
+toque no ícone do pendrive e clique em Ejetar.
+
+28
+00:02:13,039 --> 00:02:22,036
+Com o PS2 desligado, plugue o pendrive na entrada USB da frente.
+
+29
+00:02:22,036 --> 00:02:27,938
+Ligue e abra o OPL pelo menu na tela ou segurando o botão R1.
+
+30
+00:02:28,692 --> 00:02:31,124
+Se aparecer esse menu azul ao ligar,
+
+31
+00:02:31,124 --> 00:02:35,268
+desça até Open PS2 Loader e aperte X.
+
+32
+00:02:35,559 --> 00:02:38,147
+Com seus jogos na tela, é bem simples:
+
+33
+00:02:38,147 --> 00:02:42,838
+escolha com as setinhas do controle e aperte X.
+
+34
+00:02:43,222 --> 00:02:48,626
+Em segundos, o jogo começa direto do pendrive, sem precisar de disco!
+
+35
+00:02:50,172 --> 00:02:53,021
+E se a tela abrir vazia na primeira vez?
+
+36
+00:02:53,021 --> 00:03:01,568
+Calma! Basta ativar o pendrive uma única vez nas configurações.
+
+37
+00:03:02,259 --> 00:03:07,375
+Se não estiver nesse menu, aperte START para abrir.
+
+38
+00:03:07,375 --> 00:03:12,015
+Depois escolha Settings e aperte X.
+
+39
+00:03:12,325 --> 00:03:16,673
+Desça até USB Device Start Mode.
+
+40
+00:03:16,673 --> 00:03:23,005
+Aperte X, mude de Off para Auto e confirme com X.
+
+41
+00:03:23,292 --> 00:03:29,762
+Em Default Menu, escolha USB Games para abrir direto nos jogos.
+
+42
+00:03:29,762 --> 00:03:32,917
+Depois desça até OK no cantinho e aperte X.
+
+43
+00:03:33,225 --> 00:03:37,870
+Para mostrar as capas, entre em Display Settings,
+
+44
+00:03:37,870 --> 00:03:40,713
+mude Enable Cover Art para On e aperte OK.
+
+45
+00:03:41,725 --> 00:03:48,547
+Importante: desça até Save Changes e aperte X para salvar.
+
+46
+00:03:48,547 --> 00:03:52,106
+Depois aperte Bolinha para voltar aos seus jogos.
+
+47
+00:03:52,639 --> 00:03:56,544
+Para colocar mais jogos depois, baixe pelo PS2 Companion
+
+48
+00:03:56,544 --> 00:04:05,090
+e sempre ejete o pendrive com segurança antes de tirar. Bom jogo!
+

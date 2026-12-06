@@ -1,0 +1,196 @@
+1
+00:00:00,423 --> 00:00:06,593
+Olá! Neste vídeo, você vai aprender usando só o celular Android
+
+2
+00:00:06,593 --> 00:00:14,753
+a colocar jogos de PlayStation 2 no pendrive e jogar pelo OPL.
+
+3
+00:00:15,890 --> 00:00:24,679
+Você só precisa de um celular Android, um pendrive comum
+
+4
+00:00:24,679 --> 00:00:28,996
+e um pequeno adaptador OTG para encaixar no celular.
+
+5
+00:00:30,023 --> 00:00:35,664
+Na Play Store, procure por ZArchiver e instale o app do ícone verde.
+
+6
+00:00:35,664 --> 00:00:41,656
+Ignore os aplicativos patrocinados de propaganda.
+
+7
+00:00:42,690 --> 00:00:48,739
+Toque no botão de acesso à nossa Área de Jogos logo abaixo do vídeo.
+
+8
+00:00:48,739 --> 00:00:58,479
+Escolha o jogo de PS2 e baixe (ele cai sozinho na pasta Download).
+
+9
+00:00:58,479 --> 00:01:03,033
+Dica: prefira jogos de até 4 GB em português ou americanos.
+
+10
+00:01:04,056 --> 00:01:11,241
+Abra o ZArchiver e toque uma vez na pasta amarela Download.
+
+11
+00:01:12,190 --> 00:01:22,584
+Nunca copie o arquivo fechado (.zip) direto para o pendrive!
+
+12
+00:01:22,584 --> 00:01:24,862
+Dê apenas um toque rápido em cima dele.
+
+13
+00:01:25,823 --> 00:01:31,493
+No menu que abrir embaixo, toque em Extrair aqui.
+
+14
+00:01:32,373 --> 00:01:42,545
+Aguarde a barrinha chegar em 100% sem fechar o aplicativo.
+
+15
+00:01:43,490 --> 00:01:51,660
+Importante: copie sempre o arquivo amarelinho de disco (.iso),
+
+16
+00:01:51,660 --> 00:01:54,083
+e nunca o arquivo laranja fechado (.zip).
+
+17
+00:01:55,123 --> 00:02:00,501
+Segure o dedo por 2 segundos no arquivo .iso
+
+18
+00:02:00,501 --> 00:02:02,135
+e toque na opção Copiar.
+
+19
+00:02:03,090 --> 00:02:11,405
+Conecte o pendrive no adaptador OTG e plugue no celular.
+
+20
+00:02:11,405 --> 00:02:16,644
+Se não aparecer, ative Conexão OTG nas Configurações.
+
+21
+00:02:17,723 --> 00:02:23,906
+Toque no nome da pasta lá em cima no topo do ZArchiver
+
+22
+00:02:23,906 --> 00:02:28,672
+e escolha seu Dispositivo USB (Pendrive).
+
+23
+00:02:29,723 --> 00:02:39,419
+Jogos acima de 700 MB vão na pasta DVD; bem leves vão na pasta CD.
+
+24
+00:02:39,419 --> 00:02:44,119
+Se a pasta DVD não existir, toque no botão + lá em cima para criar.
+
+25
+00:02:45,256 --> 00:02:52,689
+Dentro da pasta DVD, toque no botão azul lá embaixo para colar.
+
+26
+00:02:53,573 --> 00:02:59,533
+Deixe o celular apoiado e aguarde a cópia chegar em 100%
+
+27
+00:02:59,533 --> 00:03:01,416
+sem desconectar o cabo OTG.
+
+28
+00:03:02,356 --> 00:03:08,607
+Pronto! O arquivo .iso já está salvo dentro da pasta DVD.
+
+29
+00:03:09,590 --> 00:03:15,389
+Antes de puxar o OTG, puxe a barra do topo do celular,
+
+30
+00:03:15,389 --> 00:03:20,641
+toque em Ejetar e espere o aviso de remoção segura.
+
+31
+00:03:21,656 --> 00:03:30,852
+Com o PS2 desligado, plugue o pendrive na entrada USB da frente.
+
+32
+00:03:30,852 --> 00:03:36,815
+Ligue e abra o OPL pelo menu na tela ou segurando o botão R1.
+
+33
+00:03:37,656 --> 00:03:40,113
+Se aparecer esse menu azul ao ligar,
+
+34
+00:03:40,113 --> 00:03:44,299
+desça até Open PS2 Loader e aperte X.
+
+35
+00:03:44,690 --> 00:03:47,305
+Com seus jogos na tela, é bem simples:
+
+36
+00:03:47,305 --> 00:03:52,044
+escolha com as setinhas do controle e aperte X.
+
+37
+00:03:52,423 --> 00:03:57,882
+Em segundos, o jogo começa direto do pendrive, sem precisar de disco!
+
+38
+00:03:59,423 --> 00:04:02,301
+E se a tela abrir vazia na primeira vez?
+
+39
+00:04:02,301 --> 00:04:10,937
+Calma! Basta ativar o pendrive uma única vez nas configurações.
+
+40
+00:04:11,690 --> 00:04:16,860
+Se não estiver nesse menu, aperte START para abrir.
+
+41
+00:04:16,860 --> 00:04:21,546
+Depois escolha Settings e aperte X.
+
+42
+00:04:21,923 --> 00:04:26,343
+Desça até USB Device Start Mode.
+
+43
+00:04:26,343 --> 00:04:32,701
+Aperte X, mude de Off para Auto e confirme com X.
+
+44
+00:04:33,090 --> 00:04:39,760
+Em Default Menu, escolha USB Games para abrir direto nos jogos.
+
+45
+00:04:39,760 --> 00:04:42,946
+Depois desça até OK no cantinho e aperte X.
+
+46
+00:04:43,323 --> 00:04:50,217
+Importante: desça até Save Changes e aperte X para salvar.
+
+47
+00:04:50,217 --> 00:04:53,811
+Depois aperte Bolinha para voltar aos seus jogos.
+
+48
+00:04:54,456 --> 00:04:55,084
+Sempre extraia o arquivo .iso, coloque na pasta DVD ou CD
+
+49
+00:04:55,084 --> 00:05:07,326
+e ejete com segurança antes de tirar o OTG do celular. Bom jogo!
+
