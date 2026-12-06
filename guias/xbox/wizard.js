@@ -192,7 +192,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-012915";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-170349";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -473,6 +473,8 @@
         {
           where: "xbox",
           text: "Olhe para a TV: assim que aparecer <strong>Console já está ativado</strong>, clique no botão verde <strong>Mudar e reiniciar</strong> (<em>Switch and restart</em>) e aguarde carregar.",
+          dangerFirst: true,
+          danger: "<strong>⚠️ Antes de clicar:</strong> o Xbox só entra no Modo Dev com <strong>pelo menos 30 GB livres</strong> no armazenamento interno (o ideal é ter 40 GB). Confira em <strong>Configurações → Sistema → Armazenamento</strong> quanto está livre. Se tiver menos, desinstale jogos que não usa em <strong>Meus jogos e aplicativos</strong> e confira o número de novo antes de clicar.",
           note: "⏳ Na primeira vez, o Xbox pode demorar alguns minutos reiniciando. <strong>Não desligue da tomada!</strong> Se passar de <strong>10 minutos</strong> parado sem sair da tela verde, tire foto e chame o suporte no WhatsApp.",
           print: {
             file: "p1-mudar-e-reiniciar.jpg",
@@ -516,6 +518,16 @@
           part: 1,
           q: "Ficou vários minutos carregando depois do Mudar e reiniciar",
           a: "<p><strong>Não desligue da tomada!</strong> Na primeira entrada no Modo Dev, o Xbox demora mesmo alguns minutos para preparar o sistema. Se <strong>passar de 10 minutos</strong> sem sair do logo verde, tire foto da tela e chame o suporte no WhatsApp.</p>"
+        },
+        {
+          part: 1,
+          q: "Apareceu 'Not enough disk space' (precisa de 30 GB livres) ao clicar em Mudar e reiniciar",
+          a: "<p>O Xbox precisa de <strong>pelo menos 30 GB livres</strong> no armazenamento interno para entrar no Modo Dev. Desinstale jogos que não usa em <strong>Meus jogos e aplicativos</strong> e confira em <strong>Configurações → Sistema → Armazenamento</strong> que ficou com <strong>30 GB ou mais livres</strong> (o ideal é 40 GB). Só então abra o <strong>Xbox Dev Mode</strong> e clique em <strong>Mudar e reiniciar</strong> de novo — não precisa de código novo, o console já está ativado.</p>"
+        },
+        {
+          part: 1,
+          q: "Apareceu 'Algo deu errado' com o erro E208 depois do Mudar e reiniciar",
+          a: "<p>Na tela do erro, escolha <strong>Reiniciar este Xbox</strong>: ele volta ao Xbox normal <strong>sem apagar nada</strong>. Confira em <strong>Configurações → Sistema → Armazenamento</strong> se tem <strong>30 GB ou mais livres</strong> (libere espaço se faltar) e tente <strong>Mudar e reiniciar</strong> no Xbox Dev Mode só mais <strong>uma vez</strong>. Se o E208 voltar, tire foto e chame o suporte no WhatsApp. <strong>Não</strong> use <em>Redefinir</em> nem atualização offline por conta própria.</p>"
         }
       ]
     });
