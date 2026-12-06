@@ -38,6 +38,54 @@
     preparado: false   // true quando o console ja tem Modo Dev/espaco preparados (2o pacote ou link direto)
   };
 
+  var PROFILE_STORAGE_KEY = "xbox_guide_profile_v1";
+  var TARGET_LABELS = {
+    1: "Passo 1 (Ativar Modo Desenvolvedor)",
+    2: "Passo 2 (Espaço do Modo Dev e Acesso Remoto)",
+    3: "Passo 3 (Acesso Remoto e IP)",
+    4: "Passo 4 (Abrir Device Portal)",
+    5: "Passo 5 (Instalar Emulador)",
+    7: "Passo 7 (Baixar / Colocar Jogos)"
+  };
+
+  function loadSavedProfile() {
+    try {
+      if (typeof window.localStorage === "undefined" || !window.localStorage) return null;
+      var raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return null;
+      return {
+        console: (p.console === "series" || p.console === "one") ? p.console : null,
+        jogo: (p.jogo === "retroarch" || p.jogo === "xenia" || p.jogo === "ps2") ? p.jogo : null,
+        pc: (p.pc === "sim" || p.pc === "nao") ? p.pc : null,
+        usb: (p.usb === "sim" || p.usb === "nao") ? p.usb : null
+      };
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function saveProfile() {
+    try {
+      if (typeof window.localStorage === "undefined" || !window.localStorage) return;
+      if (!state.console || !state.jogo || !state.pc) return;
+      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+        console: state.console,
+        jogo: state.jogo,
+        pc: state.pc,
+        usb: state.pc === "nao" ? "nao" : state.usb
+      }));
+    } catch (_e) {}
+  }
+
+  function clearSavedProfile() {
+    try {
+      if (typeof window.localStorage === "undefined" || !window.localStorage) return;
+      window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+    } catch (_e) {}
+  }
+
   // =========================================================================
   // Helpers de hash (deep-link para o agente mandar o ramo/passo exato!)
   // Ex.: index.html#console=one&jogo=retroarch&pc=sim&usb=sim&passo=2
@@ -79,6 +127,18 @@
     if (modo === "fallback" && !state.passo && !state.target) {
       state.target = 5;
       state.preparado = true;
+    }
+    // Se veio de um link de etapa (#target=N) e o cliente ja escolheu o perfil neste navegador,
+    // reaproveita o perfil salvo (sem sobrescrever parametros explicitos da URL) para pular perguntas repetidas.
+    if (state.target > 0) {
+      var saved = loadSavedProfile();
+      if (saved) {
+        if (!state.console && saved.console) state.console = saved.console;
+        if (!state.jogo && saved.jogo) state.jogo = saved.jogo;
+        if (!state.pc && saved.pc) state.pc = saved.pc;
+        if (!state.usb && saved.usb) state.usb = saved.usb;
+        if (state.pc === "nao") state.usb = "nao";
+      }
     }
   }
 
@@ -132,7 +192,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-012412";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-012915";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -2353,6 +2413,12 @@
       dotsEl.style.display = "none";
 
       var html = '<span class="stage-badge">' + q.stepLabel + '</span>';
+      if (state.target > 0) {
+        var targetLabel = TARGET_LABELS[state.target] || ("Passo " + state.target);
+        html += '<div class="alert alert-info"><strong>📖 Guia visual de fotos e vídeos (só para consultar)</strong>' +
+          'Esta página <strong>não instala nada nem entra no Xbox</strong> — ela só mostra fotos de apoio para o <strong>' + targetLabel + '</strong>. ' +
+          'Responda rapidinho para abrir as fotos certas do seu aparelho (se você estiver fazendo um passo na TV agora, pode voltar para a TV).</div>';
+      }
       html += '<h1 class="stage-title">' + q.title + '</h1>';
       html += '<p class="stage-sub">' + q.sub + '</p>';
       html += '<div class="choices">';
@@ -2383,6 +2449,7 @@
             state.usb = "nao";
           }
           if (!getNextQuestion()) {
+            saveProfile();
             state.passo = state.target > 0 ? state.target : 1;
             state.target = 0;
           }
@@ -2651,6 +2718,7 @@
   }
 
   document.getElementById("btn-reset").addEventListener("click", function () {
+    clearSavedProfile();
     state.console = null;
     state.jogo = null;
     state.pc = null;

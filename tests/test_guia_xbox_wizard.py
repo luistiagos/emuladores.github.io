@@ -326,5 +326,33 @@ class TestGuiaXboxT17(unittest.TestCase):
             self.assertNotIn('href="style.css"', html, fname)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxT18(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("t18")
+
+    def test_banner_explica_guia_de_fotos_em_target_mas_nao_em_index_puro(self):
+        self.assertIn("Guia visual de fotos e vídeos", self.data["htmlBannerTarget2"])
+        self.assertIn("não instala nada nem entra no Xbox", self.data["htmlBannerTarget2"])
+        self.assertIn("Passo 2", self.data["htmlBannerTarget2"])
+        self.assertNotIn("Guia visual de fotos e vídeos", self.data["htmlIndexPuro"])
+
+    def test_perfil_salvo_no_localstorage_pula_perguntas_em_links_de_etapa_e_respeita_url_e_reset(self):
+        self.assertEqual(self.data["h1Passo"], 1)
+        self.assertEqual(self.data["h2Passo"], 2)
+        self.assertEqual(self.data["h2Console"], "one")
+        self.assertEqual(self.data["h2Jogo"], "xenia")
+        self.assertEqual(self.data["h2Pc"], "nao")
+        # Parametro explicito da URL prevalece sobre o localStorage
+        self.assertEqual(self.data["hPs2Passo"], 7)
+        self.assertEqual(self.data["hPs2Jogo"], "ps2")
+        self.assertEqual(self.data["hPs2Console"], "one")
+        # index.html puro continua comecando nas perguntas
+        self.assertEqual(self.data["hPuroDepoisPasso"], 0)
+        # Botao Recomecar limpa o perfil salvo
+        self.assertEqual(self.data["hAposResetPasso"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

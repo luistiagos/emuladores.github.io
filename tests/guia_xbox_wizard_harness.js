@@ -6,7 +6,7 @@ const vm = require("vm");
 const GUIA = path.resolve(__dirname, "..", "guias", "xbox");
 const WIZARD_SRC = fs.readFileSync(path.join(GUIA, "wizard.js"), "utf8");
 
-function abrir(hash) {
+function abrir(hash, storage) {
   const els = {};
   const loc = { hash: hash || "", pathname: "/guias/xbox/index.html" };
 
@@ -53,6 +53,13 @@ function abrir(hash) {
   }
 
   const window = { location: loc, addEventListener() {}, scrollTo() {} };
+  if (storage) {
+    window.localStorage = {
+      getItem: (k) => (Object.prototype.hasOwnProperty.call(storage, k) ? storage[k] : null),
+      setItem: (k, v) => { storage[k] = String(v); },
+      removeItem: (k) => { delete storage[k]; },
+    };
+  }
   const ctx = {
     window,
     document: {
@@ -357,6 +364,49 @@ function cmd() {
     xFbUsbP7.els["btn-next"].click();
     const xFbUsbP7P2 = xFbUsbP7.stageHtml();
     console.log(JSON.stringify({ ps2FbUsbP7, ps2FbMobP8, ps2AppUsbP8, p5Mob, xFbUsbP7P1, xFbUsbP7P2 }));
+    return;
+  }
+
+  if (mode === "t18") {
+    const store = {};
+    // 1. Primeira visita via 2-device-portal.html (#target=2) sem perfil salvo mostra banner claro de guia de fotos
+    const hSemPerfil = abrir("#target=2", store);
+    const htmlBannerTarget2 = hSemPerfil.stageHtml();
+    const hIndexPuro = abrir("", store);
+    const htmlIndexPuro = hIndexPuro.stageHtml();
+
+    // 2. Cliente responde o perfil na Etapa 1 (1-modo-dev.html -> #target=1) -> salva no localStorage
+    const h1 = abrir("#target=1", store);
+    h1.responder({ console: "one", jogo: "xenia", pc: "nao", usb: "nao" });
+
+    // 3. Ao abrir depois 2-device-portal.html (#target=2), pula as perguntas e abre direto no Passo 2
+    const h2 = abrir("#target=2", store);
+    const h2Snap = { passo: h2.S.passo, console: h2.S.console, jogo: h2.S.jogo, pc: h2.S.pc };
+
+    // 4. Ao abrir 6-ps2-xbsx2.html (#jogo=ps2&target=7), o jogo da URL prevalece sobre o salvo (xenia -> ps2)
+    const hPs2 = abrir("#jogo=ps2&target=7", store);
+
+    // 5. Abrir index.html puro (sem target) continua comecando limpo nas perguntas
+    const hPuroDepois = abrir("", store);
+
+    // 6. Clicar em Recomecar limpa o perfil salvo
+    h2.els["btn-reset"].click();
+    const hAposReset = abrir("#target=2", store);
+
+    console.log(JSON.stringify({
+      htmlBannerTarget2,
+      htmlIndexPuro,
+      h1Passo: h1.S.passo,
+      h2Passo: h2Snap.passo,
+      h2Console: h2Snap.console,
+      h2Jogo: h2Snap.jogo,
+      h2Pc: h2Snap.pc,
+      hPs2Passo: hPs2.S.passo,
+      hPs2Jogo: hPs2.S.jogo,
+      hPs2Console: hPs2.S.console,
+      hPuroDepoisPasso: hPuroDepois.S.passo,
+      hAposResetPasso: hAposReset.S.passo,
+    }));
     return;
   }
 
