@@ -354,5 +354,59 @@ class TestGuiaXboxT18(unittest.TestCase):
         self.assertEqual(self.data["hAposResetPasso"], 0)
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxAtualizarXenia(unittest.TestCase):
+    """Doc: docs/modules/chatbot-whatsapp/areas/prompt-kb/bugs/2026-12-07-guia-xbox-nao-ensina-a-atualizar-o-novo-xenia-e-o-link-curto-do-app-cai-num-aviso-de-so-fotos.md"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("atualizar")
+
+    def test_link_do_aviso_mostra_banner_de_atualizacao_e_nao_o_de_so_fotos(self):
+        html = self.data["bannerPerguntas"]
+        self.assertIn("Você veio atualizar o Novo Xenia", html)
+        self.assertIn("sai desta página", html)
+        self.assertNotIn("não instala nada", html)
+
+    def test_hash_mantem_atualizar_depois_das_perguntas_e_dos_botoes(self):
+        for chave in ("cel", "pc"):
+            with self.subTest(aparelho=chave):
+                self.assertEqual(self.data[chave]["passo"], 5)
+                self.assertIn("atualizar=1", self.data[chave]["hash"])
+        self.assertEqual(self.data["aposPasso3"]["passo"], 3)
+        self.assertIn("atualizar=1", self.data["aposPasso3"]["hash"])
+
+    def test_passo_5_tem_bloco_de_atualizacao(self):
+        cel = self.data["cel"]["html"]
+        self.assertIn("Como atualizar o Novo Xenia", cel)
+        self.assertIn("Não desinstale", cel)
+        self.assertIn("Remote Access", cel)
+        self.assertIn("desligue o 4G/5G", cel)
+        self.assertIn("xenia-uwp (1).msixbundle", cel)
+        self.assertIn("Versao instalada", cel)
+        self.assertNotIn("Console já preparado", cel)
+        pc = self.data["pc"]["html"]
+        bloco_pc = pc.split("Como atualizar o Novo Xenia")[1].split("</ol>")[0]
+        self.assertNotIn("4G/5G", bloco_pc)
+
+    def test_link_antigo_sem_parametro_continua_igual(self):
+        self.assertIn("não instala nada", self.data["bannerSemParam"])
+        self.assertNotIn("Como atualizar o Novo Xenia", self.data["semParamHtml"])
+        self.assertIn("Console já preparado", self.data["semParamHtml"])
+
+    def test_xenia_classico_ignora_atualizar(self):
+        self.assertNotIn("Como atualizar o Novo Xenia", self.data["fallbackHtml"])
+
+    def test_ajuda_0x80073d06_corrigida_e_com_caso_de_atualizacao_so_no_novo_xenia(self):
+        helps = self.data["helps"]
+        for chave, texto in helps.items():
+            with self.subTest(ramo=chave):
+                self.assertNotIn("bloqueia instalar outra versão por cima", texto)
+                self.assertIn("igual ou mais antiga", texto)
+        self.assertIn("Veio atualizar pelo aviso do Xenia", helps["xenia/app"])
+        for chave in ("xenia/fallback", "ps2/app", "retroarch/app"):
+            self.assertNotIn("Veio atualizar", helps[chave], chave)
+
+
 if __name__ == "__main__":
     unittest.main()

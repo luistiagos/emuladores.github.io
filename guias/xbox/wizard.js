@@ -35,8 +35,14 @@
     passo: 0,          // 1..N quando em execucao; 0 = nas perguntas iniciais
     parte: 0,          // 0 ou 1 em passos longos divididos em Parte 1 / Parte 2
     target: 0,         // passo alvo opcional apos concluir as perguntas (ex.: #target=2)
-    preparado: false   // true quando o console ja tem Modo Dev/espaco preparados (2o pacote ou link direto)
+    preparado: false,  // true quando o console ja tem Modo Dev/espaco preparados (2o pacote ou link direto)
+    atualizar: false   // true quando veio do aviso de atualizacao do Novo Xenia (#atualizar=1, link curto /xenia)
   };
+
+  // Atualizacao manual do Novo Xenia: so muda a tela no ramo Xenia com catalogo.
+  function isXeniaUpdate() {
+    return state.atualizar && state.jogo === "xenia" && state.xeniaModo !== "fallback";
+  }
 
   var PROFILE_STORAGE_KEY = "xbox_guide_profile_v1";
   var TARGET_LABELS = {
@@ -116,6 +122,7 @@
       else state.xeniaModo = modo;
     }
     if (prep === "1") state.preparado = true;
+    if (params.get("atualizar") === "1") state.atualizar = true;
     if (!isNaN(p) && p > 0) state.passo = p;
     if (pt === 1) state.parte = 1;
     if (!isNaN(t) && t > 0) {
@@ -151,6 +158,7 @@
     if (state.jogo === "xenia" && state.xeniaModo === "fallback") params.set("modo", "fallback");
     if (state.jogo === "ps2" && state.ps2Modo === "fallback") params.set("modo", "fallback");
     if (state.preparado) params.set("prep", "1");
+    if (state.atualizar) params.set("atualizar", "1");
     if (state.passo > 0) {
       params.set("passo", String(state.passo));
       if (state.parte === 1) params.set("parte", "1");
@@ -192,7 +200,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261206-170349";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261207-232920";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -825,10 +833,10 @@
         q: "Deu erro 0x80073d06 ao clicar em Start para instalar o emulador",
         danger: uninstallDanger,
         a: (jogo === "xenia" && !isXeniaFallback)
-          ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente do Xenia instalada</strong> (o console bloqueia instalar outra versão por cima).<br>1) <strong>Confira primeiro:</strong> se você já tinha instalado o novo Xenia com catálogo, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6.<br>2) <strong>Só se precisar trocar de versão</strong> (ex.: substituir um Xenia sem catálogo): após ler o aviso vermelho acima, desinstale o emulador atual (na TV, selecione o Xenia em <em>Games and apps</em> e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal), depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp.msixbundle</code>.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
+          ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente do Xenia instalada</strong> (o console só bloqueia quando o arquivo enviado é de uma versão igual ou mais antiga que a instalada).<br>0) <strong>Veio atualizar pelo aviso do Xenia na TV?</strong> Então o arquivo enviado foi o antigo. <strong>Não desinstale</strong> para atualizar: baixe de novo no botão verde e, em <strong>Escolher arquivo</strong>, pegue o <strong>mais novo</strong> da pasta <em>Downloads</em> (pode se chamar <code>xenia-uwp (1).msixbundle</code>). Depois confira na TV: Novo Xenia &rarr; <strong>Configuracoes</strong> &rarr; <strong>Versao instalada</strong>.<br>1) <strong>Confira primeiro</strong> (se não veio atualizar): se você já tinha instalado o novo Xenia com catálogo, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6.<br>2) <strong>Só se precisar trocar de versão</strong> (ex.: substituir um Xenia sem catálogo): após ler o aviso vermelho acima, desinstale o emulador atual (na TV, selecione o Xenia em <em>Games and apps</em> e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal), depois clique em <strong>Add</strong> novamente e envie o novo <code>xenia-uwp.msixbundle</code>.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
           : (jogo === "ps2" && !isPs2Fallback)
-            ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente do XBSX2 instalada</strong> (o console bloqueia instalar outra versão por cima).<br>1) <strong>Confira primeiro:</strong> se você já tinha instalado o novo XBSX2 com catálogo, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6.<br>2) <strong>Só se precisar trocar de versão</strong> (ex.: substituir o XBSX2 antigo sem catálogo / sem BIOS): após ler o aviso vermelho acima, desinstale a versão anterior (na TV, selecione o XBSX2 em <em>Games and apps</em> e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal), depois clique em <strong>Add</strong> novamente e envie o novo <code>" + (isOne ? "xbsx2-one.msixbundle" : "xbsx2-series.msixbundle") + "</code>.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
-            : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console bloqueia instalar outra versão por cima).<br>1) <strong>Confira primeiro na TV em Games and apps:</strong> se o emulador já aparece lá, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6 (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) <strong>Só se precisar substituir pelo arquivo da loja:</strong> após ler o aviso vermelho acima, desinstale o emulador atual (na TV, selecione ele e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
+            ? "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente do XBSX2 instalada</strong> (o console só bloqueia quando o arquivo enviado é de uma versão igual ou mais antiga que a instalada).<br>1) <strong>Confira primeiro:</strong> se você já tinha instalado o novo XBSX2 com catálogo, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6.<br>2) <strong>Só se precisar trocar de versão</strong> (ex.: substituir o XBSX2 antigo sem catálogo / sem BIOS): após ler o aviso vermelho acima, desinstale a versão anterior (na TV, selecione o XBSX2 em <em>Games and apps</em> e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal), depois clique em <strong>Add</strong> novamente e envie o novo <code>" + (isOne ? "xbsx2-one.msixbundle" : "xbsx2-series.msixbundle") + "</code>.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
+            : "<p>Esse código (<code>0x80073d06</code>) quer dizer que <strong>o seu Xbox já tem uma versão igual ou mais recente desse emulador instalada</strong> (o console só bloqueia quando o arquivo enviado é de uma versão igual ou mais antiga que a instalada).<br>1) <strong>Confira primeiro na TV em Games and apps:</strong> se o emulador já aparece lá, <strong>não precisa desinstalar nem instalar de novo</strong> — avance direto para o Passo 6 (entrar com sua conta e mudar para <strong>Game</strong>).<br>2) <strong>Só se precisar substituir pelo arquivo da loja:</strong> após ler o aviso vermelho acima, desinstale o emulador atual (na TV, selecione ele e aperte <strong>View ⧉ &rarr; Uninstall</strong>, ou remova em <em>Installed apps</em> no Device Portal) e depois clique em <strong>Add</strong> novamente.<br>3) <strong>Importante após reinstalar:</strong> a nova instalação volta como <code>App</code> — <strong>refaça o Passo 6</strong> para marcar <strong><code>Game</code></strong> de novo e clique em <strong>Restart console</strong>!</p>"
       },
       {
         q: isPc
@@ -946,7 +954,9 @@
         : [
             { src: "videos/gbCBdMu9x8M/02-instalar-emulador-celular.mp4", start: 345, end: 390, title: "Enviando o emulador pelo celular (Add → Escolher arquivo → Start)" }
           ],
-      checkpoint: "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
+      checkpoint: isXeniaUpdate()
+        ? "Apareceu <strong>Package Successfully Registered</strong> no navegador e, na TV, o Novo Xenia mostra em <strong>Configuracoes</strong> &rarr; <strong>Versao instalada</strong> o mesmo número do aviso de atualização."
+        : "Apareceu <strong>Package Successfully Registered</strong> no navegador e o nome do emulador já aparece na TV dentro de <em>Games and apps</em>.",
       helps: step5Helps
     });
 
@@ -2425,7 +2435,13 @@
       dotsEl.style.display = "none";
 
       var html = '<span class="stage-badge">' + q.stepLabel + '</span>';
-      if (state.target > 0) {
+      if (isXeniaUpdate()) {
+        // T1: depois do teste no Xbox, acrescentar "seus jogos e saves continuam no Xbox".
+        html += '<div class="alert alert-ok"><strong>🔄 Você veio atualizar o Novo Xenia</strong>' +
+          'O arquivo da versão nova <strong>sai desta página</strong> e vai para o Xbox do mesmo jeito que você instalou o Xenia. ' +
+          '<strong>Não desinstale</strong> o Xenia que já está no Xbox: a versão nova entra por cima da antiga. ' +
+          'Responda rapidinho para abrir o passo certo do seu aparelho.</div>';
+      } else if (state.target > 0) {
         var targetLabel = TARGET_LABELS[state.target] || ("Passo " + state.target);
         html += '<div class="alert alert-info"><strong>📖 Guia visual de fotos e vídeos (só para consultar)</strong>' +
           'Esta página <strong>não instala nada nem entra no Xbox</strong> — ela só mostra fotos de apoio para o <strong>' + targetLabel + '</strong>. ' +
@@ -2516,6 +2532,27 @@
       out += '<div class="alert alert-danger"><strong>⚠️ ATENÇÃO: você já preparou o console para outro pacote!</strong>' +
         'NÃO altere o <em>Manage dev storage</em> com emuladores já instalados — mudar esse espaço apaga os emuladores do seu Xbox. Volte direto para o Passo 5 para instalar o novo emulador.' +
         '<div style="margin-top:10px;">' + renderActions([{ label: "Voltar para o Passo 5 (Instalar Emulador)", style: "btn-blue", switchBranch: { passo: 5 } }]) + '</div>' +
+      '</div>';
+    } else if (state.passo === 5 && isXeniaUpdate()) {
+      var updIsPc = state.pc === "sim";
+      // T1: depois do teste no Xbox, acrescentar "seus jogos e saves continuam no Xbox" ao item 1.
+      out += '<div class="alert alert-ok"><strong>🔄 Como atualizar o Novo Xenia</strong>' +
+        '<ol style="margin:6px 0 0 18px;padding:0;">' +
+          '<li><strong>Não desinstale</strong> o Xenia que já está no Xbox. A versão nova entra por cima da antiga. ' +
+            '(Desinstalar pode apagar os jogos que você já baixou.)</li>' +
+          '<li><strong>Abra de novo a página do Xbox (Xbox Device Portal)</strong> no seu ' + (updIsPc ? "computador" : "celular") + ': ' +
+            'na TV, abra o <strong>Dev Home</strong> e veja o endereço em <em>Remote Access</em> (ele pode ter mudado desde a instalação). ' +
+            (updIsPc ? '' : 'No celular, <strong>desligue o 4G/5G</strong> antes de abrir o endereço. ') +
+            'Se aparecer o aviso de segurança, pule como no Passo 4.</li>' +
+          '<li>Baixe o arquivo novo no botão verde abaixo. Em <strong>Escolher arquivo</strong>, pegue o <strong>mais novo</strong> da pasta <em>Downloads</em> ' +
+            '(ele pode se chamar <code>xenia-uwp (1).msixbundle</code>).</li>' +
+          '<li><strong>Deu certo quando:</strong> na TV, abra o Novo Xenia, vá na aba <strong>Configuracoes</strong> e veja <strong>Versao instalada</strong>: ' +
+            'tem que mostrar o mesmo número do aviso.</li>' +
+        '</ol>' +
+        '<div style="margin-top:10px;">' + renderActions([
+          { label: "Ver onde fica o endereço do Xbox (Passo 3)", style: "btn-secondary", switchBranch: { passo: 3 } },
+          { label: "Ver como abrir a página do Xbox (Passo 4)", style: "btn-secondary", switchBranch: { passo: 4 } }
+        ]) + '</div>' +
       '</div>';
     } else if (state.preparado && state.passo === 5) {
       out += '<div class="alert alert-info"><strong>Console já preparado (Passos 1 a 4 pulados com segurança)</strong>' +
@@ -2703,6 +2740,7 @@
     if (finishBtn) {
       finishBtn.addEventListener("click", function () {
         state.preparado = true;
+        state.atualizar = false;
         state.jogo = null;
         state.xeniaModo = "app";
         state.ps2Modo = "app";
@@ -2741,6 +2779,7 @@
     state.parte = 0;
     state.target = 0;
     state.preparado = false;
+    state.atualizar = false;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });

@@ -410,6 +410,47 @@ function cmd() {
     return;
   }
 
+  if (mode === "atualizar") {
+    // Doc: docs/modules/chatbot-whatsapp/areas/prompt-kb/bugs/2026-12-07-guia-xbox-nao-ensina-a-atualizar-o-novo-xenia-e-o-link-curto-do-app-cai-num-aviso-de-so-fotos.md
+    const LINK = "#jogo=xenia&target=5&atualizar=1";
+    const hCel = abrir(LINK, {});
+    const bannerPerguntas = hCel.stageHtml();
+    hCel.responder({ console: "one", pc: "nao", usb: "nao" });
+    const cel = { passo: hCel.S.passo, hash: hCel.hash(), html: hCel.stageHtml() };
+    const sw3 = hCel.els.stage.switches.find((s) => JSON.parse(s.raw).passo === 3);
+    sw3.click();
+    const aposPasso3 = { passo: hCel.S.passo, hash: hCel.hash() };
+
+    const hPc = abrir(LINK, {});
+    hPc.responder({ console: "series", pc: "sim", usb: "nao" });
+    const pc = { passo: hPc.S.passo, hash: hPc.hash(), html: hPc.stageHtml() };
+
+    const semParam = abrir("#jogo=xenia&target=5", {});
+    const bannerSemParam = semParam.stageHtml();
+    semParam.responder({ console: "one", pc: "nao", usb: "nao" });
+
+    const fallback = abrir("#console=one&jogo=xenia&modo=fallback&pc=nao&usb=nao&passo=5&atualizar=1", {});
+
+    const helps = {};
+    for (const [jogo, modo] of [["xenia", "app"], ["xenia", "fallback"], ["ps2", "app"], ["retroarch", "app"]]) {
+      const h = abrir(`#console=one&jogo=${jogo}&modo=${modo}&pc=nao&usb=nao&passo=5`, {});
+      helps[`${jogo}/${modo}`] = h.W.buildSteps()[4].helps[0].a;
+    }
+
+    console.log(JSON.stringify({
+      bannerPerguntas,
+      cel,
+      aposPasso3,
+      pc,
+      bannerSemParam,
+      semParamHtml: semParam.stageHtml(),
+      fallbackHtml: fallback.stageHtml(),
+      fallbackHash: fallback.hash(),
+      helps,
+    }));
+    return;
+  }
+
   throw new Error("Modo desconhecido: " + mode);
 }
 
