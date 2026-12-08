@@ -206,5 +206,62 @@ class TestPaginasCarregamAMedicao(unittest.TestCase):
                 self.assertNotIn("async", tag)
 
 
+def _tag_clarity(html):
+    m = re.search(r"<script([^>]*)>((?:(?!</script>).)*clarity\.ms/tag/(?:(?!</script>).)*)</script>",
+                  html, re.S)
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+class TestClarity(unittest.TestCase):
+    # EARS-1
+    def test_clarity_nas_tres_paginas_de_checkout(self):
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina):
+                html = ler(pagina)
+                attrs, corpo = _tag_clarity(html)
+                self.assertIsNotNone(corpo, "snippet do Clarity ausente")
+                self.assertIn('"zplbye22jx"', corpo)
+                self.assertLess(html.index("clarity.ms/tag/"), html.index("</head>"))
+
+    # EARS-5
+    def test_clarity_fora_do_rocket_loader(self):
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina):
+                attrs, _ = _tag_clarity(ler(pagina))
+                self.assertIn('data-cfasync="false"', attrs)
+
+    # EARS-2
+    def test_campos_pessoais_mascarados(self):
+        for pagina in PAGINAS:
+            html = ler(pagina)
+            for campo in ("email", "cel", "cupom", "cardBrickInner"):
+                with self.subTest(pagina=pagina, campo=campo):
+                    tag = re.search(r'<(?:input|div)\b[^>]*\bid="%s"[^>]*>' % campo, html).group(0)
+                    self.assertIn('data-clarity-mask="True"', tag)
+
+    def test_politica_de_privacidade_cita_o_clarity(self):
+        html = ler(os.path.join(ROOT, "politica-de-privacidade.html"))
+        self.assertIn("Microsoft Clarity", html)
+        self.assertIn("não são gravados", html)
+
+
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestCheckoutSemClarity(unittest.TestCase):
+    # EARS-4
+    def test_checkout_funciona_sem_clarity(self):
+        pix_ok = TestEtapasDoPagamento.PIX_OK
+        for modo in ("ausente", "lanca", "fila"):
+            with self.subTest(clarity=modo):
+                r = rodar("botoes", clarity=modo)
+                self.assertEqual(etapas(r), ["checkout_aberto", "checkout_pagar_mp",
+                                             "checkout_pagar_pix", "checkout_pagar_cartao"])
+                r = rodar("pix", clarity=modo, respostas=pix_ok)
+                self.assertEqual(r["modal"], "flex")
+                self.assertIn("checkout_pix_exibido", etapas(r))
+        # bloqueado: o stub do snippet so enfileira, nada lanca
+        r = rodar("botoes", clarity="fila")
+        self.assertEqual([q[1] for q in r["clarityFila"]], etapas(r))
+
+
 if __name__ == "__main__":
     unittest.main()
