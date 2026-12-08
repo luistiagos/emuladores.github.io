@@ -144,6 +144,7 @@ function lerEmailValidado() {
   if (emailEl) { emailEl.value = email; }
 
   if (!EMAIL_REGEX_ESTRITA.test(email)) {
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_recusado', 'email');
     if (emailErr) { emailErr.style.display = 'block'; emailErr.setAttribute('aria-hidden', 'false'); }
     if (emailEl) { emailEl.classList.add('is-invalid'); emailEl.focus(); }
     return null;
@@ -202,6 +203,7 @@ async function abrirPix() {
     const data = await resp.json();
 
     if (data.error) {
+      if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'pix servidor: ' + (data.error_field ? data.error_field + ': ' : '') + data.error);
       if (data.error_field === 'email') {
         const emailErr = document.getElementById('emailErr');
         const emailEl = document.getElementById('email');
@@ -219,6 +221,7 @@ async function abrirPix() {
 
   } catch (e) {
     console.error('abrirPix error:', e);
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'pix rede: ' + String(e && e.message || e));
     alert('Erro ao gerar QR Code PIX. Verifique sua conexão e tente novamente.');
   } finally {
     if (btn) btn.disabled = false;
@@ -241,6 +244,7 @@ function _mostrarPixModal(qr_code, qr_code_base64, amount) {
   modal.querySelector('#pixStatusMsg').innerHTML = 'Aguardando pagamento… <span class="pix-spinner"></span>';
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+  if (typeof medirEtapa === 'function') medirEtapa('checkout_pix_exibido');
 }
 
 function fecharPixModal() {
@@ -443,6 +447,7 @@ async function _processarCartao(cardData) {
     });
     const data = await resp.json();
     if (data.error) {
+      if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'cartao servidor: ' + (data.error_field ? data.error_field + ': ' : '') + data.error);
       if (data.error_field === 'email') {
         fecharCartaoModal();
         const emailErr = document.getElementById('emailErr');
@@ -470,6 +475,7 @@ async function _processarCartao(cardData) {
     }
   } catch (e) {
     console.error('_processarCartao error:', e);
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'cartao rede: ' + String(e && e.message || e));
     alert('Erro ao processar o pagamento. Tente novamente ou use outra forma de pagamento.');
   } finally {
     hideSpinnerLoader();

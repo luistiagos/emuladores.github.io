@@ -106,6 +106,7 @@ ctx.window = new Proxy(window, {
 vm.runInContext('var window = this.window;', ctx);
 
 function carregar(rel) {
+  if (rel === 'shared/payment.js' && process.env.PAYMENT_JS) rel = process.env.PAYMENT_JS;
   const arq = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
   vm.runInContext(fs.readFileSync(arq, 'utf8'), ctx, { filename: rel });
 }

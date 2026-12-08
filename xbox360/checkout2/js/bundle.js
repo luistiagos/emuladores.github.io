@@ -445,12 +445,14 @@ async function createMLlink_v2(storeid, email, telefone, sid, cupom = undefined)
     try {
       const json = JSON.parse(data);
       if (json.error) {
+        if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'mp servidor: ' + json.error);
         alert('Erro ao processar pagamento: ' + json.error);
         console.error('Payment API Error:', json);
         return;
       }
       if (json.checkout_url) {
         const returnedUrl = json.checkout_url;
+        if (typeof medirEtapa === 'function') medirEtapa('checkout_indo_ao_mp');
         if (!tryRedirect(returnedUrl)) {
           doLinkConfirmacao(returnedUrl);
         } else {
@@ -466,6 +468,7 @@ async function createMLlink_v2(storeid, email, telefone, sid, cupom = undefined)
 
   // Fallback for plain text URL response
   const returnedUrl = data;
+  if (typeof medirEtapa === 'function') medirEtapa('checkout_indo_ao_mp');
 
   if (!tryRedirect(returnedUrl)) {
     doLinkConfirmacao(returnedUrl);
@@ -889,6 +892,7 @@ async function pagar_v2() {
   const email = emailEl.value.trim();
 
   if (!validarEmail(email)) {
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_recusado', 'email');
     if (emailErr) {
       emailErr.style.display = 'block';
       emailErr.setAttribute('aria-hidden', 'false');
@@ -906,6 +910,7 @@ async function pagar_v2() {
   if (celEl) celEl.classList.remove('is-invalid');
 
   if (cel && typeof isValidPhone === 'function' && !isValidPhone(cel)) {
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_recusado', 'telefone');
     if (celErr) {
       celErr.style.display = 'block';
       celErr.setAttribute('aria-hidden', 'false');
@@ -939,6 +944,7 @@ async function pagar_v2() {
     await createMLlink_v2(STOREID, email, cel, sid, cupom);
   } catch (e) {
     console.error('Erro ao iniciar pagamento V2:', e);
+    if (typeof medirEtapa === 'function') medirEtapa('checkout_erro', 'mp rede: ' + String(e && e.message || e));
     alert('Erro ao iniciar pagamento: ' + e.message);
   } finally {
     if (btn) btn.disabled = false;

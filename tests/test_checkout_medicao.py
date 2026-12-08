@@ -111,6 +111,86 @@ class TestMedicaoNoCliente(unittest.TestCase):
                 self.assertIn("checkout_pagar_pix", [f["etapa"] for f in r["fetchs"]] + etapas(r))
 
 
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestEtapasDoPagamento(unittest.TestCase):
+    PIX_OK = {"/create_pix_payment": {"qr_code": "000201PIX", "qr_code_base64": "AAAA",
+                                      "amount": 45.9, "payment_id": 1}}
+
+    # EARS-8
+    def test_qr_exibido_registra(self):
+        r = rodar("pix", respostas=self.PIX_OK)
+        self.assertEqual(r["modal"], "flex")
+        self.assertEqual(etapas(r), ["checkout_aberto", "checkout_pix_exibido"])
+
+    def test_pix_com_erro_nao_registra_qr_exibido(self):
+        r = rodar("pix", respostas={"/create_pix_payment": {"error": "x"}})
+        self.assertNotIn("checkout_pix_exibido", etapas(r))
+
+    # EARS-9
+    def test_validacao_recusada_registra_o_campo(self):
+        casos = [
+            ("pix", {"email": "sem-arroba"}, "email"),
+            ("cartao_email_invalido", {}, "email"),
+        ] + [("mp", {"bundle": b, "email": "x"}, "email") for b in BUNDLES] \
+          + [("mp", {"bundle": b, "cel": "123"}, "telefone") for b in BUNDLES]
+        for cenario, opc, campo in casos:
+            with self.subTest(cenario=cenario, opc=opc):
+                r = rodar(cenario, **opc)
+                recusas = [b for b in r["beacons"] if b["etapa"] == "checkout_recusado"]
+                self.assertEqual([b["detalhe"] for b in recusas], [campo])
+                self.assertFalse([o for o in r["ordem"] if o.startswith("redirect:")])
+
+    # EARS-10
+    def test_erro_do_pix_registra_o_motivo(self):
+        r = rodar("pix", respostas={"/create_pix_payment": {"error": "valor invalido"}})
+        erro = [b for b in r["beacons"] if b["etapa"] == "checkout_erro"]
+        self.assertEqual([b["detalhe"] for b in erro], ["pix servidor: valor invalido"])
+        self.assertIn("alert:Erro ao gerar PIX: valor invalido", r["ordem"])  # aviso de antes segue
+
+        r = rodar("pix", respostas={"/create_pix_payment": "rede"})
+        erro = [b for b in r["beacons"] if b["etapa"] == "checkout_erro"]
+        self.assertEqual(len(erro), 1)
+        self.assertTrue(erro[0]["detalhe"].startswith("pix rede: "))
+        self.assertTrue(any(o.startswith("alert:Erro ao gerar QR Code PIX") for o in r["ordem"]))
+
+    def test_erro_do_cartao_e_do_mp_registram_o_motivo(self):
+        r = rodar("cartao_erro", respostas={"/create_card_payment": {"error": "recusado no MP"}})
+        self.assertIn("cartao servidor: recusado no MP",
+                      [b.get("detalhe") for b in r["beacons"] if b["etapa"] == "checkout_erro"])
+        r = rodar("cartao_erro", respostas={"/create_card_payment": "rede"})
+        self.assertTrue([b for b in r["beacons"] if b["etapa"] == "checkout_erro"
+                         and b["detalhe"].startswith("cartao rede: ")])
+        for bundle in BUNDLES:
+            with self.subTest(bundle=bundle):
+                r = rodar("mp", bundle=bundle, respostas={"/createMLlink_v2": {"error": "sem estoque"}})
+                self.assertIn("mp servidor: sem estoque",
+                              [b.get("detalhe") for b in r["beacons"] if b["etapa"] == "checkout_erro"])
+                r = rodar("mp", bundle=bundle, respostas={"/createMLlink_v2": "rede"})
+                self.assertTrue([b for b in r["beacons"] if b["etapa"] == "checkout_erro"
+                                 and b["detalhe"].startswith("mp rede: ")])
+
+    # EARS-11
+    def test_saida_para_o_mp_registra_antes(self):
+        url = "https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=1"
+        for bundle in BUNDLES:
+            for resposta in ({"checkout_url": url}, url):
+                with self.subTest(bundle=bundle, resposta=type(resposta).__name__):
+                    r = rodar("mp", bundle=bundle, respostas={"/createMLlink_v2": resposta})
+                    self.assertIn("redirect:" + url, r["ordem"])
+                    self.assertLess(r["ordem"].index("beacon:checkout_indo_ao_mp"),
+                                    r["ordem"].index("redirect:" + url))
+
+    def test_pagamento_segue_igual_sem_a_medicao(self):
+        r = rodar("pix", semMedicao=True, respostas=self.PIX_OK)
+        self.assertEqual(r["modal"], "flex")
+        self.assertEqual(r["beacons"], [])
+        url = "https://www.mercadopago.com.br/x"
+        for bundle in BUNDLES:
+            with self.subTest(bundle=bundle):
+                r = rodar("mp", semMedicao=True, bundle=bundle, respostas={"/createMLlink_v2": url})
+                self.assertIn("redirect:" + url, r["ordem"])
+
+
 class TestPaginasCarregamAMedicao(unittest.TestCase):
     def test_tres_paginas_carregam_a_medicao_depois_do_checkout_init(self):
         for pagina in PAGINAS:
