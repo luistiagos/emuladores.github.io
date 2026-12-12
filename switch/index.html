@@ -44,7 +44,8 @@
     <script src="../utils/utils.js?v=20260909" defer></script>
     <script>
         const STOREID = 600002;
-        savelead && savelead(STOREID, 'PageView');
+        // utils.js vem com defer: savelead so existe depois do parse (DOMContentLoaded).
+        document.addEventListener('DOMContentLoaded', function () { savelead(STOREID, 'PageView'); });
     </script>
 
     <style>

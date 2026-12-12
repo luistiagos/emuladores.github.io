@@ -66,7 +66,8 @@
 	<!-- Analytics (Preserved) -->
 	<script>
 		const STOREID = 600004;
-		savelead(STOREID, 'PageView');
+		// utils.js vem com defer: savelead so existe depois do parse (DOMContentLoaded).
+		document.addEventListener('DOMContentLoaded', function () { savelead(STOREID, 'PageView'); });
 	</script>
 	<!-- Social Proof Notifications -->
 	<script src="checkout2/js/notifications.js" defer></script>
