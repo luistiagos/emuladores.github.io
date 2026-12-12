@@ -66,8 +66,12 @@
 	<!-- Analytics (Preserved) -->
 	<script>
 		const STOREID = 600004;
-		// utils.js vem com defer: savelead so existe depois do parse (DOMContentLoaded).
-		document.addEventListener('DOMContentLoaded', function () { savelead(STOREID, 'PageView'); });
+		// utils.js vem com defer: savelead e fbPixelRequest so existem depois do parse (DOMContentLoaded).
+		// fbPixelRequest: copia do PageView pela API de Conversoes; productid = produto principal da loja.
+		document.addEventListener('DOMContentLoaded', function () {
+			savelead(STOREID, 'PageView');
+			fbPixelRequest('PageView', 600004);
+		});
 	</script>
 	<!-- Social Proof Notifications -->
 	<script src="checkout2/js/notifications.js" defer></script>
