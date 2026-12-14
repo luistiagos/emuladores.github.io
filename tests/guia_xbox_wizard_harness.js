@@ -291,10 +291,6 @@ function cmd() {
     hPrev.els["btn-prev"].click();
     const voltaPergunta = { passo: hPrev.S.passo, jogo: hPrev.S.jogo, stage: hPrev.stageHtml() };
 
-    const h2 = abrir("#console=series&jogo=retroarch&passo=2");
-    const p2Html = h2.stageHtml();
-    const h3 = abrir("#console=one&jogo=retroarch&passo=3");
-    const p3Html = h3.stageHtml();
     const q2Html = (() => {
       const hq = abrir("");
       hq.responder({ console: "one", pararApos: "console" });
@@ -307,10 +303,8 @@ function cmd() {
       voltaPergunta,
       q2Html,
       p1Html,
-      p2Html,
-      p3Html,
-      chipsP3: h3.els["profile-chips"].innerHTML,
-      whatsappP3: h3.els["whatsapp-note"].textContent,
+      chipsP1: h.els["profile-chips"].innerHTML,
+      whatsappP1: h.els["whatsapp-note"].textContent,
     }));
     return;
   }
@@ -335,11 +329,10 @@ function cmd() {
     out.p4Mob = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=4").stageHtml();
     out.p5 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=5").stageHtml();
     out.p6 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=6").stageHtml();
-    out.p7RetroNavegador = abrir("#console=one&jogo=retroarch&passo=1").stageHtml();
 
-    const hp3Nav = abrir("#console=one&jogo=retroarch&passo=3");
-    out.p3Nav = hp3Nav.stageHtml();
-    out.whatsappNote = hp3Nav.els["whatsapp-note"].textContent;
+    const hp1Nav = abrir("#console=one&jogo=retroarch&passo=1");
+    out.p1Nav = hp1Nav.stageHtml();
+    out.whatsappNote = hp1Nav.els["whatsapp-note"].textContent;
 
     out.p7Ps2Usb = abrir("#console=one&jogo=ps2&pc=sim&usb=sim&passo=7").stageHtml();
     out.p8Xenia = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=7").stageHtml();

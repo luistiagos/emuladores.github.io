@@ -9,7 +9,6 @@
     xeniaUwp: "https://versions.digitalstoregames.com/rgs/xenia-uwp/xenia-uwp.msixbundle",
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
     playWeb: "https://play.digitalstoregames.com/",
-    playQrAtivar: "https://digitalmemberarea.digitalstoregames.com/ativar",
     xbsx2Series: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-series.msixbundle",
     xbsx2Default: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2.msixbundle",
     xbsx2One: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-one.msixbundle",
@@ -148,8 +147,10 @@
         if (state.pc === "nao") state.usb = "nao";
       }
     }
-    // Jogos Classicos agora rodam direto no navegador (nao usam Modo Dev nem target antigo >= 5)
+    // Jogos Classicos agora rodam direto no navegador (nao usam Modo Dev, PC, pendrive nem target antigo >= 5)
     if (state.jogo === "retroarch") {
+      state.pc = null;
+      state.usb = null;
       state.preparado = false;
       state.target = 0;
     }
@@ -206,7 +207,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261214-180522";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261214-193527";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -390,166 +391,18 @@
     var steps = [];
 
     // -----------------------------------------------------------------------
-    // RAMO JOGOS CLASSICOS NO NAVEGADOR (sem Modo Dev, sem PC, sem pendrive)
+    // RAMO JOGOS CLASSICOS NO NAVEGADOR (so o video explicativo)
     // -----------------------------------------------------------------------
     if (jogo === "retroarch") {
       steps.push({
-        badge: "Sem Modo Dev · Sem instalar nada",
-        title: "Abra o navegador Microsoft Edge no Xbox e acesse o sistema",
-        sub: "Agora os jogos clássicos rodam direto no navegador do Xbox (<strong>play.digitalstoregames.com</strong>) — não precisa de Modo Desenvolvedor, não precisa de computador e não precisa de pendrive!",
+        badge: "Jogos Clássicos · Direto no Navegador",
+        title: "Como jogar Clássicos pelo navegador do Xbox",
+        sub: "Não precisa de Modo Desenvolvedor, computador nem pendrive. Assista ao vídeo abaixo para abrir o navegador do Xbox, entrar em <strong>play.digitalstoregames.com</strong> e jogar:",
         actions: [
-          { label: "Abrir play.digitalstoregames.com (ou confira o endereço para digitar na TV)", href: URLS.playWeb, style: "btn-blue" }
-        ],
-        items: [
-          {
-            where: "xbox",
-            text: "Aperte o botão luminoso do <strong>Xbox</strong> no controle, clique em <strong>Meus jogos e apps</strong> (<em>My games &amp; apps</em>) &rarr; depois clique em <strong>Ver tudo</strong> (<em>See all</em>).",
-            print: {
-              file: "p-play-mygames.jpg",
-              alt: "Menu do Xbox destacando Meus jogos e apps",
-              caption: "Aperte o botão Xbox no controle e abra <strong>Meus jogos e apps</strong> (depois clique em <strong>Ver tudo</strong>)."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Na coluna da esquerda, entre em <strong>Apps</strong> e abra o navegador <strong>Microsoft Edge</strong> (o ícone azul e verde de onda).",
-            print: {
-              file: "p-play-edge-apps.jpg",
-              alt: "Aba Apps no Xbox mostrando o ícone do Microsoft Edge",
-              caption: "Na coluna da esquerda vá em <strong>Apps</strong> e abra o <strong>Microsoft Edge</strong>."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Clique na barra de endereços lá em cima, digite exatamente <code>play.digitalstoregames.com</code> e aperte confirmar no teclado.<br>💡 <strong>Dica de ouro:</strong> assim que abrir, clique na <strong>estrela (★)</strong> no canto direito da barra para salvar nos <strong>Favoritos</strong> e entrar com 1 clique da próxima vez!",
-            note: "Digite tudo junto, sem espaços e sem acentos: <code>play.digitalstoregames.com</code>.",
-            print: {
-              file: "p-play-edge-url-favoritos.jpg",
-              alt: "Barra de endereços do Microsoft Edge com play.digitalstoregames.com e ícone de Favoritos destacado",
-              caption: "Digite <code>play.digitalstoregames.com</code> lá no topo e salve na <strong>estrela (★)</strong>."
-            }
-          }
+          { label: "Acessar play.digitalstoregames.com", href: URLS.playWeb, style: "btn-blue" }
         ],
         videos: [
-          { src: "videos/play/tutorial-xbox-one-series-navegador.mp4", poster: "videos/play/tutorial-xbox-one-series-navegador.jpg", start: 0, end: 210, title: "Passo a passo completo no Xbox One / Series pelo navegador" }
-        ],
-        checkpoint: "A página <strong>play.digitalstoregames.com</strong> abriu no Microsoft Edge do seu Xbox!",
-        helps: [
-          {
-            q: "Não achei o Microsoft Edge dentro de Apps",
-            a: "<p>O Microsoft Edge já vem de fábrica no Xbox One e Xbox Series. Se ele não aparecer em <em>Apps</em>, aperte o botão Xbox &rarr; clique na <strong>Lupa (Pesquisar)</strong> &rarr; digite <strong>Edge</strong> e abra (ou baixe grátis na Microsoft Store).</p>"
-          },
-          {
-            q: "Digitei o endereço mas abriu uma pesquisa do Bing em vez do site",
-            a: "<p>Você digitou na barra de busca do meio da tela em vez da <strong>barra de endereços lá no topo</strong>. Clique bem no alto (onde mostra <code>https://...</code>), apague tudo e digite <code>https://play.digitalstoregames.com/</code> completo.</p>"
-          }
-        ]
-      });
-
-      steps.push({
-        badge: "Controle do Xbox + Conta",
-        title: "Ative os controles do jogo no navegador e entre na conta",
-        sub: "Dois ajustes rapidinhos que você faz na primeira vez — depois o site já entra lembrando seus jogos e controles:",
-        items: [
-          {
-            where: "xbox",
-            text: "<strong>PASSO OBRIGATÓRIO — Troque o modo do controle:</strong> se o analógico estiver mexendo uma setinha de mouse pela tela, aperte o botão <strong>Menu (☰ — 3 risquinhos)</strong> no controle do Xbox e clique na primeira opção: <strong>Usar controles do jogo</strong> (<em>Use game controls</em>).",
-            note: "💡 Se quiser voltar a mexer na barra de endereços ou favoritos do Edge depois, aperte <strong>Menu (☰)</strong> &rarr; <em>Usar controles de navegação</em>. Para jogar, volte sempre para <strong>Usar controles do jogo</strong>!",
-            print: {
-              file: "p-play-edge-controles.jpg",
-              alt: "Menu do Microsoft Edge no Xbox destacando Use game controls",
-              caption: "Aperte <strong>Menu (☰)</strong> no controle e clique em <strong>Usar controles do jogo</strong> (<em>Use game controls</em>)."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Na tela <strong>Entre com sua conta</strong>, use o mesmo login da Área de Membros de uma destas duas formas:<br>• <strong>Pelo controle:</strong> preencha seu <strong>E-mail</strong> e <strong>Senha</strong> e clique em <strong>Entrar</strong>.<br>• <strong>Mais rápido pelo celular (QR code):</strong> clique em <strong>Entrar com o celular (QR code)</strong>, aponte a câmera do celular para o código na TV (ou acesse <code>digitalmemberarea.digitalstoregames.com/ativar</code>) e toque em <strong>Ativar</strong>.",
-            actions: [
-              { label: "Abrir página de ativação por código (no celular)", href: URLS.playQrAtivar, style: "btn-blue" }
-            ],
-            prints: [
-              {
-                file: "p-play-login-email.jpg",
-                alt: "Tela Entre com sua conta mostrando campos de E-mail e Senha e botão QR code",
-                caption: "Você pode digitar E-mail e Senha direto ou clicar em <strong>Entrar com o celular (QR code)</strong>."
-              },
-              {
-                file: "p-play-login-qr.jpg",
-                alt: "Tela de ativação por QR code ou código curto no celular",
-                caption: "Pelo celular: aponte a câmera para o QR code (ou entre em <code>digitalmemberarea.digitalstoregames.com/ativar</code>) e confirme em <strong>Ativar</strong>."
-              }
-            ]
-          }
-        ],
-        checkpoint: "Você entrou na conta e já vê os cards coloridos de todos os consoles (Nintendo, Super Nintendo, Mega Drive, PS1, N64...)!",
-        helps: [
-          {
-            q: "Abri o jogo, mas o analógico só mexe uma bolinha/setinha e o personagem não anda",
-            a: "<p>O navegador ainda está no modo mouse! Aperte o botão <strong>Menu (☰ — 3 risquinhos)</strong> no controle do Xbox e clique em <strong>Usar controles do jogo</strong> (<em>Use game controls</em>). Na mesma hora o controle passa a comandar o jogo normalmente.</p>"
-          },
-          {
-            q: "Apontei a câmera do celular para o QR code e não abriu a tela de ativação",
-            a: "<p>Sem problema! Abra o navegador do celular e entre manualmente em <code>https://digitalmemberarea.digitalstoregames.com/ativar</code>, faça login com seu e-mail e senha da loja e digite o código exibido na TV.</p>"
-          }
-        ]
-      });
-
-      steps.push({
-        badge: "Jogar, Salvar e Recentes",
-        title: "Escolha o console, salve sua fase na hora e use a aba Recentes",
-        sub: "Veja como escolher qualquer jogo, salvar a qualquer segundo com os Save States e abrir seus últimos jogos em 1 clique:",
-        visual: {
-          file: "play-controles-atalhos.jpg",
-          alt: "Diagrama do controle do Xbox: LT + L3 abre pausa e Save States; RT + R3 faz Start; RT + L3 faz Select",
-          caption: "Guarde esta cola! No navegador do Xbox: <strong>LT + Analógico Esquerdo (L3)</strong> abre o Menu de Pausa e <strong>Save States</strong>."
-        },
-        items: [
-          {
-            where: "xbox",
-            text: "<strong>1) Escolher console e jogo:</strong> navegue pelos cards na tela inicial, aperte <strong>A</strong> no console que você quer jogar (ex.: <em>Super Nintendo</em>, <em>Mega Drive</em>, <em>Nintendo 64</em>, <em>PlayStation 1</em>...) e aperte <strong>A</strong> na capa do jogo (ou use a <strong>lupa 🔍</strong> no topo para pesquisar pelo nome).",
-            print: {
-              file: "p-play-sistemas.jpg",
-              alt: "Tela inicial com lista de consoles e botão de busca no topo",
-              caption: "Escolha o console desejado ou use a lupa 🔍 lá no topo para pesquisar qualquer jogo."
-            }
-          },
-          {
-            where: "xbox",
-            text: "<strong>2) Como Pausar e Salvar sua fase (Save States):</strong> a qualquer momento jogando, <strong>segure o botão <code>LT</code> + clique para dentro o Analógico Esquerdo (<code>L3</code>)</strong> para abrir o menu de pausa.<br>Clique em <strong>Save States</strong> &rarr; escolha um slot &rarr; clique em <strong>Salvar</strong>. Quando quiser voltar daquele mesmo lugar depois, abra o mesmo menu e clique em <strong>Carregar</strong>!",
-            note: "💡 <strong>Atalhos de Start e Select nos jogos:</strong><br>• <strong>Start</strong> (começar/pausar o jogo): segure <code>RT</code> + clique no Analógico Direito (<code>R3</code>).<br>• <strong>Select</strong> (opções / colocar ficha no fliperama): segure <code>RT</code> + clique no Analógico Esquerdo (<code>L3</code>).",
-            prints: [
-              {
-                file: "p-play-pause-savestates.jpg",
-                alt: "Menu de pausa do jogo mostrando Voltar ao catálogo, Ver controles, Configurações e Save States",
-                caption: "Segurando <strong>LT + Analógico Esquerdo</strong> abre este menu — clique em <strong>Save States</strong> para salvar ou carregar."
-              },
-              {
-                file: "p-play-savestate-slot.jpg",
-                alt: "Slot de Save State com imagem da fase salva e botões Carregar, Salvar e Excluir",
-                caption: "Clique em <strong>Salvar</strong> para gravar a fase (com foto da tela!) ou <strong>Carregar</strong> para continuar exatamente de onde parou."
-              }
-            ]
-          },
-          {
-            where: "xbox",
-            text: "<strong>3) Voltar para seus jogos rápido na aba Recentes:</strong> quando quiser trocar de jogo, abra a pausa (<code>LT + L3</code>) e clique em <strong>Voltar ao catálogo</strong>. Embaixo da tela há a aba <strong>Recentes</strong> com todos os jogos que você já abriu — basta 1 clique para continuar jogando!",
-            print: {
-              file: "p-play-recentes.jpg",
-              alt: "Aba Recentes mostrando último jogo aberto e em cache",
-              caption: "Na aba <strong>Recentes</strong> embaixo da tela ficam todos os jogos que você já jogou, prontos em 1 clique."
-            }
-          }
-        ],
-        checkpoint: "Tudo pronto! Você já sabe entrar pelo Edge, ativar o controle, salvar e carregar a fase e reabrir seus favoritos na aba Recentes.",
-        helps: [
-          {
-            q: "Apertei o botão ☰ no meio do jogo, mas abriu o menu do navegador Edge em vez da pausa",
-            a: "<p>No Xbox, o botão <strong>☰ (Menu)</strong> é do próprio navegador Edge. Para abrir o menu do jogo (com <strong>Save States</strong>, <strong>Ver controles</strong> e <strong>Voltar ao catálogo</strong>), segure <strong><code>LT</code> + clique para dentro no Analógico Esquerdo (<code>L3</code>)</strong>.</p>"
-          },
-          {
-            q: "O jogo pediu para apertar Start ou colocar ficha e não sei qual botão usar",
-            a: "<p>Veja a figura no topo desta tela: segure <strong><code>RT</code> + Analógico Direito (<code>R3</code>)</strong> para apertar <strong>Start</strong>, ou segure <strong><code>RT</code> + Analógico Esquerdo (<code>L3</code>)</strong> para apertar <strong>Select / Ficha</strong>.</p>"
-          }
+          { src: "videos/play/tutorial-xbox-one-series-navegador.mp4", poster: "videos/play/tutorial-xbox-one-series-navegador.jpg", start: 0, end: 210, title: "Como jogar clássicos pelo navegador no Xbox One / Series" }
         ]
       });
 

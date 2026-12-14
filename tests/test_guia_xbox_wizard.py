@@ -166,8 +166,8 @@ class TestGuiaXboxT7(unittest.TestCase):
     def setUpClass(cls):
         cls.data = rodar("t7")
 
-    def test_classicos_pelo_navegador_pula_pc_usb_e_modo_dev_com_3_passos_claros(self):
-        self.assertEqual(self.data["totalPassos"], 3)
+    def test_classicos_pelo_navegador_pula_pc_usb_e_modo_dev_com_so_o_video(self):
+        self.assertEqual(self.data["totalPassos"], 1)
         self.assertEqual(self.data["passoInicio"], 1)
         self.assertTrue(self.data["pcSkipped"])
 
@@ -181,29 +181,17 @@ class TestGuiaXboxT7(unittest.TestCase):
         self.assertIn("Microsoft Edge", self.data["q2Html"])
 
         p1 = self.data["p1Html"]
-        self.assertIn("Microsoft Edge", p1)
         self.assertIn("play.digitalstoregames.com", p1)
-        self.assertIn("Favoritos", p1)
         self.assertIn("tutorial-xbox-one-series-navegador.mp4", p1)
+        self.assertIn("tutorial-xbox-one-series-navegador.jpg", p1)
+        self.assertIn("btn-finish", p1)
+        self.assertNotIn("micro-list", p1)
         self.assertNotIn("RetroArch", p1)
         self.assertNotIn("roms10gb.zip", p1)
-
-        p2 = self.data["p2Html"]
-        self.assertIn("Usar controles do jogo", p2)
-        self.assertIn("Use game controls", p2)
-        self.assertIn("QR code", p2)
-        self.assertIn("digitalmemberarea.digitalstoregames.com/ativar", p2)
-
-        p3 = self.data["p3Html"]
-        self.assertIn("play-controles-atalhos.jpg", p3)
-        self.assertIn("Save States", p3)
-        self.assertIn("Analógico Esquerdo", p3)
-        self.assertIn("Recentes", p3)
-        self.assertIn("p-play-recentes.jpg", p3)
-        self.assertNotIn("Leave Dev Mode", p3)
-        self.assertIn("Clássicos pelo Navegador", self.data["chipsP3"])
-        self.assertNotIn("PC Windows", self.data["chipsP3"])
-        self.assertIn("Clássicos (Navegador Edge)", self.data["whatsappP3"])
+        self.assertNotIn("Leave Dev Mode", p1)
+        self.assertIn("Clássicos pelo Navegador", self.data["chipsP1"])
+        self.assertNotIn("PC Windows", self.data["chipsP1"])
+        self.assertIn("Clássicos (Navegador Edge)", self.data["whatsappP1"])
 
 
 @unittest.skipIf(NODE is None, "node nao instalado")
@@ -230,14 +218,14 @@ class TestGuiaXboxT8(unittest.TestCase):
         self.assertNotIn("que você criou em", self.data["p4Mob"])
         self.assertIn("não aparece em Games and apps", self.data["p5"])
         self.assertIn("Após o Xbox reiniciar", self.data["p6"])
-        self.assertIn("play.digitalstoregames.com", self.data["p7RetroNavegador"])
-        self.assertIn("Save States", self.data["p3Nav"])
+        self.assertIn("play.digitalstoregames.com", self.data["p1Nav"])
+        self.assertIn("tutorial-xbox-one-series-navegador.mp4", self.data["p1Nav"])
         self.assertIn("Folder Settings", self.data["p7Ps2Usb"])
         self.assertIn("Configurações do Perfil", self.data["p7Ps2Usb"])
         self.assertIn("Baixar Todos os 2 Discos (Fila)", self.data["p8Xenia"])
         self.assertIn("Xbox One", self.data["whatsappNote"])
         self.assertIn("Clássicos (Navegador Edge)", self.data["whatsappNote"])
-        self.assertIn("Passo 3", self.data["whatsappNote"])
+        self.assertIn("Passo 1", self.data["whatsappNote"])
 
 
 @unittest.skipIf(NODE is None, "node nao instalado")
