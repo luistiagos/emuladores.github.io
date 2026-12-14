@@ -118,6 +118,8 @@ function cmd() {
           h.responder({ console: c, jogo: para, pc, usb });
           out.segundoPacote.push({
             combo: `${c}/${de}->${para} pc=${pc} usb=${usb}`,
+            de,
+            para,
             passo: h.S.passo,
             preparado: !!h.S.preparado,
             hash: h.hash(),
@@ -136,7 +138,8 @@ function cmd() {
       const html = fs.readFileSync(path.join(GUIA, pg), "utf8");
       const m = html.match(/location\.replace\("index\.html(#[^"]*)"\)/);
       const hashInicial = m ? m[1] : "";
-      const resp = { console: "one", jogo: "retroarch", pc: "sim", usb: "nao" };
+      const jogoResp = pg.startsWith("4-") ? "xenia" : pg.startsWith("5-") ? "retroarch" : "ps2";
+      const resp = { console: "one", jogo: jogoResp, pc: "sim", usb: "nao" };
 
       const h1 = abrir(hashInicial);
       h1.responder(resp);
@@ -178,8 +181,8 @@ function cmd() {
       out.linksAntigos.push({ label, passo: h.S.passo, jogo: h.S.jogo });
     }
 
-    // 5. Texto do Passo 2 para os 3 pacotes na memoria interna
-    for (const jogo of ["retroarch", "xenia", "ps2"]) {
+    // 5. Texto do Passo 2 (Manage dev storage) para os pacotes de Modo Dev na memoria interna
+    for (const jogo of ["xenia", "ps2"]) {
       const h = abrir(`#console=one&jogo=${jogo}&pc=sim&usb=nao&passo=2`);
       out.passo2Texto[jogo] = h.stageHtml();
     }
@@ -209,7 +212,6 @@ function cmd() {
       ["xenia_fb", "#console=one&jogo=xenia&modo=fallback&pc=sim&usb=nao&passo=5"],
       ["ps2_app_one", "#console=one&jogo=ps2&pc=sim&usb=nao&passo=5"],
       ["ps2_app_series", "#console=series&jogo=ps2&pc=sim&usb=nao&passo=5"],
-      ["retroarch", "#console=one&jogo=retroarch&pc=sim&usb=nao&passo=5"],
     ]) {
       const h = abrir(hstr);
       out[k] = h.stageHtml();
@@ -279,22 +281,49 @@ function cmd() {
   }
 
   if (mode === "t7") {
-    const h = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=8");
-    const steps = h.W.buildSteps();
-    const st = steps[7];
-    console.log(JSON.stringify({ table: st.table, html: h.stageHtml() }));
+    const h = abrir("");
+    h.responder({ console: "series", jogo: "retroarch" });
+    const totalPassos = h.W.buildSteps().length;
+    const passoInicio = h.S.passo;
+    const pcSkipped = h.S.pc === null && h.S.usb === null;
+    const p1Html = h.stageHtml();
+    const hPrev = abrir("#console=series&jogo=retroarch&passo=1");
+    hPrev.els["btn-prev"].click();
+    const voltaPergunta = { passo: hPrev.S.passo, jogo: hPrev.S.jogo, stage: hPrev.stageHtml() };
+
+    const h2 = abrir("#console=series&jogo=retroarch&passo=2");
+    const p2Html = h2.stageHtml();
+    const h3 = abrir("#console=one&jogo=retroarch&passo=3");
+    const p3Html = h3.stageHtml();
+    const q2Html = (() => {
+      const hq = abrir("");
+      hq.responder({ console: "one", pararApos: "console" });
+      return hq.stageHtml();
+    })();
+    console.log(JSON.stringify({
+      totalPassos,
+      passoInicio,
+      pcSkipped,
+      voltaPergunta,
+      q2Html,
+      p1Html,
+      p2Html,
+      p3Html,
+      chipsP3: h3.els["profile-chips"].innerHTML,
+      whatsappP3: h3.els["whatsapp-note"].textContent,
+    }));
     return;
   }
 
   if (mode === "t8") {
     const out = { perguntas: [] };
     const hq = abrir("");
-    for (const [k, v] of [["console", "one"], ["jogo", "retroarch"], ["pc", "nao"]]) {
+    for (const [k, v] of [["console", "one"], ["jogo", "xenia"], ["pc", "nao"]]) {
       out.perguntas.push(hq.els["progress-label"].textContent);
       hq.responder({ [k]: v, pararApos: k });
     }
 
-    const hp1 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=1");
+    const hp1 = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=1");
     out.p1Parte1 = hp1.stageHtml();
     hp1.els["btn-next"].click();
     out.p1Parte2 = hp1.stageHtml();
@@ -302,17 +331,15 @@ function cmd() {
     hp1.els["btn-next"].click();
     out.p1AposNext2 = { passo: hp1.S.passo, parte: hp1.S.parte };
 
-    out.p2Retro = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=2").stageHtml();
-    out.p4Mob = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=4").stageHtml();
-    out.p5 = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=5").stageHtml();
-    out.p6 = abrir("#console=one&jogo=retroarch&pc=sim&usb=nao&passo=6").stageHtml();
-    out.p7RetroUsb = abrir("#console=one&jogo=retroarch&pc=sim&usb=sim&passo=7").stageHtml();
+    out.p2Xenia = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=2").stageHtml();
+    out.p4Mob = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=4").stageHtml();
+    out.p5 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=5").stageHtml();
+    out.p6 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=6").stageHtml();
+    out.p7RetroNavegador = abrir("#console=one&jogo=retroarch&passo=1").stageHtml();
 
-    const hp7i = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=7");
-    out.p7RetroIntP1 = hp7i.stageHtml();
-    hp7i.els["btn-next"].click();
-    out.p7RetroIntP2 = hp7i.stageHtml();
-    out.whatsappNote = hp7i.els["whatsapp-note"].textContent;
+    const hp3Nav = abrir("#console=one&jogo=retroarch&passo=3");
+    out.p3Nav = hp3Nav.stageHtml();
+    out.whatsappNote = hp3Nav.els["whatsapp-note"].textContent;
 
     out.p7Ps2Usb = abrir("#console=one&jogo=ps2&pc=sim&usb=sim&passo=7").stageHtml();
     out.p8Xenia = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=7").stageHtml();
@@ -322,14 +349,14 @@ function cmd() {
   }
 
   if (mode === "t12") {
-    const hp1 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=1");
+    const hp1 = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=1");
     const p1Parte1 = hp1.stageHtml();
     hp1.els["btn-next"].click();
     const p1HashParte2 = hp1.hash();
     const p1Parte2 = hp1.stageHtml();
     const hp1Reload = abrir(p1HashParte2);
 
-    const hp7 = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=7");
+    const hp7 = abrir("#console=one&jogo=xenia&modo=fallback&pc=sim&usb=sim&passo=7");
     const p7Parte1 = hp7.stageHtml();
     hp7.els["btn-next"].click();
     const p7HashParte2 = hp7.hash();
@@ -337,7 +364,7 @@ function cmd() {
     const hp7Reload = abrir(p7HashParte2);
 
     // Passo nao dividido com parte=1 na URL deve normalizar para parte=0
-    const hp2Stale = abrir("#console=one&jogo=retroarch&pc=nao&usb=nao&passo=2&parte=1");
+    const hp2Stale = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=2&parte=1");
 
     console.log(JSON.stringify({
       p1Parte1,
@@ -432,7 +459,7 @@ function cmd() {
     const fallback = abrir("#console=one&jogo=xenia&modo=fallback&pc=nao&usb=nao&passo=5&atualizar=1", {});
 
     const helps = {};
-    for (const [jogo, modo] of [["xenia", "app"], ["xenia", "fallback"], ["ps2", "app"], ["retroarch", "app"]]) {
+    for (const [jogo, modo] of [["xenia", "app"], ["xenia", "fallback"], ["ps2", "app"]]) {
       const h = abrir(`#console=one&jogo=${jogo}&modo=${modo}&pc=nao&usb=nao&passo=5`, {});
       helps[`${jogo}/${modo}`] = h.W.buildSteps()[4].helps[0].a;
     }

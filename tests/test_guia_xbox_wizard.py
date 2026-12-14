@@ -37,9 +37,18 @@ class TestGuiaXboxT1(unittest.TestCase):
         self.assertEqual(len(self.data["segundoPacote"]), 18)
         for item in self.data["segundoPacote"]:
             with self.subTest(combo=item["combo"]):
-                self.assertEqual(item["passo"], 5)
-                self.assertTrue(item["preparado"])
-                self.assertIn("prep=1", item["hash"])
+                if item["de"] == "retroarch":
+                    # Jogos Classicos rodam no navegador sem Modo Dev: ir para Xenia/PS2 precisa ativar o Modo Dev no Passo 1
+                    self.assertEqual(item["passo"], 1)
+                    self.assertFalse(item["preparado"])
+                elif item["para"] == "retroarch":
+                    # Jogos Classicos pelo navegador abrem no Passo 1 (fluxo proprio de 3 passos)
+                    self.assertEqual(item["passo"], 1)
+                    self.assertTrue(item["preparado"])
+                else:
+                    self.assertEqual(item["passo"], 5)
+                    self.assertTrue(item["preparado"])
+                    self.assertIn("prep=1", item["hash"])
 
     def test_passo_2_avisa_perigo_se_console_ja_preparado(self):
         html = self.data["passo2Preparado"]
@@ -52,7 +61,7 @@ class TestGuiaXboxT1(unittest.TestCase):
             "2-device-portal.html": 2,
             "3-emuladores.html": 5,
             "4-xbox360-xenia.html": 7,
-            "5-classicos-retroarch.html": 7,
+            "5-classicos-retroarch.html": 1,
             "6-ps2-xbsx2.html": 7,
         }
         for item in self.data["linksEtapas"]:
@@ -60,9 +69,12 @@ class TestGuiaXboxT1(unittest.TestCase):
             with self.subTest(pagina=pg):
                 self.assertEqual(item["passo"], esperado[pg])
                 self.assertEqual(item["passoAposReload"], esperado[pg])
-                if pg.startswith(("4-", "5-", "6-")):
+                if pg in ("4-xbox360-xenia.html", "6-ps2-xbsx2.html"):
                     self.assertIn("target=7", item["hashInicial"])
                     self.assertIn("Passo 1", item["stageHtml"])
+                elif pg == "5-classicos-retroarch.html":
+                    self.assertEqual(item["hashInicial"], "#jogo=retroarch")
+                    self.assertIn("play.digitalstoregames.com", item["stageHtml"])
 
     def test_links_fallback_sem_passo_abrem_no_passo_5(self):
         for item in self.data["fallbackLinks"]:
@@ -72,12 +84,13 @@ class TestGuiaXboxT1(unittest.TestCase):
 
     def test_links_antigos_e_target_completo_continuam_funcionando(self):
         mapa = {x["label"]: x for x in self.data["linksAntigos"]}
-        self.assertEqual(mapa["passo7"]["passo"], 7)
+        # Link legado de retroarch com passo=7 cai com seguranca no Passo 1 do novo fluxo de navegador (3 passos)
+        self.assertEqual(mapa["passo7"]["passo"], 1)
         self.assertEqual(mapa["passo8"]["passo"], 8)
         self.assertEqual(mapa["target7completo"]["passo"], 7)
 
     def test_passo_2_recomenda_30_gb_na_memoria_interna_para_todos_os_pacotes(self):
-        for jogo in ("retroarch", "xenia", "ps2"):
+        for jogo in ("xenia", "ps2"):
             with self.subTest(jogo=jogo):
                 self.assertIn("30 GB", self.data["passo2Texto"][jogo])
 
@@ -153,22 +166,44 @@ class TestGuiaXboxT7(unittest.TestCase):
     def setUpClass(cls):
         cls.data = rodar("t7")
 
-    def test_tabela_cobre_todas_as_19_pastas_com_3_colunas_e_nomes_da_tv(self):
-        table = self.data["table"]
-        self.assertEqual(len(table["headers"]), 3)
-        self.assertIn("Nome do sistema", table["headers"][1])
-        self.assertEqual(len(table["rows"]), 19)
-        texto_linhas = "\n".join(" | ".join(r) for r in table["rows"])
-        for pasta in ("a26", "a78", "arcade", "gb", "gba", "gbc", "genesis", "gg", "lynx",
-                      "n64", "nes", "ngc", "ngp", "pce", "psx", "sms", "snes", "ws", "wsc"):
-            with self.subTest(pasta=pasta):
-                self.assertIn(pasta, texto_linhas)
-        # Renderizacao HTML das 3 colunas e item de repetir para cada console
-        html = self.data["html"]
-        self.assertIn("Nintendo - Game Boy Advance (mGBA)", html)
-        self.assertIn("SNK - Neo Geo Pocket Color", html)
-        self.assertIn("Repita os itens 1 a 4 para cada console", html)
-        self.assertIn("PCSX ReARMed", html)
+    def test_classicos_pelo_navegador_pula_pc_usb_e_modo_dev_com_3_passos_claros(self):
+        self.assertEqual(self.data["totalPassos"], 3)
+        self.assertEqual(self.data["passoInicio"], 1)
+        self.assertTrue(self.data["pcSkipped"])
+
+        # Voltar no Passo 1 retorna para a Pergunta 2 sem ficar preso em loop
+        self.assertEqual(self.data["voltaPergunta"]["passo"], 0)
+        self.assertIsNone(self.data["voltaPergunta"]["jogo"])
+        self.assertIn("Quais jogos você quer instalar agora", self.data["voltaPergunta"]["stage"])
+
+        # Pergunta 2 descreve que os Classicos rodam direto no navegador sem Modo Dev
+        self.assertIn("Direto no navegador", self.data["q2Html"])
+        self.assertIn("Microsoft Edge", self.data["q2Html"])
+
+        p1 = self.data["p1Html"]
+        self.assertIn("Microsoft Edge", p1)
+        self.assertIn("play.digitalstoregames.com", p1)
+        self.assertIn("Favoritos", p1)
+        self.assertIn("tutorial-xbox-one-series-navegador.mp4", p1)
+        self.assertNotIn("RetroArch", p1)
+        self.assertNotIn("roms10gb.zip", p1)
+
+        p2 = self.data["p2Html"]
+        self.assertIn("Usar controles do jogo", p2)
+        self.assertIn("Use game controls", p2)
+        self.assertIn("QR code", p2)
+        self.assertIn("digitalmemberarea.digitalstoregames.com/ativar", p2)
+
+        p3 = self.data["p3Html"]
+        self.assertIn("play-controles-atalhos.jpg", p3)
+        self.assertIn("Save States", p3)
+        self.assertIn("Analógico Esquerdo", p3)
+        self.assertIn("Recentes", p3)
+        self.assertIn("p-play-recentes.jpg", p3)
+        self.assertNotIn("Leave Dev Mode", p3)
+        self.assertIn("Clássicos pelo Navegador", self.data["chipsP3"])
+        self.assertNotIn("PC Windows", self.data["chipsP3"])
+        self.assertIn("Clássicos (Navegador Edge)", self.data["whatsappP3"])
 
 
 @unittest.skipIf(NODE is None, "node nao instalado")
@@ -190,21 +225,19 @@ class TestGuiaXboxT8(unittest.TestCase):
         self.assertEqual(self.data["p1AposNext2"], {"passo": 2, "parte": 0})
 
     def test_passos_2_a_8_textos_e_rodape_corrigidos(self):
-        self.assertIn("não envie o pacote completo", self.data["p2Retro"])
+        self.assertIn("Manage dev storage", self.data["p2Xenia"])
         self.assertIn("visitar este site", self.data["p4Mob"])
         self.assertNotIn("que você criou em", self.data["p4Mob"])
         self.assertIn("não aparece em Games and apps", self.data["p5"])
         self.assertIn("Após o Xbox reiniciar", self.data["p6"])
-        self.assertIn("ATENÇÃO ANTES DE FORMATAR", self.data["p7RetroUsb"])
-        self.assertIn("XboxMediaUSB", self.data["p7RetroUsb"])
-        self.assertIn("Parte 1 de 2", self.data["p7RetroIntP1"])
-        self.assertIn("Parte 2 de 2", self.data["p7RetroIntP2"])
+        self.assertIn("play.digitalstoregames.com", self.data["p7RetroNavegador"])
+        self.assertIn("Save States", self.data["p3Nav"])
         self.assertIn("Folder Settings", self.data["p7Ps2Usb"])
         self.assertIn("Configurações do Perfil", self.data["p7Ps2Usb"])
         self.assertIn("Baixar Todos os 2 Discos (Fila)", self.data["p8Xenia"])
         self.assertIn("Xbox One", self.data["whatsappNote"])
-        self.assertIn("Clássicos (RetroArch)", self.data["whatsappNote"])
-        self.assertIn("Passo 7", self.data["whatsappNote"])
+        self.assertIn("Clássicos (Navegador Edge)", self.data["whatsappNote"])
+        self.assertIn("Passo 3", self.data["whatsappNote"])
 
 
 @unittest.skipIf(NODE is None, "node nao instalado")
@@ -227,9 +260,9 @@ class TestGuiaXboxT12(unittest.TestCase):
         self.assertIn("Ajuda + suporte", p2)
         self.assertNotIn("pediu cartão de crédito ou cobrou US$ 19 / US$ 99", p2)
 
-    def test_passo_7_classicos_parte_1_mostra_ajuda_da_pasta_retroarch(self):
-        self.assertIn("1e4cf179", self.data["p7Parte1"])
-        self.assertIn("Extract zip file contents", self.data["p7Parte2"])
+    def test_passo_7_xenia_fallback_dividido_preserva_parte(self):
+        self.assertIn("Parte 1 de 2", self.data["p7Parte1"])
+        self.assertIn("Parte 2 de 2", self.data["p7Parte2"])
 
     def test_parte_preservada_no_hash_ao_recarregar_e_limpa_em_passo_simples(self):
         self.assertIn("parte=1", self.data["p1HashParte2"])
@@ -404,7 +437,7 @@ class TestGuiaXboxAtualizarXenia(unittest.TestCase):
                 self.assertNotIn("bloqueia instalar outra versão por cima", texto)
                 self.assertIn("igual ou mais antiga", texto)
         self.assertIn("Veio atualizar pelo aviso do Xenia", helps["xenia/app"])
-        for chave in ("xenia/fallback", "ps2/app", "retroarch/app"):
+        for chave in ("xenia/fallback", "ps2/app"):
             self.assertNotIn("Veio atualizar", helps[chave], chave)
 
 

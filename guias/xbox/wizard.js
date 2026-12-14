@@ -8,7 +8,8 @@
     storeDeveloper: "https://storedeveloper.microsoft.com",
     xeniaUwp: "https://versions.digitalstoregames.com/rgs/xenia-uwp/xenia-uwp.msixbundle",
     xeniaAppx: "https://drive.usercontent.google.com/download?id=1kNAEkFAz_tLA2ORe6FHvylArH_kLF8ql&export=download&confirm=t",
-    retroarchMsix: "https://drive.usercontent.google.com/download?id=1-sS1hw413S_zIE1JCd9TWSV4N6rjX6ry&export=download&confirm=t",
+    playWeb: "https://play.digitalstoregames.com/",
+    playQrAtivar: "https://digitalmemberarea.digitalstoregames.com/ativar",
     xbsx2Series: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-series.msixbundle",
     xbsx2Default: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2.msixbundle",
     xbsx2One: "https://versions.digitalstoregames.com/rgs/xbsx2/xbsx2-one.msixbundle",
@@ -17,7 +18,6 @@
     biosPs2: "https://drive.google.com/drive/folders/1w2UpDUtbJbUsEIOFiry1aadF8rAl6B7F",
     xboxCompanion: "https://versions.digitalstoregames.com/xboxcompanion.exe",
     xboxMediaUsb: "https://drive.google.com/file/d/1YRs0n0KOzTV89c4AGgvx-WmxLbYLoGX8/view?usp=drive_link",
-    roms10gb: "https://huggingface.co/datasets/luisluis123/lemusets/resolve/main/roms10gb.zip",
     acesso: "https://emulators.digitalstoregames.com/acesso/",
     doc360: "https://docs.google.com/document/d/1QKzwoX7ki1Qqc2zbpmZemgjn1LTjZsXJXClL2ZAWXWw",
     planilha360: "https://docs.google.com/spreadsheets/d/1_oZkM9hn-W9Oc-be1dvObBVqjuX_bG2qNcLU24K0BGM/edit?gid=0#gid=0",
@@ -75,7 +75,8 @@
   function saveProfile() {
     try {
       if (typeof window.localStorage === "undefined" || !window.localStorage) return;
-      if (!state.console || !state.jogo || !state.pc) return;
+      if (!state.console || !state.jogo) return;
+      if (state.jogo !== "retroarch" && !state.pc) return;
       window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
         console: state.console,
         jogo: state.jogo,
@@ -127,7 +128,7 @@
     if (pt === 1) state.parte = 1;
     if (!isNaN(t) && t > 0) {
       state.target = t;
-      if (t >= 5) state.preparado = true;
+      if (t >= 5 && state.jogo !== "retroarch") state.preparado = true;
     }
     // Links antigos de fallback (#jogo=xenia&modo=fallback) sem passo/target:
     // vai direto para a instalacao do emulador (Passo 5) sem passar pela reserva de espaco.
@@ -146,6 +147,11 @@
         if (!state.usb && saved.usb) state.usb = saved.usb;
         if (state.pc === "nao") state.usb = "nao";
       }
+    }
+    // Jogos Classicos agora rodam direto no navegador (nao usam Modo Dev nem target antigo >= 5)
+    if (state.jogo === "retroarch") {
+      state.preparado = false;
+      state.target = 0;
     }
   }
 
@@ -200,7 +206,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261207-232920";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261214-180522";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -384,6 +390,173 @@
     var steps = [];
 
     // -----------------------------------------------------------------------
+    // RAMO JOGOS CLASSICOS NO NAVEGADOR (sem Modo Dev, sem PC, sem pendrive)
+    // -----------------------------------------------------------------------
+    if (jogo === "retroarch") {
+      steps.push({
+        badge: "Sem Modo Dev · Sem instalar nada",
+        title: "Abra o navegador Microsoft Edge no Xbox e acesse o sistema",
+        sub: "Agora os jogos clássicos rodam direto no navegador do Xbox (<strong>play.digitalstoregames.com</strong>) — não precisa de Modo Desenvolvedor, não precisa de computador e não precisa de pendrive!",
+        actions: [
+          { label: "Abrir play.digitalstoregames.com (ou confira o endereço para digitar na TV)", href: URLS.playWeb, style: "btn-blue" }
+        ],
+        items: [
+          {
+            where: "xbox",
+            text: "Aperte o botão luminoso do <strong>Xbox</strong> no controle, clique em <strong>Meus jogos e apps</strong> (<em>My games &amp; apps</em>) &rarr; depois clique em <strong>Ver tudo</strong> (<em>See all</em>).",
+            print: {
+              file: "p-play-mygames.jpg",
+              alt: "Menu do Xbox destacando Meus jogos e apps",
+              caption: "Aperte o botão Xbox no controle e abra <strong>Meus jogos e apps</strong> (depois clique em <strong>Ver tudo</strong>)."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Na coluna da esquerda, entre em <strong>Apps</strong> e abra o navegador <strong>Microsoft Edge</strong> (o ícone azul e verde de onda).",
+            print: {
+              file: "p-play-edge-apps.jpg",
+              alt: "Aba Apps no Xbox mostrando o ícone do Microsoft Edge",
+              caption: "Na coluna da esquerda vá em <strong>Apps</strong> e abra o <strong>Microsoft Edge</strong>."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Clique na barra de endereços lá em cima, digite exatamente <code>play.digitalstoregames.com</code> e aperte confirmar no teclado.<br>💡 <strong>Dica de ouro:</strong> assim que abrir, clique na <strong>estrela (★)</strong> no canto direito da barra para salvar nos <strong>Favoritos</strong> e entrar com 1 clique da próxima vez!",
+            note: "Digite tudo junto, sem espaços e sem acentos: <code>play.digitalstoregames.com</code>.",
+            print: {
+              file: "p-play-edge-url-favoritos.jpg",
+              alt: "Barra de endereços do Microsoft Edge com play.digitalstoregames.com e ícone de Favoritos destacado",
+              caption: "Digite <code>play.digitalstoregames.com</code> lá no topo e salve na <strong>estrela (★)</strong>."
+            }
+          }
+        ],
+        videos: [
+          { src: "videos/play/tutorial-xbox-one-series-navegador.mp4", poster: "videos/play/tutorial-xbox-one-series-navegador.jpg", start: 0, end: 210, title: "Passo a passo completo no Xbox One / Series pelo navegador" }
+        ],
+        checkpoint: "A página <strong>play.digitalstoregames.com</strong> abriu no Microsoft Edge do seu Xbox!",
+        helps: [
+          {
+            q: "Não achei o Microsoft Edge dentro de Apps",
+            a: "<p>O Microsoft Edge já vem de fábrica no Xbox One e Xbox Series. Se ele não aparecer em <em>Apps</em>, aperte o botão Xbox &rarr; clique na <strong>Lupa (Pesquisar)</strong> &rarr; digite <strong>Edge</strong> e abra (ou baixe grátis na Microsoft Store).</p>"
+          },
+          {
+            q: "Digitei o endereço mas abriu uma pesquisa do Bing em vez do site",
+            a: "<p>Você digitou na barra de busca do meio da tela em vez da <strong>barra de endereços lá no topo</strong>. Clique bem no alto (onde mostra <code>https://...</code>), apague tudo e digite <code>https://play.digitalstoregames.com/</code> completo.</p>"
+          }
+        ]
+      });
+
+      steps.push({
+        badge: "Controle do Xbox + Conta",
+        title: "Ative os controles do jogo no navegador e entre na conta",
+        sub: "Dois ajustes rapidinhos que você faz na primeira vez — depois o site já entra lembrando seus jogos e controles:",
+        items: [
+          {
+            where: "xbox",
+            text: "<strong>PASSO OBRIGATÓRIO — Troque o modo do controle:</strong> se o analógico estiver mexendo uma setinha de mouse pela tela, aperte o botão <strong>Menu (☰ — 3 risquinhos)</strong> no controle do Xbox e clique na primeira opção: <strong>Usar controles do jogo</strong> (<em>Use game controls</em>).",
+            note: "💡 Se quiser voltar a mexer na barra de endereços ou favoritos do Edge depois, aperte <strong>Menu (☰)</strong> &rarr; <em>Usar controles de navegação</em>. Para jogar, volte sempre para <strong>Usar controles do jogo</strong>!",
+            print: {
+              file: "p-play-edge-controles.jpg",
+              alt: "Menu do Microsoft Edge no Xbox destacando Use game controls",
+              caption: "Aperte <strong>Menu (☰)</strong> no controle e clique em <strong>Usar controles do jogo</strong> (<em>Use game controls</em>)."
+            }
+          },
+          {
+            where: "xbox",
+            text: "Na tela <strong>Entre com sua conta</strong>, use o mesmo login da Área de Membros de uma destas duas formas:<br>• <strong>Pelo controle:</strong> preencha seu <strong>E-mail</strong> e <strong>Senha</strong> e clique em <strong>Entrar</strong>.<br>• <strong>Mais rápido pelo celular (QR code):</strong> clique em <strong>Entrar com o celular (QR code)</strong>, aponte a câmera do celular para o código na TV (ou acesse <code>digitalmemberarea.digitalstoregames.com/ativar</code>) e toque em <strong>Ativar</strong>.",
+            actions: [
+              { label: "Abrir página de ativação por código (no celular)", href: URLS.playQrAtivar, style: "btn-blue" }
+            ],
+            prints: [
+              {
+                file: "p-play-login-email.jpg",
+                alt: "Tela Entre com sua conta mostrando campos de E-mail e Senha e botão QR code",
+                caption: "Você pode digitar E-mail e Senha direto ou clicar em <strong>Entrar com o celular (QR code)</strong>."
+              },
+              {
+                file: "p-play-login-qr.jpg",
+                alt: "Tela de ativação por QR code ou código curto no celular",
+                caption: "Pelo celular: aponte a câmera para o QR code (ou entre em <code>digitalmemberarea.digitalstoregames.com/ativar</code>) e confirme em <strong>Ativar</strong>."
+              }
+            ]
+          }
+        ],
+        checkpoint: "Você entrou na conta e já vê os cards coloridos de todos os consoles (Nintendo, Super Nintendo, Mega Drive, PS1, N64...)!",
+        helps: [
+          {
+            q: "Abri o jogo, mas o analógico só mexe uma bolinha/setinha e o personagem não anda",
+            a: "<p>O navegador ainda está no modo mouse! Aperte o botão <strong>Menu (☰ — 3 risquinhos)</strong> no controle do Xbox e clique em <strong>Usar controles do jogo</strong> (<em>Use game controls</em>). Na mesma hora o controle passa a comandar o jogo normalmente.</p>"
+          },
+          {
+            q: "Apontei a câmera do celular para o QR code e não abriu a tela de ativação",
+            a: "<p>Sem problema! Abra o navegador do celular e entre manualmente em <code>https://digitalmemberarea.digitalstoregames.com/ativar</code>, faça login com seu e-mail e senha da loja e digite o código exibido na TV.</p>"
+          }
+        ]
+      });
+
+      steps.push({
+        badge: "Jogar, Salvar e Recentes",
+        title: "Escolha o console, salve sua fase na hora e use a aba Recentes",
+        sub: "Veja como escolher qualquer jogo, salvar a qualquer segundo com os Save States e abrir seus últimos jogos em 1 clique:",
+        visual: {
+          file: "play-controles-atalhos.jpg",
+          alt: "Diagrama do controle do Xbox: LT + L3 abre pausa e Save States; RT + R3 faz Start; RT + L3 faz Select",
+          caption: "Guarde esta cola! No navegador do Xbox: <strong>LT + Analógico Esquerdo (L3)</strong> abre o Menu de Pausa e <strong>Save States</strong>."
+        },
+        items: [
+          {
+            where: "xbox",
+            text: "<strong>1) Escolher console e jogo:</strong> navegue pelos cards na tela inicial, aperte <strong>A</strong> no console que você quer jogar (ex.: <em>Super Nintendo</em>, <em>Mega Drive</em>, <em>Nintendo 64</em>, <em>PlayStation 1</em>...) e aperte <strong>A</strong> na capa do jogo (ou use a <strong>lupa 🔍</strong> no topo para pesquisar pelo nome).",
+            print: {
+              file: "p-play-sistemas.jpg",
+              alt: "Tela inicial com lista de consoles e botão de busca no topo",
+              caption: "Escolha o console desejado ou use a lupa 🔍 lá no topo para pesquisar qualquer jogo."
+            }
+          },
+          {
+            where: "xbox",
+            text: "<strong>2) Como Pausar e Salvar sua fase (Save States):</strong> a qualquer momento jogando, <strong>segure o botão <code>LT</code> + clique para dentro o Analógico Esquerdo (<code>L3</code>)</strong> para abrir o menu de pausa.<br>Clique em <strong>Save States</strong> &rarr; escolha um slot &rarr; clique em <strong>Salvar</strong>. Quando quiser voltar daquele mesmo lugar depois, abra o mesmo menu e clique em <strong>Carregar</strong>!",
+            note: "💡 <strong>Atalhos de Start e Select nos jogos:</strong><br>• <strong>Start</strong> (começar/pausar o jogo): segure <code>RT</code> + clique no Analógico Direito (<code>R3</code>).<br>• <strong>Select</strong> (opções / colocar ficha no fliperama): segure <code>RT</code> + clique no Analógico Esquerdo (<code>L3</code>).",
+            prints: [
+              {
+                file: "p-play-pause-savestates.jpg",
+                alt: "Menu de pausa do jogo mostrando Voltar ao catálogo, Ver controles, Configurações e Save States",
+                caption: "Segurando <strong>LT + Analógico Esquerdo</strong> abre este menu — clique em <strong>Save States</strong> para salvar ou carregar."
+              },
+              {
+                file: "p-play-savestate-slot.jpg",
+                alt: "Slot de Save State com imagem da fase salva e botões Carregar, Salvar e Excluir",
+                caption: "Clique em <strong>Salvar</strong> para gravar a fase (com foto da tela!) ou <strong>Carregar</strong> para continuar exatamente de onde parou."
+              }
+            ]
+          },
+          {
+            where: "xbox",
+            text: "<strong>3) Voltar para seus jogos rápido na aba Recentes:</strong> quando quiser trocar de jogo, abra a pausa (<code>LT + L3</code>) e clique em <strong>Voltar ao catálogo</strong>. Embaixo da tela há a aba <strong>Recentes</strong> com todos os jogos que você já abriu — basta 1 clique para continuar jogando!",
+            print: {
+              file: "p-play-recentes.jpg",
+              alt: "Aba Recentes mostrando último jogo aberto e em cache",
+              caption: "Na aba <strong>Recentes</strong> embaixo da tela ficam todos os jogos que você já jogou, prontos em 1 clique."
+            }
+          }
+        ],
+        checkpoint: "Tudo pronto! Você já sabe entrar pelo Edge, ativar o controle, salvar e carregar a fase e reabrir seus favoritos na aba Recentes.",
+        helps: [
+          {
+            q: "Apertei o botão ☰ no meio do jogo, mas abriu o menu do navegador Edge em vez da pausa",
+            a: "<p>No Xbox, o botão <strong>☰ (Menu)</strong> é do próprio navegador Edge. Para abrir o menu do jogo (com <strong>Save States</strong>, <strong>Ver controles</strong> e <strong>Voltar ao catálogo</strong>), segure <strong><code>LT</code> + clique para dentro no Analógico Esquerdo (<code>L3</code>)</strong>.</p>"
+          },
+          {
+            q: "O jogo pediu para apertar Start ou colocar ficha e não sei qual botão usar",
+            a: "<p>Veja a figura no topo desta tela: segure <strong><code>RT</code> + Analógico Direito (<code>R3</code>)</strong> para apertar <strong>Start</strong>, ou segure <strong><code>RT</code> + Analógico Esquerdo (<code>L3</code>)</strong> para apertar <strong>Select / Ficha</strong>.</p>"
+          }
+        ]
+      });
+
+      return steps;
+    }
+
+    // -----------------------------------------------------------------------
     // PASSO 1 — Ativar o Modo Desenvolvedor
     // -----------------------------------------------------------------------
     steps.push({
@@ -545,11 +718,9 @@
     // -----------------------------------------------------------------------
     var storageAmount = isUsb
       ? "<strong>5 GB a 10 GB</strong> (como os jogos vão ficar no pendrive/HD externo, isso já cabe todos os emuladores — se pretender salvar outro pacote na memória interna depois, reserve <strong>30 GB ou mais</strong> já agora)."
-      : (jogo === "retroarch"
-        ? "pelo menos <strong>30 GB</strong> (o pacote de clássicos exige no mínimo <strong>18 GB</strong> para extrair na memória interna, e reservar <strong>30 GB ou mais</strong> já deixa espaço se você quiser instalar Xbox 360 ou PS2 depois sem mexer aqui de novo!)."
-        : (jogo === "xenia"
-          ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio Xenia sem perder seus saves!)."
-          : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio XBSX2 sem perder seus saves no Memory Card!)."));
+      : (jogo === "xenia"
+        ? "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de Xbox 360 ocupa cerca de 5 GB a 8 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio Xenia sem perder seus saves!)."
+        : "pelo menos <strong>30 GB</strong> (ou o quanto couber livre no console — cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB, reservar <strong>30 GB ou mais</strong> já deixa espaço para outros pacotes e você pode excluir jogos dentro do próprio XBSX2 sem perder seus saves no Memory Card!).");
 
     var storageHelps = [
       {
@@ -560,10 +731,8 @@
         q: "A barra do Manage dev storage ficou travada em 5 GB (ou não deixa aumentar)",
         a: isUsb
           ? "<p><strong>Sem problema!</strong> Como você vai colocar os jogos no <strong>pendrive ou HD externo</strong>, <strong>5 GB já bastam perfeitamente</strong> para instalar os emuladores — pode salvar com 5 GB mesmo e seguir para o próximo passo.</p>"
-          : ((jogo === "xenia" || jogo === "ps2")
-            ? "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (" + (jogo === "xenia" ? "cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB" : "cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB") + "). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o " + (jogo === "xenia" ? "Xenia" : "XBSX2") + ").<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam!" +
-              (isPc ? "</p>" + renderActions([{ label: "Mudar para caminho com Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 2 } }]) : "</p>")
-            : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal. Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar os emuladores).<br>2) <strong>Ou seguir com menos de 18 GB (ex.: 5 GB ou 12 GB):</strong> nesse caso, <strong>não envie o pacote completo <code>roms10gb.zip</code> para a memória interna</strong> no Passo 7 (ele exige pelo menos 18 GB para extrair e dará erro <code>0x80070070</code>) — use um <strong>pendrive/HD externo</strong> ou baixe <strong>jogos individuais menores</strong> pelo portal da loja (<code>emulators.digitalstoregames.com/acesso</code>).</p>")
+          : "<p>O Xbox só libera na barra o <strong>espaço livre real</strong> do HD interno do seu Xbox normal (" + (jogo === "xenia" ? "cada jogo de Xbox 360 ocupa em média 5 GB a 8 GB" : "cada jogo de PlayStation 2 ocupa em média 1 GB a 4 GB") + "). Você tem duas opções:<br>1) <strong>Liberar espaço no Xbox normal (recomendado):</strong> clique em <em>Leave Dev Mode</em> (escolha <strong>DESABILITAR E MANTER ARMAZENAMENTO</strong>), apague 1 ou 2 jogos grandes no Xbox normal, volte ao Modo Dev e aumente a barra para 30 GB ou mais (faça isso <strong>antes</strong> de instalar o " + (jogo === "xenia" ? "Xenia" : "XBSX2") + ").<br>2) <strong>Ou usar um pendrive / HD externo (32 GB+):</strong> aí <strong>5 GB</strong> na memória interna bastam!" +
+            (isPc ? "</p>" + renderActions([{ label: "Mudar para caminho com Pendrive / HD externo", style: "btn-blue", switchBranch: { usb: "sim", passo: 2 } }]) : "</p>")
       }
     ];
 
@@ -792,12 +961,6 @@
           { label: "Baixar Xenia Clássico (Xbox360.appx) — modo alternativo", href: URLS.xeniaAppx }
         ];
       }
-    } else if (jogo === "retroarch") {
-      emuName = "RetroArch (Jogos Clássicos)";
-      emuFileDesc = "Clique no botão verde acima para baixar direto o arquivo <code>Retroarch.msixbundle</code> (~465 MB) no seu " + deviceLabel + ".";
-      emuActions = [
-        { label: "Baixar RetroArch (Retroarch.msixbundle) — download direto", href: URLS.retroarchMsix }
-      ];
     } else if (!isPs2Fallback) {
       if (isOne) {
         emuName = "Novo XBSX2 (PlayStation 2 com Catálogo + BIOS — Xbox One)";
@@ -1476,328 +1639,6 @@
           helps: xeniaFallbackNoUsbHelps
         });
       }
-    } else if (jogo === "retroarch") {
-      if (isUsb) {
-        // RAMO: RETROARCH + PENDRIVE/HD
-        steps.push({
-          badge: "Jogos Clássicos · Pendrive / HD",
-          title: "Prepare o pendrive/HD e extraia o pacote de 10 GB nele",
-          sub: "Pelo pendrive/HD é muito mais rápido e você nunca enfrenta limite de upload do navegador. Primeiro garanta que o pendrive está em NTFS com permissão liberada para o Xbox:",
-          actions: [
-            { label: "Baixar Pacote Completo de ROMs (10 GB) — link direto", href: URLS.roms10gb },
-            { label: "Baixar XboxMediaUSB v2.2 (libera permissões do pendrive/HD para o Xbox)", href: URLS.xboxMediaUsb, style: "btn-blue" }
-          ],
-          items: [
-            {
-              where: "pc",
-              dangerFirst: true,
-              danger: "<strong>⚠️ ATENÇÃO ANTES DE FORMATAR — APAGA TUDO:</strong> formatar <strong>apaga todos os arquivos</strong> do pendrive/HD! Faça cópia do que precisar antes e <strong>confira a letra e o tamanho do drive</strong> no Windows.<br>💡 <strong>Seu pendrive/HD já está em NTFS (e já tem jogos)?</strong> <strong>NÃO precisa formatar!</strong> Apenas aplique a permissão com o <strong>XboxMediaUSB v2.2</strong> abaixo.",
-              text: "<strong>Prepare o pendrive/HD (16 GB ou mais recomendado) em NTFS e libere as permissões:</strong><br>1) No Windows, abra <strong>Este Computador</strong> &rarr; botão direito no pendrive &rarr; <strong>Propriedades</strong>. Se já disser <strong>NTFS</strong>, pule para o passo 2; se disser <em>FAT32</em> ou <em>exFAT</em>, clique com o botão direito &rarr; <strong>Formatar...</strong> &rarr; escolha <strong>NTFS</strong> &rarr; marque <strong>Formatação rápida</strong> &rarr; <strong>Iniciar</strong>.<br>2) Abra o <strong>XboxMediaUSB v2.2</strong> (botão azul acima), selecione a letra do pendrive na direita e clique em <strong>Add permissions to drive</strong>.",
-              print: {
-                file: "p7-retroarch-xboxmediausb.jpg",
-                alt: "Tela do programa XboxMediaUSB aplicando permissões no USB",
-                caption: "No XboxMediaUSB, escolha a letra do seu pendrive na direita e clique em <strong>Add permissions to drive</strong>."
-              }
-            },
-            {
-              where: "pc",
-              text: "Clique no botão verde acima para baixar direto o arquivo <code>roms10gb.zip</code> (7,4 GB — já vem com Atari, NES, SNES, Mega Drive, Game Boy, Arcade, N64, PS1 e outros clássicos prontos)."
-            },
-            {
-              where: "pc",
-              text: "No computador, clique com o botão direito no <code>roms10gb.zip</code> &rarr; <strong>Extrair tudo</strong> e extraia direto para o seu pendrive ou HD externo (o pacote já cria sozinho a pasta <code>roms</code> com todas as pastas dos consoles dentro: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...). Depois <strong>ejete o pendrive com segurança</strong> do PC."
-            },
-            {
-              where: "usb",
-              text: "Plugue o pendrive/HD na porta USB do Xbox (já no Modo Dev). Se o videogame perguntar como usar, escolha <strong>Usar para Mídia</strong> (<em>Media</em>).",
-              danger: "<strong>⚠️ NUNCA clique em Formatar</strong> — formatar apaga todos os jogos do seu pendrive/HD!",
-              print: {
-                file: "p7-retroarch-plugar-usb.jpg",
-                alt: "Plugando o pendrive/HD na porta USB do Xbox",
-                caption: "Plugue o pendrive/HD na porta USB do Xbox e escolha sempre <strong>Mídia</strong> se perguntar."
-              }
-            }
-          ],
-          visual: {
-            file: "usb-midia-nao-formatar.svg",
-            alt: "Escolha Usar para Mídia e nunca Formatar",
-            caption: "Sempre escolha Usar para Mídia ao plugar o pendrive/HD no Xbox."
-          },
-          videos: [
-            { src: "videos/SPRt7lwKtkY/08-preparar-pendrive-hd-midia.mp4", start: 1995, end: 2195, title: "Preparar o pendrive/HD e escolher Mídia no Xbox" }
-          ],
-          checkpoint: "O pendrive/HD está em <strong>NTFS</strong> com permissão liberada, a pasta <code>roms</code> extraída está nele e o USB está plugado no Xbox como <strong>Mídia</strong>.",
-          helps: [
-            {
-              q: "O RetroArch não enxergou meu pendrive/HD no Xbox",
-              a: "<p>Confirme que o pendrive está em <strong>NTFS</strong> e repita a permissão no <strong>XboxMediaUSB v2.2</strong> (selecione seu pendrive na direita e clique em <em>Add permissions to drive</em>) ou use o <strong>Xbox 360 Companion</strong> (card azul <em>Xbox One / Series</em>, desmarcando <em>Formatar e preparar do zero (NTFS)</em> para não apagar seus jogos).</p>"
-            }
-          ]
-        });
-      } else {
-        // RAMO: RETROARCH + MEMORIA INTERNA (PC ou Celular)
-        steps.push({
-          badge: "Jogos Clássicos · Memória Interna",
-          title: "Baixe o pacote de 10 GB e envie direto para o Xbox (sem extrair!)",
-          sub: "Você NÃO precisa extrair nada no seu " + deviceLabel + " nem instalar ZArchiver ou WinRAR! Basta enviar o arquivo .zip fechado pelo navegador e apertar OK — o próprio Xbox extrai todos os jogos sozinho.",
-          splitAt: 2,
-          partTitles: ["Parte 1 de 2 · Baixar pacote e abrir pasta LocalState", "Parte 2 de 2 · Enviar .zip e apertar OK"],
-          actions: [
-            { label: "Baixar Pacote Completo de Jogos Clássicos (10 GB) — link direto", href: URLS.roms10gb }
-          ],
-          visual: {
-            file: "retroarch-zip-nao-extrair.svg",
-            alt: "Não extraia roms10gb.zip no celular nem no PC — envie o arquivo fechado que o próprio Xbox extrai sozinho",
-            caption: "Regra de ouro: NÃO extraia o arquivo antes! O navegador do Xbox só envia arquivos (não aceita pastas) e o próprio Xbox extrai arquivos .zip automaticamente."
-          },
-          items: [
-            {
-              where: deviceWhere,
-              text: (isPc ? "Clique" : "Toque") + " no botão verde acima para baixar direto o pacote <strong><code>roms10gb.zip</code></strong> (7,4 GB — já vem com Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, Nintendo 64, PlayStation 1 e outros clássicos prontos).",
-              danger: "<strong>⚠️ NÃO tente abrir nem extrair o <code>roms10gb.zip</code> no seu " + deviceLabel + "!</strong> Deixe ele paradinho na pasta <strong>Downloads</strong> fechado em <code>.zip</code> mesmo — você <strong>não</strong> precisa de ZArchiver, WinRAR nem de nenhum app de extração. Quem extrai tudo sozinho é o próprio Xbox na Parte 2!",
-              note: "💡 Reservou menos de <strong>18 GB</strong> no Passo 2 (ex.: 5 GB ou 12 GB)? Pule o pacote de 10 GB e use <strong>jogos individuais menores</strong> pelo portal da loja na Parte 2 (ou um pendrive/HD)."
-            },
-            {
-              where: deviceWhere,
-              text: "Abra a aba da página do Xbox (<strong>Xbox Device Portal</strong>) &rarr; no menu da esquerda " + (isPc ? "clique" : "toque") + " em <strong>File explorer</strong> &rarr; entre em <strong>LocalAppData</strong> &rarr; pasta do <strong>RetroArch</strong> (começa com <code>1e4cf179...</code>) &rarr; " + (isPc ? "clique" : "toque") + " em <strong><code>LocalState</code></strong> para entrar dentro dela.",
-              note: "💡 <strong>Não precisa criar a pasta <code>roms</code> à mão!</strong> O próprio arquivo <code>roms10gb.zip</code> já cria a pasta <code>roms</code> automaticamente dentro de <code>LocalState</code> quando o Xbox extrair. <em>(Se a pasta do RetroArch ainda não aparecer em LocalAppData, abra o RetroArch 1 vez na TV, feche e atualize a página.)</em>",
-              print: isPc
-                ? {
-                    file: "p7-retroarch-localstate-pc.jpg",
-                    alt: "Device Portal File explorer dentro de LocalAppData, pasta do RetroArch e LocalState no PC",
-                    caption: "Siga os círculos verdes: <strong>①</strong> clique em <strong>File explorer</strong> → <strong>②</strong> entre até o caminho no topo terminar em <strong><code>\\ LocalState \\</code></strong>."
-                  }
-                : {
-                    file: "p7-retroarch-localstate-mobile.jpg",
-                    alt: "Device Portal File explorer no celular mostrando caminho terminando em LocalState",
-                    caption: "No celular: entre em <strong>File explorer → LocalAppData → RetroArch (1e4cf179...) → LocalState</strong>. Só avance quando o topo terminar em <strong><code>\\ LocalState \\</code></strong>!"
-                  }
-            },
-            {
-              where: deviceWhere,
-              text: "Já dentro de <strong><code>LocalState</code></strong>, " + (isPc ? "clique" : "toque") + " em <strong>Escolher arquivo</strong> (<em>Choose File</em>), selecione o arquivo <strong><code>roms10gb.zip</code></strong> fechado (fica na pasta <strong>Downloads</strong>) e depois " + (isPc ? "clique" : "toque") + " no botão verde <strong>Upload</strong>.",
-              print: isPc
-                ? {
-                    file: "p7-retroarch-upload-zip-pc.jpg",
-                    alt: "Botão Escolher arquivo com roms10gb.zip selecionado e botão verde Upload no Device Portal",
-                    caption: "<strong>①</strong> Clique em <strong>Escolher arquivo</strong> e escolha <code>roms10gb.zip</code> (fechado, sem extrair) → <strong>②</strong> clique no botão verde <strong>Upload</strong>."
-                  }
-                : {
-                    file: "p7-retroarch-upload-zip-mobile.jpg",
-                    alt: "Tela do celular tocando em Escolher arquivo para pegar roms10gb.zip e depois no botão verde Upload",
-                    caption: "No celular: <strong>①</strong> toque em <strong>Escolher arquivo</strong> (<em>Choose File</em>) e selecione <code>roms10gb.zip</code> → <strong>②</strong> toque no botão verde <strong>Upload</strong>."
-                  }
-            },
-            {
-              where: deviceWhere,
-              text: "<strong>A TELA MAIS IMPORTANTE:</strong> assim que " + (isPc ? "clicar" : "tocar") + " em <strong>Upload</strong>, vai aparecer uma janelinha perguntando em inglês: <strong><code>Extract zip file contents to this directory?</code></strong> (que significa: <em>\"Deseja extrair os jogos desse arquivo zip nesta pasta?\"</em>). <strong>" + (isPc ? "Clique" : "Toque") + " em OK!</strong>",
-              danger: "<strong>⚠️ Aperte SEMPRE em OK — NUNCA em Cancelar!</strong> Não tenha medo: esse aviso <strong>NÃO apaga nada</strong> do seu Xbox — é ele que faz o console extrair sozinho a pasta <code>roms</code> com todos os consoles prontos!",
-              print: isPc
-                ? {
-                    file: "p7-retroarch-extract-ok-pc.jpg",
-                    alt: "Janela Extract zip file contents to this directory no computador destacando o botão OK em verde",
-                    caption: "Apareceu <strong>Extract zip file contents to this directory?</strong> → clique no botão <strong>OK</strong> (nunca em Cancelar)!"
-                  }
-                : {
-                    file: "p7-retroarch-extract-ok-mobile.jpg",
-                    alt: "Janela Extract zip file contents to this directory no celular destacando o botão OK em verde",
-                    caption: "No celular: apareceu <strong>Extract zip file contents to this directory?</strong> → toque sempre em <strong>OK</strong>!"
-                  }
-            },
-            {
-              where: deviceWhere,
-              text: "Agora <strong>aguarde com paciência</strong>: vai aparecer uma <strong>bolinha girando</strong> enquanto o arquivo de 7,4 GB sobe pelo Wi-Fi e é extraído no Xbox. <strong>Não existe barra de porcentagem</strong> — é 100% normal e leva em média <strong>5 a 20 minutos</strong> dependendo do Wi-Fi. Quando terminar, aparece o <strong>visto verde ✅ (<code>roms10gb.zip uploaded.</code>)</strong> e a pasta <strong><code>roms</code></strong> surge automaticamente na lista lá embaixo!",
-              note: isPc
-                ? "⏳ <strong>Não feche esta aba do navegador</strong> nem desligue o computador até aparecer o visto verde ✅!"
-                : "⏳ <strong>MUITO IMPORTANTE NO CELULAR:</strong> não feche esta aba, não saia para outro aplicativo e <strong>toque na tela de vez em quando</strong> para o celular não apagar a tela e cancelar o envio!",
-              print: isPc
-                ? {
-                    file: "p7-retroarch-upload-concluido-pc.jpg",
-                    alt: "Visto verde roms10gb.zip uploaded e pastas extraídas automaticamente dentro do File explorer no PC",
-                    caption: "<strong>①</strong> Visto verde ✅ confirma que terminou → <strong>②</strong> a pasta <strong>roms</strong> aparece pronta na lista abaixo!"
-                  }
-                : {
-                    file: "p7-retroarch-upload-concluido-mobile.jpg",
-                    alt: "Comparação no celular mostrando a bolinha girando durante o envio à esquerda e o visto verde com a pasta roms criada sozinha à direita",
-                    caption: "<strong>Esquerda:</strong> bolinha girando (aguarde com a tela acesa). <strong>Direita:</strong> visto verde ✅ + pasta <strong>roms</strong> pronta!"
-                  }
-            }
-          ],
-          videos: isPc
-            ? [
-                { src: "videos/SPRt7lwKtkY/06-subir-jogos-memoria-interna.mp4", start: 1061, end: 1089, title: "Encontrando a pasta LocalState do RetroArch no File Explorer" },
-                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Enviando o arquivo .zip e clicando em OK para o Xbox extrair sozinho" }
-              ]
-            : [
-                { src: "videos/gQoqeR43lmE/02-navegar-localstate-celular.mp4", start: 126, end: 174, title: "Navegando até LocalState no File Explorer pelo celular" },
-                { src: "videos/SPRt7lwKtkY/10-enviar-zip-extrair-automatico.mp4", start: 1305, end: 1368, title: "Veja o aviso 'Extract zip file contents?' → OK (igual no celular!)" }
-              ],
-          dangerBox: isPc
-            ? {
-                title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
-                body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro pode ocorrer por falta de espaço reservado no Modo Dev (o pacote precisa de pelo menos 18 GB livres) ou por limite temporário do navegador para arquivos muito grandes.<br><br>" +
-                      "<strong>Siga exatamente esta ordem:</strong><br>" +
-                      "1) <strong>1ª opção (recomendada):</strong> extraia o <code>roms10gb.zip</code> em um <strong>pendrive ou HD externo</strong> (não copie o <code>.zip</code> fechado — extraia para criar a pasta <code>roms</code>).<br>" +
-                      "2) <strong>2ª opção (sem pendrive/HD):</strong> baixe <strong>jogos individuais menores</strong> pelo nosso <strong>portal de jogos</strong> e envie um por vez.",
-                actions: [
-                  { label: "1ª Alternativa (mais fácil): Mudar para caminho Pendrive / HD", style: "btn-blue", switchBranch: { usb: "sim", passo: 7 } },
-                  { label: "2ª Alternativa (sem pendrive): Baixar jogos individuais no portal", style: "btn-secondary", href: URLS.acesso }
-                ]
-              }
-            : {
-                title: "Deu erro 'Espaço insuficiente no disco (0x80070070)' ou 'File move failed'?",
-                body: "<strong>NÃO mexa no Manage dev storage</strong> (isso apaga o RetroArch!) e <strong>NÃO reinstale o RetroArch</strong>. Esse erro pode ocorrer por falta de espaço reservado no Modo Dev (o pacote precisa de pelo menos 18 GB livres) ou por limite do navegador do celular para arquivos de 7,4 GB.<br><br>" +
-                      "<strong>Alternativa pelo celular (sem PC nem pendrive):</strong> baixe <strong>jogos individuais menores</strong> pelo nosso <strong>portal de jogos</strong> e envie um por vez em <code>LocalState/roms</code> (arquivos pequenos sobem em segundos!).<br>" +
-                      "<em>(Se depois conseguir acesso a um computador + pendrive/HD, toque em <strong>Recomeçar</strong> no topo e escolha 'Sim, tenho PC Windows' para extrair o pacote no pendrive.)</em>",
-                actions: [
-                  { label: "Alternativa pelo celular: Baixar jogos individuais menores no portal", style: "btn-blue", href: URLS.acesso }
-                ]
-              },
-          checkpoint: "Apareceu o <strong>visto verde ✅ (<code>roms10gb.zip uploaded.</code>)</strong> e a pasta <strong><code>roms</code></strong> surgiu dentro de <code>LocalState</code> (com as pastas dos consoles dentro).",
-          helps: [
-            {
-              q: "Apareceu uma janela em inglês 'Extract zip file contents to this directory?' — posso apertar OK?",
-              a: "<p><strong>SIM! Aperte sempre OK!</strong> Essa mensagem só pergunta se você quer que o Xbox extraia os jogos do arquivo <code>.zip</code> dentro dessa pasta. <strong>Ela não apaga nada</strong> do seu console — se apertar Cancelar, o Xbox não extrai os jogos.</p>"
-            },
-            {
-              q: "Ficou uma bolinha girando sem mostrar porcentagem — travou?",
-              a: "<p><strong>Não travou!</strong> O Xbox Device Portal não mostra barra de porcentagem durante o envio e extração. Como o <code>roms10gb.zip</code> tem 7,4 GB, leva em média <strong>5 a 20 minutos</strong> no Wi-Fi. Mantenha a aba aberta e a tela acesa até aparecer o visto verde ✅. <em>(Se aparecer mensagem vermelha de erro <code>0x80070070</code> ou <code>File move failed</code>, siga as alternativas da caixa vermelha acima.)</em></p>"
-            },
-            {
-              part: 0,
-              q: "Não achei a pasta do RetroArch (1e4cf179...) dentro de LocalAppData",
-              a: "<p>A pasta só é criada pelo Xbox depois que você abre o emulador pela primeira vez. <strong>Abra o RetroArch uma vez na TV</strong>, aguarde chegar no menu principal, feche e atualize a página do Device Portal no navegador.</p>"
-            },
-            {
-              q: "Eu já tinha criado a pasta roms antes e enviei o roms10gb.zip dentro dela",
-              a: "<p><strong>Sem problema nenhum!</strong> Como o <code>roms10gb.zip</code> já vem com uma pasta <code>roms</code> dentro, os seus jogos só vão ficar em <code>LocalState &rarr; roms &rarr; roms</code>. No próximo passo (Análise Manual), basta entrar mais um nível até ver as pastas dos consoles (<code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>...).</p>"
-            },
-            {
-              q: "Enviei apenas 1 jogo individual solto dentro da pasta roms",
-              a: "<p>Você pode abrir direto em <strong>Carregar Conteúdo &rarr; roms &rarr; arquivo do jogo</strong> (arquivos de Super Nintendo como <code>.sfc</code>, <code>.smc</code>, <code>.fig</code> e <code>.zip</code> funcionam direto, sem precisar renomear). Se aparecer <em>No cores available</em> ou a pasta aparecer vazia (<em>No Items</em>), avance para o próximo passo (<strong>Análise Manual</strong>) selecionando a própria pasta <code>roms</code>.</p>"
-            },
-            {
-              q: "A pasta roms apareceu vazia ('No Items') no RetroArch, mas o jogo está lá no navegador",
-              a: "<p><strong>Você já está na pasta certa!</strong> O navegador mostra a versão no nome (ex.: <code>_1.15.0.0_x64_</code>) e a TV mostra sem a versão, mas é exatamente a mesma pasta — não precisa voltar para <code>Packages</code>.<br>Quando o RetroArch ainda está sem núcleo carregado (<em>No Core</em>), o <em>Carregar Conteúdo</em> pode esconder o arquivo. Basta avançar para o próximo passo (<strong>Importar Conteúdo &rarr; Análise Manual</strong>) escolhendo a própria pasta <code>roms</code> e o núcleo do console na tabela (ex.: <code>Snes9x (Current)</code> para Super Nintendo), ou carregar esse núcleo em <strong>Carregar Núcleo (Load Core)</strong> antes de abrir o jogo.</p>"
-            }
-          ]
-        });
-      }
-
-      // PASSO 8 RETROARCH — Analise Manual + Tabela de Nucleos + Atalho sair do jogo
-      steps.push({
-        badge: "Montar Lista de Jogos",
-        title: "Faça a Análise Manual no RetroArch para os jogos aparecerem",
-        sub: "No RetroArch do Xbox os 'núcleos' (os motores que fazem cada videogame antigo funcionar) JÁ VÊM INSTALADOS. Basta fazer a Análise Manual para cada pasta de console — veja nos prints:",
-        visual: {
-          file: "retroarch-analise-manual.svg",
-          alt: "Caminho Importar Conteúdo, Análise Manual, Diretório, Sistema, Núcleo Padrão e Iniciar Análise",
-          caption: "Nunca procure 'Baixar um Núcleo'. Use sempre Importar Conteúdo → Análise Manual."
-        },
-        items: [
-          {
-            where: "xbox",
-            text: "Abra o <strong>RetroArch</strong> no Xbox, desça no menu da esquerda até <strong>Importar conteúdo</strong> e clique em <strong>Análise manual</strong>.",
-            print: {
-              file: "p8-retroarch-importar-manual.jpg",
-              alt: "RetroArch menu Importar conteúdo e Análise manual",
-              caption: "No menu esquerdo, selecione <strong>Importar conteúdo</strong> e depois <strong>Análise manual</strong>."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Clique em <strong>Diretório de conteúdo</strong>, entre na pasta do console (" + (isUsb ? "no seu pendrive/HD, letra <code>E:\\</code> ou <code>D:\\</code> &rarr; <code>roms</code>" : "em <code>LocalState/roms</code>") + ", ex.: <code>snes</code>, <code>genesis</code>, <code>psx</code>, <code>n64</code>) e clique lá no topo em <strong>&lt;Analisar este diretório&gt;</strong>.",
-            note: "💡 Os prints abaixo são de exemplo e mostram pastas com nomes longos (como <em>Nintendo - Game Boy</em>); no nosso pacote de 10 GB as pastas dentro de <code>roms</code> têm nomes curtos (<code>snes</code>, <code>genesis</code>, <code>gba</code>, <code>gb</code>, <code>psx</code>, <code>n64</code>...) — consulte a tabela completa logo abaixo!",
-            print: isUsb
-              ? {
-                  file: "p8-retroarch-diretorio-usb.jpg",
-                  alt: "Selecionando pasta de jogos no pendrive E:/ROMs no RetroArch",
-                  caption: "Abra a pasta do console dentro do seu pendrive/HD e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
-                }
-              : {
-                  file: "p8-retroarch-diretorio-interno.jpg",
-                  alt: "Selecionando pasta de jogos em LocalState/ROMs no RetroArch",
-                  caption: "Entre na pasta do console dentro de <code>LocalState/roms</code> (ex.: <code>snes</code>, <code>genesis</code>, <code>gba</code>) e clique em <strong>&lt;Analisar este diretório&gt;</strong>."
-                }
-          },
-          {
-            where: "xbox",
-            text: "Em <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong>, escolha os nomes exatos da tabela abaixo para a pasta que você abriu (ex.: para <code>gba</code>, escolha <em>Nintendo - Game Boy Advance</em> e <em>Nintendo - Game Boy Advance (mGBA)</em>).",
-            print: {
-              file: "p8-retroarch-sistema-nucleo.jpg",
-              alt: "Escolhendo Nome do sistema e Núcleo padrão no RetroArch",
-              caption: "Preencha <strong>Nome do sistema</strong> e <strong>Núcleo padrão</strong> exatamente conforme a tabela abaixo."
-            }
-          },
-          {
-            where: "xbox",
-            text: "Desça até o final da tela e clique em <strong>Iniciar análise</strong>. Quando aparecer o aviso verde <strong>Análise completa</strong>, o console já vai aparecer na barra lateral com todos os jogos!",
-            print: {
-              file: "p8-retroarch-iniciar-analise.jpg",
-              alt: "Clicando em Iniciar análise e recebendo mensagem verde Análise completa",
-              caption: "Desça até <strong>Iniciar análise</strong> e aperte A — a mensagem verde confirma que deu certo!"
-            }
-          },
-          {
-            where: "xbox",
-            text: "<strong>Repita os itens 1 a 4 para cada console que você quiser jogar:</strong> abra a próxima pasta dentro de <code>roms</code> (ex.: <code>genesis</code>, <code>psx</code>, <code>n64</code>, <code>gba</code>...), preencha o <strong>Nome do sistema</strong> e o <strong>Núcleo padrão</strong> da tabela abaixo e clique em <strong>Iniciar análise</strong>."
-          },
-          {
-            where: "xbox",
-            text: "<strong>Dica de ouro (como sair de um jogo para trocar):</strong> vá em <strong>Configurações &rarr; Entrada &rarr; Teclas de atalho &rarr; Ativar Menu (Combo de Comandos)</strong> e marque <strong>Start + Select</strong> (os dois botõezinhos do meio do controle <code>⧉ + ☰</code>) ou <strong>L3 + R3</strong> (apertar os dois analógicos para dentro juntos). Depois salve em <em>Menu Principal → Arquivo de Configuração → Salvar Configuração Atual</em>.",
-            print: {
-              file: "p8-retroarch-atalho-sair.jpg",
-              alt: "Selecionando Start + Select para abrir o menu e sair do jogo no RetroArch",
-              caption: "Escolha <strong>Start + Select</strong> (os 2 botõezinhos do meio do controle) ou <strong>L3 + R3</strong> (apertar os 2 analógicos juntos)."
-            }
-          }
-        ],
-        table: {
-          headers: ["Videogame (pasta em roms)", "Nome do sistema (na TV)", "Núcleo padrão (na TV)"],
-          rows: [
-            ["Super Nintendo — pasta snes", "Nintendo - Super Nintendo Entertainment System", "Nintendo - SNES / SFC (Snes9x - Current)"],
-            ["Mega Drive — pasta genesis", "Sega - Mega Drive - Genesis", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
-            ["Master System — pasta sms", "Sega - Master System - Mark III", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
-            ["Game Gear — pasta gg", "Sega - Game Gear", "Sega - MS/GG/MD/CD (Genesis Plus GX)"],
-            ["Nintendinho — pasta nes", "Nintendo - Nintendo Entertainment System", "Nintendo - NES / Famicom (FCEUmm) ou (Nestopia UE)"],
-            ["PlayStation 1 — pasta psx", "Sony - PlayStation", "Sony - PlayStation (PCSX ReARMed) ou (SwanStation)"],
-            ["Nintendo 64 — pasta n64", "Nintendo - Nintendo 64", "Nintendo - Nintendo 64 (Mupen64Plus-Next)"],
-            ["Game Boy Advance — pasta gba", "Nintendo - Game Boy Advance", "Nintendo - Game Boy Advance (mGBA)"],
-            ["Game Boy — pasta gb", "Nintendo - Game Boy", "Nintendo - Game Boy / Color (Gambatte)"],
-            ["Game Boy Color — pasta gbc", "Nintendo - Game Boy Color", "Nintendo - Game Boy / Color (Gambatte)"],
-            ["Arcade / Fliperama — pasta arcade", "FBNeo - Arcade Games", "Arcade (FinalBurn Neo)"],
-            ["Atari 2600 — pasta a26", "Atari - 2600", "Atari - 2600 (Stella)"],
-            ["Atari 7800 — pasta a78", "Atari - 7800", "Atari - 7800 (ProSystem)"],
-            ["Atari Lynx — pasta lynx", "Atari - Lynx", "Atari - Lynx (Handy) ou (Beetle Lynx)"],
-            ["PC Engine / TurboGrafx-16 — pasta pce", "NEC - PC Engine - TurboGrafx 16", "NEC - PC Engine / CD (Beetle PCE Fast)"],
-            ["Neo Geo Pocket — pasta ngp", "SNK - Neo Geo Pocket", "SNK - Neo Geo Pocket / Color (Beetle NeoPop)"],
-            ["Neo Geo Pocket Color — pasta ngc (não é GameCube)", "SNK - Neo Geo Pocket Color", "SNK - Neo Geo Pocket / Color (Beetle NeoPop)"],
-            ["WonderSwan — pasta ws", "Bandai - WonderSwan", "Bandai - WonderSwan/Color (Beetle Cygne)"],
-            ["WonderSwan Color — pasta wsc", "Bandai - WonderSwan Color", "Bandai - WonderSwan/Color (Beetle Cygne)"]
-          ]
-        },
-        videos: [
-          isUsb
-            ? { src: "videos/SPRt7lwKtkY/09-analise-manual-pendrive-hd.mp4", start: 2205, end: 2320, title: "Análise Manual pelo Pendrive / HD Externo" }
-            : { src: "videos/SPRt7lwKtkY/07-analise-manual-memoria-interna.mp4", start: 1383, end: 1545, title: "Análise Manual pela Memória Interna (23:03)" },
-          { src: "videos/SPRt7lwKtkY/04-configurar-botao-sair-jogo.mp4", start: 535, end: 600, title: "Dica: Configurar botão para sair do jogo e voltar ao menu" }
-        ],
-        checkpoint: "O ícone do console apareceu no menu principal do RetroArch com a lista completa de jogos prontos para abrir!",
-        helps: [
-          {
-            q: "Apareceu 'No cores available' ao tentar abrir um jogo",
-            a: "<p><strong>Não clique em 'Download a Core'</strong>. Volte ao menu lateral e faça a <strong>Análise Manual</strong> acima escolhendo o <strong>Núcleo Padrão</strong> na tabela.</p>"
-          },
-          {
-            q: "Um jogo de PlayStation 1 (psx) pediu BIOS ou não abriu no SwanStation",
-            a: "<p>Use o núcleo <strong><code>Sony - PlayStation (PCSX ReARMed)</code></strong> na Análise Manual da pasta <code>psx</code> — ele funciona sem precisar adicionar arquivo de BIOS separado.</p>"
-          },
-          {
-            q: "Abri um jogo e não sei como voltar para o menu do RetroArch",
-            a: "<p>Configure o atalho no item 6 acima (<strong>Start + Select</strong> — os dois botõezinhos do meio do controle — ou <strong>L3 + R3</strong>) e lembre de salvar em <strong>Menu Principal &rarr; Arquivo de Configuração &rarr; Salvar Configuração Atual</strong>.</p>"
-          }
-        ]
-      });
     } else if (jogo === "ps2") {
       if (!isPs2Fallback) {
         // ===================================================================
@@ -2236,7 +2077,8 @@
           {
             value: "retroarch",
             title: "Jogos Clássicos (Super Nintendo, Mega Drive, PS1, N64...)",
-            desc: "Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, N64 e PS1 (emulador RetroArch).",
+            pill: "Direto no navegador · Sem instalar nada",
+            desc: "Atari, Nintendinho, Super Nintendo, Mega Drive, Game Boy, Fliperama, N64 e PS1 — jogue direto pelo navegador Microsoft Edge do Xbox, sem Modo Dev e sem pendrive!",
             recommended: false
           },
           {
@@ -2257,54 +2099,28 @@
       };
     }
 
-    if (!state.pc) {
-      if (state.jogo === "xenia" || state.jogo === "ps2") {
-        var isPs2Q = state.jogo === "ps2";
-        return {
-          key: "pc",
-          stepLabel: "Pergunta 3",
-          pct: 75,
-          title: "Você tem um computador ou notebook com Windows?",
-          sub: isPs2Q
-            ? "Para o novo XBSX2 de PlayStation 2, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (~25 MB) — a BIOS já vem pronta e você baixa todos os jogos direto na TV pelo controle!"
-            : "Para o novo Xenia de Xbox 360, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (7,5 MB) — depois você baixa todos os jogos direto na TV pelo controle!",
-          choices: [
-            {
-              value: "sim",
-              title: "Sim, tenho PC ou notebook Windows",
-              pill: "Mais fácil · Recomendado",
-              desc: "Prático para enviar o aplicativo (e opcionalmente preparar um pendrive/HD se quiser guardar muitos jogos).",
-              recommended: true
-            },
-            {
-              value: "nao",
-              title: "Não, tenho apenas o celular",
-              desc: "Funciona perfeitamente! Você envia o aplicativo pelo celular e baixa os jogos direto na TV.",
-              recommended: false
-            }
-          ],
-          canBack: true,
-          backAction: function () { state.jogo = null; }
-        };
-      }
+    if (!state.pc && state.jogo !== "retroarch") {
+      var isPs2Q = state.jogo === "ps2";
       return {
         key: "pc",
         stepLabel: "Pergunta 3",
         pct: 75,
         title: "Você tem um computador ou notebook com Windows?",
-        sub: "Não precisa ser computador potente — ele serve só para baixar e passar os arquivos mais rápido.",
+        sub: isPs2Q
+          ? "Para o novo XBSX2 de PlayStation 2, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (~25 MB) — a BIOS já vem pronta e você baixa todos os jogos direto na TV pelo controle!"
+          : "Para o novo Xenia de Xbox 360, o computador ou celular serve só para ativar o Modo Dev e enviar o aplicativo (7,5 MB) — depois você baixa todos os jogos direto na TV pelo controle!",
         choices: [
           {
             value: "sim",
             title: "Sim, tenho PC ou notebook Windows",
             pill: "Mais fácil · Recomendado",
-            desc: "Caminho mais rápido e simples para baixar emuladores e jogos.",
+            desc: "Prático para enviar o aplicativo (e opcionalmente preparar um pendrive/HD se quiser guardar muitos jogos).",
             recommended: true
           },
           {
             value: "nao",
             title: "Não, tenho apenas o celular",
-            desc: "Funciona também! Vamos fazer tudo pelo navegador do celular e Wi-Fi.",
+            desc: "Funciona perfeitamente! Você envia o aplicativo pelo celular e baixa os jogos direto na TV.",
             recommended: false
           }
         ],
@@ -2313,58 +2129,32 @@
       };
     }
 
-    if (state.pc === "sim" && !state.usb) {
-      if (state.jogo === "xenia" || state.jogo === "ps2") {
-        var isPs2UsbQ = state.jogo === "ps2";
-        return {
-          key: "usb",
-          stepLabel: "Última pergunta",
-          pct: 90,
-          title: isPs2UsbQ ? "Onde você prefere guardar os jogos de PlayStation 2?" : "Onde você prefere guardar os jogos de Xbox 360?",
-          sub: isPs2UsbQ
-            ? "Com o novo XBSX2 você baixa os jogos de PS2 direto na TV pelo controle (e a BIOS já vem pronta)! Escolha onde quer salvar:"
-            : "Com o novo Xenia você baixa os jogos direto na TV pelo controle! Escolha onde quer salvar:",
-          choices: [
-            {
-              value: "nao",
-              title: "Na memória interna do Xbox (sem pendrive)",
-              pill: "Mais fácil · Recomendado",
-              desc: isPs2UsbQ
-                ? "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves no Memory Card)."
-                : "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves).",
-              recommended: true
-            },
-            {
-              value: "sim",
-              title: "Em um pendrive ou HD externo (32 GB ou mais)",
-              desc: isPs2UsbQ
-                ? "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o XBSX2 baixa os jogos nele pela TV."
-                : "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o Xenia baixa os jogos nele pela TV.",
-              recommended: false
-            }
-          ],
-          canBack: true,
-          backAction: function () { state.pc = null; }
-        };
-      }
+    if (state.pc === "sim" && !state.usb && state.jogo !== "retroarch") {
+      var isPs2UsbQ = state.jogo === "ps2";
       return {
         key: "usb",
         stepLabel: "Última pergunta",
         pct: 90,
-        title: "Você tem um pendrive ou HD externo para os jogos?",
-        sub: "Usar pendrive ou HD externo evita travamentos no navegador e cabe muito mais jogos.",
+        title: isPs2UsbQ ? "Onde você prefere guardar os jogos de PlayStation 2?" : "Onde você prefere guardar os jogos de Xbox 360?",
+        sub: isPs2UsbQ
+          ? "Com o novo XBSX2 você baixa os jogos de PS2 direto na TV pelo controle (e a BIOS já vem pronta)! Escolha onde quer salvar:"
+          : "Com o novo Xenia você baixa os jogos direto na TV pelo controle! Escolha onde quer salvar:",
         choices: [
           {
-            value: "sim",
-            title: "Sim, tenho pendrive ou HD externo",
+            value: "nao",
+            title: "Na memória interna do Xbox (sem pendrive)",
             pill: "Mais fácil · Recomendado",
-            desc: "Muito mais rápido, não precisa subir arquivos gigantes pelo Wi-Fi.",
+            desc: isPs2UsbQ
+              ? "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves no Memory Card)."
+              : "Zero preparação de pendrive! Só reserve 30 GB ou mais no Xbox e baixe direto na TV (você pode apagar e baixar outros jogos quando quiser sem perder seus saves).",
             recommended: true
           },
           {
-            value: "nao",
-            title: "Não tenho pendrive — quero usar a memória interna do Xbox",
-            desc: "Enviamos os jogos pelo Wi-Fi direto para a memória interna do console.",
+            value: "sim",
+            title: "Em um pendrive ou HD externo (32 GB ou mais)",
+            desc: isPs2UsbQ
+              ? "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o XBSX2 baixa os jogos nele pela TV."
+              : "Ideal se quiser guardar muitos jogos ou tiver pouco espaço livre no Xbox. Preparamos o pendrive 1 vez no PC e depois o Xenia baixa os jogos nele pela TV.",
             recommended: false
           }
         ],
@@ -2389,11 +2179,11 @@
           ? (state.xeniaModo === "fallback" ? "Xbox 360 (Xenia · Alternativo)" : "Xbox 360 (Novo Xenia)")
           : (state.jogo === "ps2"
             ? (state.ps2Modo === "fallback" ? "PlayStation 2 (XBSX2 · Alternativo)" : "PlayStation 2 (Novo XBSX2)")
-            : "Clássicos (RetroArch)")
+            : "Clássicos pelo Navegador")
       );
     }
-    if (state.pc) chips.push(state.pc === "sim" ? "Com PC Windows" : "Só Celular");
-    if (state.pc === "sim" && state.usb) chips.push(state.usb === "sim" ? "Pendrive / HD" : "Memória Interna");
+    if (state.pc && state.jogo !== "retroarch") chips.push(state.pc === "sim" ? "Com PC Windows" : "Só Celular");
+    if (state.pc === "sim" && state.usb && state.jogo !== "retroarch") chips.push(state.usb === "sim" ? "Pendrive / HD" : "Memória Interna");
 
     if (!chips.length) {
       el.style.display = "none";
@@ -2417,7 +2207,7 @@
 
     var q = getNextQuestion();
     if (!q && state.passo === 0 && state.target > 0) {
-      state.passo = state.target;
+      state.passo = state.jogo === "retroarch" ? 1 : state.target;
       state.target = 0;
     }
 
@@ -2478,7 +2268,7 @@
           }
           if (!getNextQuestion()) {
             saveProfile();
-            state.passo = state.target > 0 ? state.target : 1;
+            state.passo = (state.target > 0 && state.jogo !== "retroarch") ? state.target : 1;
             state.target = 0;
           }
           render();
@@ -2711,7 +2501,11 @@
         // Volta para a ultima pergunta de triagem
         state.passo = 0;
         state.parte = 0;
-        if (state.pc === "sim") {
+        if (state.jogo === "retroarch") {
+          state.jogo = null;
+          state.pc = null;
+          state.usb = null;
+        } else if (state.pc === "sim") {
           state.usb = null;
         } else {
           state.pc = null;
@@ -2739,14 +2533,19 @@
     var finishBtn = document.getElementById("btn-finish");
     if (finishBtn) {
       finishBtn.addEventListener("click", function () {
-        state.preparado = true;
+        var veioDoNavegador = state.jogo === "retroarch";
+        state.preparado = !veioDoNavegador;
         state.atualizar = false;
         state.jogo = null;
         state.xeniaModo = "app";
         state.ps2Modo = "app";
         state.passo = 0;
         state.parte = 0;
-        state.target = 5;
+        state.target = veioDoNavegador ? 0 : 5;
+        if (veioDoNavegador) {
+          state.pc = null;
+          state.usb = null;
+        }
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -2762,7 +2561,7 @@
     });
 
     var consoleLabel = state.console === "series" ? "Xbox Series S/X" : "Xbox One";
-    var jogoLabel = state.jogo === "xenia" ? "Xbox 360 (Xenia)" : (state.jogo === "ps2" ? "PS2 (XBSX2)" : "Clássicos (RetroArch)");
+    var jogoLabel = state.jogo === "xenia" ? "Xbox 360 (Xenia)" : (state.jogo === "ps2" ? "PS2 (XBSX2)" : "Clássicos (Navegador Edge)");
     var note = document.getElementById("whatsapp-note");
     note.textContent = "Travou nesta tela? Tire uma foto e mande no nosso WhatsApp informando: " + consoleLabel + ", " + jogoLabel + " e 'Guia Interativo · Passo " + state.passo + " (" + step.badge + ")'" + (hasSplit ? " (Parte " + (state.parte + 1) + " de 2)" : "") + ".";
   }
