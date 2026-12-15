@@ -317,7 +317,7 @@ function cmd() {
       hq.responder({ [k]: v, pararApos: k });
     }
 
-    const hp1 = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=1");
+    const hp1 = abrir("#console=one&jogo=ps2&pc=nao&usb=nao&passo=1");
     out.p1Parte1 = hp1.stageHtml();
     hp1.els["btn-next"].click();
     out.p1Parte2 = hp1.stageHtml();
@@ -326,7 +326,7 @@ function cmd() {
     out.p1AposNext2 = { passo: hp1.S.passo, parte: hp1.S.parte };
 
     out.p2Xenia = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=2").stageHtml();
-    out.p4Mob = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=4").stageHtml();
+    out.p4Mob = abrir("#console=one&jogo=ps2&pc=nao&usb=nao&passo=4").stageHtml();
     out.p5 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=5").stageHtml();
     out.p6 = abrir("#console=one&jogo=xenia&pc=sim&usb=nao&passo=6").stageHtml();
 
@@ -342,7 +342,7 @@ function cmd() {
   }
 
   if (mode === "t12") {
-    const hp1 = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=1");
+    const hp1 = abrir("#console=one&jogo=ps2&pc=nao&usb=nao&passo=1");
     const p1Parte1 = hp1.stageHtml();
     hp1.els["btn-next"].click();
     const p1HashParte2 = hp1.hash();
@@ -357,7 +357,7 @@ function cmd() {
     const hp7Reload = abrir(p7HashParte2);
 
     // Passo nao dividido com parte=1 na URL deve normalizar para parte=0
-    const hp2Stale = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=2&parte=1");
+    const hp2Stale = abrir("#console=one&jogo=ps2&pc=nao&usb=nao&passo=2&parte=1");
 
     console.log(JSON.stringify({
       p1Parte1,
@@ -378,7 +378,7 @@ function cmd() {
     const ps2FbUsbP7 = abrir("#console=one&jogo=ps2&modo=fallback&pc=sim&usb=sim&passo=7").stageHtml();
     const ps2FbMobP8 = abrir("#console=one&jogo=ps2&modo=fallback&pc=nao&usb=nao&passo=8").stageHtml();
     const ps2AppUsbP8 = abrir("#console=one&jogo=ps2&pc=sim&usb=sim&passo=8").stageHtml();
-    const p5Mob = abrir("#console=one&jogo=xenia&pc=nao&usb=nao&passo=5").stageHtml();
+    const p5Mob = abrir("#console=one&jogo=ps2&pc=nao&usb=nao&passo=5").stageHtml();
     const xFbUsbP7 = abrir("#console=one&jogo=xenia&modo=fallback&pc=sim&usb=sim&passo=7");
     const xFbUsbP7P1 = xFbUsbP7.stageHtml();
     xFbUsbP7.els["btn-next"].click();
@@ -397,7 +397,7 @@ function cmd() {
 
     // 2. Cliente responde o perfil na Etapa 1 (1-modo-dev.html -> #target=1) -> salva no localStorage
     const h1 = abrir("#target=1", store);
-    h1.responder({ console: "one", jogo: "xenia", pc: "nao", usb: "nao" });
+    h1.responder({ console: "one", jogo: "xenia", pc: "sim", usb: "nao" });
 
     // 3. Ao abrir depois 2-device-portal.html (#target=2), pula as perguntas e abre direto no Passo 2
     const h2 = abrir("#target=2", store);
@@ -447,13 +447,13 @@ function cmd() {
 
     const semParam = abrir("#jogo=xenia&target=5", {});
     const bannerSemParam = semParam.stageHtml();
-    semParam.responder({ console: "one", pc: "nao", usb: "nao" });
+    semParam.responder({ console: "one", pc: "sim", usb: "nao" });
 
     const fallback = abrir("#console=one&jogo=xenia&modo=fallback&pc=nao&usb=nao&passo=5&atualizar=1", {});
 
     const helps = {};
     for (const [jogo, modo] of [["xenia", "app"], ["xenia", "fallback"], ["ps2", "app"]]) {
-      const h = abrir(`#console=one&jogo=${jogo}&modo=${modo}&pc=nao&usb=nao&passo=5`, {});
+      const h = abrir(`#console=one&jogo=${jogo}&modo=${modo}&pc=sim&usb=nao&passo=5`, {});
       helps[`${jogo}/${modo}`] = h.W.buildSteps()[4].helps[0].a;
     }
 
@@ -467,6 +467,37 @@ function cmd() {
       fallbackHtml: fallback.stageHtml(),
       fallbackHash: fallback.hash(),
       helps,
+    }));
+    return;
+  }
+
+  if (mode === "xenia_celular") {
+    const hSeries = abrir("");
+    hSeries.responder({ console: "series", jogo: "xenia", pc: "nao" });
+    const hOne = abrir("#console=one&jogo=xenia&pc=nao&passo=1");
+    const hPrev = abrir("#console=series&jogo=xenia&pc=nao&passo=1");
+    hPrev.els["btn-prev"].click();
+    const hClamped = abrir("#console=series&jogo=xenia&pc=nao&passo=7");
+    const hSwFb = abrir("#console=series&jogo=xenia&pc=nao&passo=1");
+    hSwFb.els.stage.switches[0].click();
+    const fbStep = hSwFb.S.passo;
+    const fbModo = hSwFb.S.xeniaModo;
+    const hSwBack = hSwFb.els.stage.switches.find((s) => JSON.parse(s.raw).xeniaModo === "app");
+    hSwBack.click();
+    console.log(JSON.stringify({
+      seriesPassos: hSeries.W.buildSteps().length,
+      seriesPassoInicio: hSeries.S.passo,
+      seriesHtml: hSeries.stageHtml(),
+      onePassos: hOne.W.buildSteps().length,
+      oneHtml: hOne.stageHtml(),
+      voltaPergunta: { passo: hPrev.S.passo, pc: hPrev.S.pc, jogo: hPrev.S.jogo, html: hPrev.stageHtml() },
+      clampedPasso: hClamped.S.passo,
+      fbStep,
+      fbModo,
+      backPasso: hSwFb.S.passo,
+      backModo: hSwFb.S.xeniaModo,
+      chips: hSeries.els["profile-chips"].innerHTML,
+      whatsapp: hSeries.els["whatsapp-note"].textContent,
     }));
     return;
   }

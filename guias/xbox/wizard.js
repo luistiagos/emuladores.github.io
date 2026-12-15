@@ -207,7 +207,7 @@
   }
 
   // Versao de cache-busting para prints, ilustracoes e videos (lida dinamicamente de version.json pelo index.html)
-  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261214-193527";
+  var ASSET_VER = window.__XBOX_GUIDE_VER || "20261215-171632";
 
   function withAssetVer(url) {
     if (!url || url.indexOf("v=") !== -1) return url;
@@ -403,6 +403,43 @@
         ],
         videos: [
           { src: "videos/play/tutorial-xbox-one-series-navegador.mp4", poster: "videos/play/tutorial-xbox-one-series-navegador.jpg", start: 0, end: 210, title: "Como jogar clássicos pelo navegador no Xbox One / Series" }
+        ]
+      });
+
+      return steps;
+    }
+
+    // -----------------------------------------------------------------------
+    // RAMO XBOX 360 (NOVO XENIA) PELO CELULAR (so o video explicativo completo)
+    // -----------------------------------------------------------------------
+    if (jogo === "xenia" && !isPc && state.xeniaModo !== "fallback" && !isXeniaUpdate()) {
+      steps.push({
+        badge: "Xbox 360 · Novo Xenia pelo Celular",
+        title: "Como instalar e jogar Xbox 360 pelo celular no Xbox",
+        sub: "Assista ao vídeo completo abaixo mostrando passo a passo pelo celular — da ativação gratuita do Modo Desenvolvedor até baixar os jogos de Xbox 360 direto na TV:",
+        actions: [
+          { label: "Abrir site da Microsoft (storedeveloper.microsoft.com)", href: URLS.storeDeveloper, style: "btn-blue" },
+          { label: "Baixar Novo Xenia com Catálogo (xenia-uwp.msixbundle)", href: URLS.xeniaUwp }
+        ],
+        videos: [
+          {
+            src: "videos/xenia/tutorial-xbox-one-series-xenia-celular.mp4",
+            poster: "videos/xenia/tutorial-xbox-one-series-xenia-celular.jpg",
+            start: 0,
+            end: 402,
+            title: "Passo a passo completo do Xbox 360 (Novo Xenia) pelo celular no Xbox One / Series"
+          }
+        ],
+        helps: [
+          {
+            q: "Não consegui baixar ou instalar o Novo Xenia (usar método alternativo)",
+            a: "<p>Se por algum motivo o Novo Xenia com Catálogo não funcionar no seu console, você pode seguir o guia alternativo com o <strong>Xenia Clássico</strong>:</p>" +
+              renderActions([{ label: "Ir para o método alternativo — Xenia Clássico (Passo 5)", style: "btn-secondary", switchBranch: { xeniaModo: "fallback", passo: 5 } }])
+          },
+          {
+            q: "Prefiro ler o passo a passo completo por escrito (Xbox 360)",
+            a: "<p><a class=\"btn btn-secondary\" href=\"" + URLS.doc360 + "\" target=\"_blank\" rel=\"noopener\">Abrir guia escrito (Google Docs)</a></p>"
+          }
         ]
       });
 
@@ -882,7 +919,7 @@
         step5Helps.push({
           q: "Quero voltar para o Novo Xenia com Catálogo Integrado (mais fácil)",
           a: "<p>O novo Xenia permite baixar os jogos de Xbox 360 direto pela TV usando o controle:</p>" +
-            renderActions([{ label: "Voltar para o Novo Xenia com Catálogo", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+            renderActions([{ label: "Voltar para o Novo Xenia com Catálogo", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: isPc ? 5 : 1 } }])
         });
       }
     } else if (jogo === "ps2") {
@@ -1433,7 +1470,7 @@
           {
             q: "Quero voltar para o método principal (Catálogo direto na TV — funciona sem pendrive!)",
             a: "<p>Com o <strong>Novo Xenia com Catálogo Integrado</strong> você não precisa de pendrive nem precisa extrair arquivos — baixa tudo direto na TV pelo controle:</p>" +
-              renderActions([{ label: "Voltar para o Novo Xenia (Passo 5)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } }])
+              renderActions([{ label: isPc ? "Voltar para o Novo Xenia (Passo 5)" : "Voltar para o Novo Xenia (vídeo pelo celular)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: isPc ? 5 : 1 } }])
           },
           {
             q: "O link do jogo não abriu no portal (lista reserva)",
@@ -1457,7 +1494,7 @@
           title: "Baixe o jogo pelo portal, extraia e abra no Xenia",
           sub: "Atenção: jogos de Xbox 360 extraídos têm centenas de arquivos e NÃO sobem pelo navegador (Device Portal). Sem pendrive/HD, o único caminho direto é o Novo Xenia com Catálogo na TV; com pendrive/HD (ou adaptador OTG), siga abaixo:",
           actions: [
-            { label: "Voltar para o Novo Xenia com Catálogo na TV (não precisa de pendrive)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: 5 } },
+            { label: "Voltar para o Novo Xenia com Catálogo na TV (não precisa de pendrive)", style: "btn-blue", switchBranch: { xeniaModo: "app", passo: isPc ? 5 : 1 } },
             { label: "Abrir portal de jogos Xbox 360 da loja", href: URLS.acesso }
           ],
           items: [

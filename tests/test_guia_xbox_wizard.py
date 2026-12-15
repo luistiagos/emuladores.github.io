@@ -364,7 +364,7 @@ class TestGuiaXboxT18(unittest.TestCase):
         self.assertEqual(self.data["h2Passo"], 2)
         self.assertEqual(self.data["h2Console"], "one")
         self.assertEqual(self.data["h2Jogo"], "xenia")
-        self.assertEqual(self.data["h2Pc"], "nao")
+        self.assertEqual(self.data["h2Pc"], "sim")
         # Parametro explicito da URL prevalece sobre o localStorage
         self.assertEqual(self.data["hPs2Passo"], 7)
         self.assertEqual(self.data["hPs2Jogo"], "ps2")
@@ -427,6 +427,44 @@ class TestGuiaXboxAtualizarXenia(unittest.TestCase):
         self.assertIn("Veio atualizar pelo aviso do Xenia", helps["xenia/app"])
         for chave in ("xenia/fallback", "ps2/app"):
             self.assertNotIn("Veio atualizar", helps[chave], chave)
+
+
+@unittest.skipIf(NODE is None, "node nao instalado")
+class TestGuiaXboxXeniaCelular(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rodar("xenia_celular")
+
+    def test_xenia_celular_exibe_so_o_video_unico_para_series_e_one(self):
+        self.assertEqual(self.data["seriesPassos"], 1)
+        self.assertEqual(self.data["seriesPassoInicio"], 1)
+        self.assertEqual(self.data["onePassos"], 1)
+        self.assertEqual(self.data["clampedPasso"], 1)
+
+        for key in ("seriesHtml", "oneHtml"):
+            html = self.data[key]
+            self.assertIn("tutorial-xbox-one-series-xenia-celular.mp4", html)
+            self.assertIn("tutorial-xbox-one-series-xenia-celular.jpg", html)
+            self.assertIn("storedeveloper.microsoft.com", html)
+            self.assertIn("xenia-uwp.msixbundle", html)
+            self.assertIn("btn-finish", html)
+            self.assertNotIn("micro-list", html)
+
+        self.assertIn("Xbox Series S/X", self.data["chips"])
+        self.assertIn("Só Celular", self.data["chips"])
+        self.assertIn("Xbox 360 (Xenia)", self.data["whatsapp"])
+
+    def test_voltar_e_alternar_fallback_funcionam_limpos(self):
+        vp = self.data["voltaPergunta"]
+        self.assertEqual(vp["passo"], 0)
+        self.assertEqual(vp["jogo"], "xenia")
+        self.assertIsNone(vp["pc"])
+        self.assertIn("computador", vp["html"])
+
+        self.assertEqual(self.data["fbModo"], "fallback")
+        self.assertEqual(self.data["fbStep"], 5)
+        self.assertEqual(self.data["backModo"], "app")
+        self.assertEqual(self.data["backPasso"], 1)
 
 
 if __name__ == "__main__":
