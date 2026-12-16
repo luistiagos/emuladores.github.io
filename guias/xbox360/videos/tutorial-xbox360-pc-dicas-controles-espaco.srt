@@ -1,0 +1,72 @@
+1
+00:00:00,472 --> 00:00:07,502
+Dicas essenciais do Retro Game System no PC:
+
+2
+00:00:07,502 --> 00:00:15,722
+mapear controle e teclado, 2 jogadores, espaço, saves e manual.
+
+3
+00:00:16,689 --> 00:00:27,300
+Conecte o controle ANTES de abrir o aplicativo.
+
+4
+00:00:27,300 --> 00:00:31,080
+Se ele já mexe nos menus, não precisa mapear nada!
+
+5
+00:00:32,055 --> 00:00:43,565
+Enter → AJUSTES DE CONTROLE → MAPEAMENTO DO CONTROLE.
+
+6
+00:00:43,565 --> 00:00:50,678
+Hotkey = SELECT (ou pule segurando 1s). Nunca START nem L2!
+
+7
+00:00:51,722 --> 00:00:56,927
+Prefere jogar no teclado? Enter → AJUSTES DE CONTROLE
+
+8
+00:00:56,927 --> 00:01:07,259
+→ MAPEAMENTO DO TECLADO → escolha o console e defina suas teclas!
+
+9
+00:01:08,255 --> 00:01:17,588
+2 jogadores: AJUSTES DE CONTROLE → PRIORIDADE DOS CONTROLADORES.
+
+10
+00:01:17,588 --> 00:01:20,808
+Escolha quem será o CONTROLE #1 e o CONTROLE #2.
+
+11
+00:01:21,789 --> 00:01:36,228
+Liberar espaço: Delete no jogo → EXCLUIR ROM (MANTER NO CATÁLOGO).
+
+12
+00:01:36,228 --> 00:01:40,594
+Libera GB do disco, mantém o jogo na lista e guarda seus saves!
+
+13
+00:01:41,622 --> 00:01:51,296
+Salvar: use o menu normal dentro do próprio jogo.
+
+14
+00:01:51,296 --> 00:01:58,266
+Atualização disponível → Atualizar agora (nunca apaga nada!).
+
+15
+00:01:59,289 --> 00:02:08,403
+Manual completo no app: Backspace → VISUALIZAR MANUAL DO USUÁRIO.
+
+16
+00:02:08,403 --> 00:02:15,229
+Travou em algum passo? Chame nosso suporte no WhatsApp!
+
+17
+00:02:16,255 --> 00:02:21,176
+Tudo configurado! Aproveite seus jogos de Xbox 360 no PC.
+
+18
+00:02:21,176 --> 00:02:27,339
+Qualquer dúvida, nossa equipe está no WhatsApp. Bom jogo!
+

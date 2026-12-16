@@ -1,0 +1,164 @@
+1
+00:00:00,472 --> 00:00:05,745
+Aprenda passo a passo a instalar e jogar Xbox 360
+
+2
+00:00:05,745 --> 00:00:12,116
+direto no seu computador ou notebook com Windows.
+
+3
+00:00:13,089 --> 00:00:19,362
+No computador, abra a página de acesso do Xbox 360
+
+4
+00:00:19,362 --> 00:00:26,842
+e clique na opção PC ou Notebook (somente Windows).
+
+5
+00:00:27,789 --> 00:00:36,799
+Tudo já vem pronto em um único aplicativo!
+
+6
+00:00:36,799 --> 00:00:39,979
+Clique no botão verde BAIXAR APLICATIVO DOS JOGOS.
+
+7
+00:00:40,955 --> 00:00:53,532
+Aviso do navegador? É normal e seguro!
+
+8
+00:00:53,532 --> 00:00:56,739
+Clique em ⋯ → Manter → Mostrar mais → Manter mesmo assim.
+
+9
+00:00:57,722 --> 00:01:09,531
+Aviso azul do Windows? É normal e seguro — não é vírus!
+
+10
+00:01:09,531 --> 00:01:20,416
+Ele aparece só porque o app é baixado fora da loja da Microsoft.
+
+11
+00:01:20,416 --> 00:01:26,644
+Clique em Mais informações → Executar assim mesmo.
+
+12
+00:01:27,622 --> 00:01:36,957
+Sem precisar extrair! Clique em Instalar → Sim no Windows.
+
+13
+00:01:36,957 --> 00:01:41,401
+Ele baixa tudo sozinho e cria o atalho na Área de Trabalho.
+
+14
+00:01:42,389 --> 00:01:50,266
+Passo 1 — Login (só na 1ª vez): digite o e-mail e a senha
+
+15
+00:01:50,266 --> 00:01:55,296
+da Área do Cliente e clique em Entrar.
+
+16
+00:01:56,289 --> 00:02:09,257
+Passo 2 — Selecione o sistema (Xbox Clássico ou Xbox 360).
+
+17
+00:02:09,257 --> 00:02:17,242
+Teclado: X confirma · Z volta · Enter abre o Menu.
+
+18
+00:02:18,222 --> 00:02:28,260
+Passo 3 — Tela de seleção de jogos do Xbox 360.
+
+19
+00:02:28,260 --> 00:02:35,451
+Os jogos ficam na nuvem e só baixam quando você escolher.
+
+20
+00:02:36,422 --> 00:02:47,215
+Passo 4 — Buscar jogo específico: aperte S (teclado) ou Y (controle),
+
+21
+00:02:47,215 --> 00:02:52,128
+digite o nome do jogo (ex.: Sonic the Hedgehog) e confirme.
+
+22
+00:02:53,122 --> 00:03:02,718
+Passo 5 — Versões do jogo: são regiões e idiomas disponíveis
+
+23
+00:03:02,718 --> 00:03:13,294
+(World, USA, EU, JP). Se houver PT/BR, dê preferência a ela!
+
+24
+00:03:14,289 --> 00:03:16,434
+Passo 6 — Confirme na versão → SIM para baixar.
+
+25
+00:03:16,434 --> 00:03:28,628
+Clique em CONTINUAR EM SEGUNDO PLANO para continuar navegando!
+
+26
+00:03:29,622 --> 00:03:37,968
+Passo 7 — Enter → FILA DE DOWNLOADS: acompanhe ao vivo,
+
+27
+00:03:37,968 --> 00:03:46,969
+enfileire vários jogos, pause, retome ou priorize quando quiser.
+
+28
+00:03:47,955 --> 00:03:48,968
+Passo 8 — Ao baixar o jogo, a capa oficial aparece automaticamente!
+
+29
+00:03:48,968 --> 00:04:06,617
+O modo padrão (sob demanda) economiza espaço no seu HD.
+
+30
+00:04:07,589 --> 00:04:15,399
+Quer todas as capas de vez? Enter → PROCURAR MÍDIAS DE JOGO
+
+31
+00:04:15,399 --> 00:04:22,696
+→ BAIXAR AGORA (aviso: ocupa mais espaço em disco e leva tempo).
+
+32
+00:04:23,689 --> 00:04:30,105
+Passo 9 — Enter → JOGOS INSTALADOS (ou aba INSTALLED):
+
+33
+00:04:30,105 --> 00:04:39,551
+acesso direto aos jogos já baixados — abrem na hora, até offline!
+
+34
+00:04:40,522 --> 00:04:52,448
+Passo 10 — Enter → AJUSTES DE INTERFACE → MODO DE TELA → MODO JANELA:
+
+35
+00:04:52,448 --> 00:05:02,908
+minimize enquanto baixa e volte para Tela Cheia pelo mesmo lugar.
+
+36
+00:05:03,889 --> 00:05:17,206
+Dicas Xbox 360 no PC: se pedir DirectX/Visual C++, clique Sim!
+
+37
+00:05:17,206 --> 00:05:31,848
+2 discos (GTA V) instalam sozinhos · Teclado no jogo: WASD, Ç, ~, X.
+
+38
+00:05:32,889 --> 00:05:40,831
+Sair do jogo: Esc (teclado) ou Select + Start (controle).
+
+39
+00:05:40,831 --> 00:05:46,694
+Fechar o aplicativo: Enter → SAIR (no final do Menu Principal).
+
+40
+00:05:47,722 --> 00:06:03,125
+Tudo pronto para jogar Xbox 360 no seu PC!
+
+41
+00:06:03,125 --> 00:06:07,009
+Assista ao Vídeo 2 abaixo para mapear controle/teclado e liberar espaço.
+
