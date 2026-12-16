@@ -1,0 +1,172 @@
+1
+00:00:00,472 --> 00:00:08,219
+Aprenda passo a passo a instalar e jogar PlayStation 2
+
+2
+00:00:08,219 --> 00:00:11,217
+direto no seu computador ou notebook com Windows.
+
+3
+00:00:12,189 --> 00:00:17,486
+No computador, abra a página de acesso do PlayStation 2
+
+4
+00:00:17,486 --> 00:00:24,939
+e clique na opção PC ou Notebook (somente Windows).
+
+5
+00:00:25,855 --> 00:00:36,323
+Tudo já vem pronto em um único app (já com BIOS pronta)!
+
+6
+00:00:36,323 --> 00:00:39,504
+Clique no botão verde BAIXAR APLICATIVO DOS JOGOS.
+
+7
+00:00:40,489 --> 00:00:53,066
+Aviso do navegador? É normal e seguro!
+
+8
+00:00:53,066 --> 00:00:56,273
+Clique em ⋯ → Manter → Mostrar mais → Manter mesmo assim.
+
+9
+00:00:57,255 --> 00:01:09,064
+Aviso azul do Windows? É normal e seguro — não é vírus!
+
+10
+00:01:09,064 --> 00:01:19,949
+Ele aparece só porque o app é baixado fora da loja da Microsoft.
+
+11
+00:01:19,949 --> 00:01:26,177
+Clique em Mais informações → Executar assim mesmo.
+
+12
+00:01:27,155 --> 00:01:36,490
+Sem precisar extrair! Clique em Instalar → Sim no Windows.
+
+13
+00:01:36,490 --> 00:01:40,934
+Ele baixa tudo sozinho e cria o atalho na Área de Trabalho.
+
+14
+00:01:41,922 --> 00:01:49,799
+Passo 1 — Login (só na 1ª vez): digite o e-mail e a senha
+
+15
+00:01:49,799 --> 00:01:54,829
+da Área do Cliente e clique em Entrar.
+
+16
+00:01:55,822 --> 00:02:08,009
+Passo 2 — Selecione PlayStation 2 na tela inicial.
+
+17
+00:02:08,009 --> 00:02:15,265
+Teclado: X confirma · Z volta · Enter abre o Menu.
+
+18
+00:02:16,255 --> 00:02:25,395
+Passo 3 — Tela de seleção de jogos do PlayStation 2.
+
+19
+00:02:25,395 --> 00:02:32,586
+Os jogos ficam na nuvem e só baixam quando você escolher.
+
+20
+00:02:33,555 --> 00:02:44,309
+Passo 4 — Buscar jogo específico: aperte S (teclado) ou Y (controle),
+
+21
+00:02:44,309 --> 00:02:48,844
+digite o nome do jogo (ex.: Crazy Taxi) e confirme.
+
+22
+00:02:49,822 --> 00:02:59,378
+Passo 5 — Versões do jogo: são regiões e idiomas disponíveis
+
+23
+00:02:59,378 --> 00:03:08,900
+(USA, EU, JP). Se houver PT/BR ou dublado, dê preferência!
+
+24
+00:03:09,889 --> 00:03:12,034
+Passo 6 — Confirme na versão → SIM para baixar.
+
+25
+00:03:12,034 --> 00:03:24,228
+Clique em CONTINUAR EM SEGUNDO PLANO para continuar navegando!
+
+26
+00:03:25,222 --> 00:03:33,568
+Passo 7 — Enter → FILA DE DOWNLOADS: acompanhe ao vivo,
+
+27
+00:03:33,568 --> 00:03:42,569
+enfileire vários jogos, pause, retome ou priorize quando quiser.
+
+28
+00:03:43,555 --> 00:03:44,568
+Passo 8 — Ao baixar o jogo, a capa oficial aparece automaticamente!
+
+29
+00:03:44,568 --> 00:04:03,180
+O modo padrão (sob demanda) economiza espaço no seu HD.
+
+30
+00:04:04,155 --> 00:04:17,136
+Passo 9 — Download concluído? Aperte Enter ou X para jogar na hora!
+
+31
+00:04:17,136 --> 00:04:26,345
+Já abre pronto no emulador com BIOS e controles. Esc sai do jogo.
+
+32
+00:04:27,322 --> 00:04:35,132
+Quer todas as capas de vez? Enter → PROCURAR MÍDIAS DE JOGO
+
+33
+00:04:35,132 --> 00:04:42,429
+→ BAIXAR AGORA (aviso: ocupa mais espaço em disco e leva tempo).
+
+34
+00:04:43,422 --> 00:04:49,838
+Passo 10 — Enter → JOGOS INSTALADOS (ou aba INSTALLED):
+
+35
+00:04:49,838 --> 00:04:59,284
+acesso direto aos jogos já baixados — abrem na hora, até offline!
+
+36
+00:05:00,255 --> 00:05:12,181
+Passo 11 — Enter → AJUSTES DE INTERFACE → MODO DE TELA → MODO JANELA:
+
+37
+00:05:12,181 --> 00:05:22,641
+minimize enquanto baixa e volte para Tela Cheia pelo mesmo lugar.
+
+38
+00:05:23,622 --> 00:05:41,616
+Dicas PS2 no PC: 1) BIOS já pronta! 2) 2 discos: F1 → Change Disc → Disco 2.
+
+39
+00:05:41,616 --> 00:05:58,117
+3) Teclado: WASD anda · TFGH câmera · K ✕ · L ○ · J □ · I △ · Enter Start.
+
+40
+00:05:59,155 --> 00:06:08,256
+Sair do jogo: Esc (teclado) ou Select + Start (controle).
+
+41
+00:06:08,256 --> 00:06:14,119
+Fechar o aplicativo: Enter → SAIR (no final do Menu Principal).
+
+42
+00:06:15,155 --> 00:06:29,555
+Tudo pronto para jogar PlayStation 2 no seu PC!
+
+43
+00:06:29,555 --> 00:06:33,439
+Assista ao Vídeo 2 abaixo para mapear controle/teclado e liberar espaço.
+
