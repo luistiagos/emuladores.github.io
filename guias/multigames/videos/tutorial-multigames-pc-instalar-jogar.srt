@@ -1,0 +1,172 @@
+1
+00:00:00,472 --> 00:00:09,911
+Aprenda passo a passo a instalar e jogar o Sistema Multigames
+
+2
+00:00:09,911 --> 00:00:12,936
+direto no seu computador ou notebook com Windows.
+
+3
+00:00:13,889 --> 00:00:19,329
+No computador, abra a página de acesso do Sistema Multigames
+
+4
+00:00:19,329 --> 00:00:26,783
+e clique na opção PC ou Notebook (somente Windows).
+
+5
+00:00:27,722 --> 00:00:39,153
+Tudo já vem pronto em um único app (consoles, emuladores e BIOS)!
+
+6
+00:00:39,153 --> 00:00:42,334
+Clique no botão verde BAIXAR APLICATIVO DOS JOGOS.
+
+7
+00:00:43,322 --> 00:00:55,899
+Aviso do navegador? É normal e seguro!
+
+8
+00:00:55,899 --> 00:00:59,106
+Clique em ⋯ → Manter → Mostrar mais → Manter mesmo assim.
+
+9
+00:01:00,089 --> 00:01:11,898
+Aviso azul do Windows? É normal e seguro — não é vírus!
+
+10
+00:01:11,898 --> 00:01:22,783
+Ele aparece só porque o app é baixado fora da loja da Microsoft.
+
+11
+00:01:22,783 --> 00:01:29,011
+Clique em Mais informações → Executar assim mesmo.
+
+12
+00:01:29,989 --> 00:01:39,324
+Sem precisar extrair! Clique em Instalar → Sim no Windows.
+
+13
+00:01:39,324 --> 00:01:43,768
+Ele baixa tudo sozinho e cria o atalho na Área de Trabalho.
+
+14
+00:01:44,755 --> 00:01:52,632
+Passo 1 — Login (só na 1ª vez): digite o e-mail e a senha
+
+15
+00:01:52,632 --> 00:01:57,662
+da Área do Cliente e clique em Entrar.
+
+16
+00:01:58,655 --> 00:02:09,279
+Passo 2 — Escolha qualquer console na tela inicial.
+
+17
+00:02:09,279 --> 00:02:19,517
+Teclado: X confirma · Z volta · Enter abre o Menu.
+
+18
+00:02:20,489 --> 00:02:29,251
+Passo 3 — Tela de seleção de jogos do console escolhido.
+
+19
+00:02:29,251 --> 00:02:36,442
+Os jogos ficam na nuvem e só baixam quando você escolher.
+
+20
+00:02:37,422 --> 00:02:47,031
+Passo 4 — Buscar jogo específico: aperte S (teclado) ou Y (controle),
+
+21
+00:02:47,031 --> 00:02:52,399
+digite o nome do jogo (ex.: Mario Kart 64) e confirme.
+
+22
+00:02:53,389 --> 00:03:02,451
+Passo 5 — Versões do jogo: regiões e idiomas disponíveis
+
+23
+00:03:02,451 --> 00:03:11,855
+(USA, EU, JP). Se houver PT/BR ou dublado, dê preferência!
+
+24
+00:03:12,822 --> 00:03:14,967
+Passo 6 — Confirme na versão → SIM para baixar.
+
+25
+00:03:14,967 --> 00:03:24,036
+Clique em CONTINUAR EM SEGUNDO PLANO para continuar navegando!
+
+26
+00:03:25,022 --> 00:03:32,534
+Passo 7 — Enter → FILA DE DOWNLOADS: acompanhe ao vivo,
+
+27
+00:03:32,534 --> 00:03:40,051
+enfileire vários jogos, pause, retome ou priorize quando quiser.
+
+28
+00:03:41,022 --> 00:03:41,996
+Passo 8 — Ao baixar o jogo, a capa oficial aparece automaticamente!
+
+29
+00:03:41,996 --> 00:03:57,067
+O modo padrão (sob demanda) economiza espaço no seu HD.
+
+30
+00:03:58,055 --> 00:04:10,476
+Passo 9 — Download concluído? Aperte Enter ou X para jogar na hora!
+
+31
+00:04:10,476 --> 00:04:19,217
+Já abre pronto no emulador com controles configurados. Esc sai do jogo.
+
+32
+00:04:20,189 --> 00:04:27,999
+Quer todas as capas de vez? Enter → PROCURAR MÍDIAS DE JOGO
+
+33
+00:04:27,999 --> 00:04:35,296
+→ BAIXAR AGORA (aviso: ocupa mais espaço em disco e leva tempo).
+
+34
+00:04:36,289 --> 00:04:41,625
+Passo 10 — Enter → JOGOS INSTALADOS (ou aba INSTALLED):
+
+35
+00:04:41,625 --> 00:04:50,628
+acesso direto aos jogos já baixados — abrem na hora, até offline!
+
+36
+00:04:51,622 --> 00:05:01,009
+Passo 11 — Enter → AJUSTES DE INTERFACE → MODO DE TELA → MODO JANELA:
+
+37
+00:05:01,009 --> 00:05:10,062
+minimize enquanto baixa e volte para Tela Cheia pelo mesmo lugar.
+
+38
+00:05:11,055 --> 00:05:28,645
+Dicas Multigames: 1) BIOS prontas! 2) F1 menu/discos · F2/F4 saves · Espaço acelera.
+
+39
+00:05:28,645 --> 00:05:47,061
+3) Teclado: Clássicos = Setas + X Z Q S · 3D = WASD + K L J I · Enter Start.
+
+40
+00:05:48,089 --> 00:05:57,190
+Sair do jogo: Esc (teclado) ou Select + Start (controle).
+
+41
+00:05:57,190 --> 00:06:03,053
+Fechar o aplicativo: Enter → SAIR (no final do Menu Principal).
+
+42
+00:06:04,089 --> 00:06:20,325
+Tudo pronto para jogar o Sistema Multigames no seu PC!
+
+43
+00:06:20,325 --> 00:06:24,209
+Assista ao Vídeo 2 abaixo para mapear controle/teclado e liberar espaço.
+

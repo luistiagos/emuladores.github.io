@@ -1,0 +1,72 @@
+1
+00:00:00,472 --> 00:00:07,489
+Dicas essenciais do Sistema Multigames no PC:
+
+2
+00:00:07,489 --> 00:00:15,722
+mapear controle e teclado, 2 jogadores, espaço, saves e manual.
+
+3
+00:00:16,689 --> 00:00:27,235
+Conecte o controle ANTES de abrir o aplicativo.
+
+4
+00:00:27,235 --> 00:00:31,015
+Se ele já mexe nos menus, não precisa mapear nada!
+
+5
+00:00:31,989 --> 00:00:43,499
+Enter → AJUSTES DE CONTROLE → MAPEAMENTO DO CONTROLE.
+
+6
+00:00:43,499 --> 00:00:50,612
+Hotkey = SELECT (ou pule segurando 1s). Nunca START nem L2!
+
+7
+00:00:51,655 --> 00:00:58,254
+Prefere jogar no teclado? Enter → AJUSTES DE CONTROLE
+
+8
+00:00:58,254 --> 00:01:08,715
+→ MAPEAMENTO DO TECLADO → escolha o console e defina suas teclas!
+
+9
+00:01:09,689 --> 00:01:18,918
+2 jogadores: AJUSTES DE CONTROLE → PRIORIDADE DOS CONTROLADORES.
+
+10
+00:01:18,918 --> 00:01:25,994
+Defina CONTROLE #1 e #2 para jogar de dois no mesmo PC!
+
+11
+00:01:26,989 --> 00:01:37,079
+Liberar espaço: Delete no jogo → EXCLUIR ROM (MANTER NO CATÁLOGO).
+
+12
+00:01:37,079 --> 00:01:46,146
+Libera espaço do disco, mantém o jogo na lista e guarda seus saves!
+
+13
+00:01:47,189 --> 00:01:57,344
+Salvar: use o menu do próprio jogo (ou F2/F4 nos clássicos).
+
+14
+00:01:57,344 --> 00:02:04,171
+Atualização disponível → Atualizar agora (nunca apaga nada!).
+
+15
+00:02:05,189 --> 00:02:14,303
+Manual completo no app: Backspace → VISUALIZAR MANUAL DO USUÁRIO.
+
+16
+00:02:14,303 --> 00:02:21,129
+Travou em algum passo? Chame nosso suporte no WhatsApp!
+
+17
+00:02:22,155 --> 00:02:29,641
+Tudo configurado! Aproveite o Sistema Multigames no PC.
+
+18
+00:02:29,641 --> 00:02:34,137
+Qualquer dúvida, nossa equipe está no WhatsApp. Bom jogo!
+
