@@ -1,0 +1,144 @@
+1
+00:00:00,422 --> 00:00:06,135
+Agora ficou muito mais fácil jogar os clássicos na Smart TV Samsung.
+
+2
+00:00:06,135 --> 00:00:12,925
+Mesmo sem Android (sistema Tizen) — direto pelo navegador Internet.
+
+3
+00:00:13,989 --> 00:00:18,569
+No controle remoto da TV Samsung, aperte o botão Casinha (Home)
+
+4
+00:00:18,569 --> 00:00:21,073
+para abrir a barra de aplicativos embaixo da tela.
+
+5
+00:00:21,889 --> 00:00:29,453
+Selecione o app "Internet" (ícone roxo e azul) e aperte OK.
+
+6
+00:00:29,453 --> 00:00:33,949
+Se não aparecer na barra, entre em "APPS" à esquerda e busque.
+
+7
+00:00:34,789 --> 00:00:39,252
+Clique na barra de endereços no topo da TV e digite:
+
+8
+00:00:39,252 --> 00:00:43,462
+https://play.digitalstoregames.com/
+
+9
+00:00:44,289 --> 00:00:49,312
+Dica: clique na estrela (★) lá em cima à direita
+
+10
+00:00:49,312 --> 00:00:53,040
+para salvar nos Favoritos e abrir com 1 clique depois.
+
+11
+00:00:53,855 --> 00:00:59,909
+Na primeira visita, entre com sua conta da Área de Membros
+
+12
+00:00:59,909 --> 00:01:04,496
+usando e-mail e senha (só precisa entrar uma vez).
+
+13
+00:01:05,321 --> 00:01:10,162
+Ou clique em "Entrar com o celular (QR code)" para liberar
+
+14
+00:01:10,162 --> 00:01:13,824
+apontando a câmera do celular, sem digitar na TV.
+
+15
+00:01:14,655 --> 00:01:16,892
+Na tela inicial, escolha o console desejado com o direcional
+
+16
+00:01:16,892 --> 00:01:26,611
+(por exemplo, Super Nintendo) e aperte OK.
+
+17
+00:01:27,455 --> 00:01:32,960
+Navegue pelas capas ou clique na lupa (Buscar) no topo
+
+18
+00:01:32,960 --> 00:01:35,815
+para encontrar qualquer jogo pelo nome.
+
+19
+00:01:37,955 --> 00:01:42,939
+Clique na capa do jogo escolhido (ex.: Super Mario Kart)
+
+20
+00:01:42,939 --> 00:01:44,336
+para carregar e abrir na hora.
+
+21
+00:01:45,221 --> 00:01:48,018
+Em poucos segundos o jogo inicia pronto para jogar na Smart TV
+
+22
+00:01:48,018 --> 00:01:50,026
+com um controle conectado.
+
+23
+00:01:50,954 --> 00:01:59,846
+Conecte um controle Bluetooth (Configurações > Bluetooth) ou USB na TV.
+
+24
+00:01:59,846 --> 00:02:05,879
+Para pausar e salvar: aperte Select + X (ou LT / L2 + Analógico Esq.).
+
+25
+00:02:06,987 --> 00:02:17,364
+No menu de pausa, clique em "Save States" e depois em "Salvar"
+
+26
+00:02:17,364 --> 00:02:18,136
+para guardar sua partida exatamente neste ponto.
+
+27
+00:02:18,954 --> 00:02:23,209
+Mesmo avançando ou saindo da pista depois, seu ponto salvo
+
+28
+00:02:23,209 --> 00:02:26,442
+continua guardado no navegador.
+
+29
+00:02:27,287 --> 00:02:33,755
+Para restaurar, abra "Save States" novamente e clique em
+
+30
+00:02:33,755 --> 00:02:38,618
+"Carregar" — você volta na hora para o ponto salvo.
+
+31
+00:02:39,454 --> 00:02:42,758
+Para trocar de jogo, abra o menu de pausa
+
+32
+00:02:42,758 --> 00:02:44,533
+e clique em "Voltar ao catálogo".
+
+33
+00:02:45,421 --> 00:02:51,709
+Na barra inferior, clique em "Recentes" para acessar
+
+34
+00:02:51,709 --> 00:02:55,749
+seus últimos jogos com apenas 1 clique.
+
+35
+00:02:59,821 --> 00:03:06,083
+Pronto! Salve o site nos Favoritos da TV Samsung,
+
+36
+00:03:06,083 --> 00:03:09,759
+conecte seu controle e bom divertimento!
+
