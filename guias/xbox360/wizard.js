@@ -235,7 +235,7 @@
       sub: "Você usa o celular Android e um cabo OTG para colocar a Aurora pronta no pendrive. Ao ligar o Xbox 360 RGH com esse pendrive, ele já abre direto na Aurora.",
       requirements: [
         "Um <strong>celular Android</strong> com o app gratuito <strong>ZArchiver</strong> (mostramos como instalar no vídeo)",
-        "Um <strong>cabo OTG / adaptador</strong> e um <strong>pendrive ou HD externo</strong> em FAT32",
+        "Um <strong>cabo OTG / adaptador</strong> e um <strong>pendrive vazio</strong> de até 32 GB, em FAT32",
         "No modo RGH, <strong>não precisa</strong> de BadAvatar e nem da versão 17559"
       ],
       showVersionHelp: false,
@@ -244,9 +244,9 @@
       setupDesc: "Mostra do zero como baixar o pacote Aurora RGH (28 MB), extrair direto na raiz do pendrive pelo ZArchiver, ejetar com segurança e ligar no Xbox.",
       setupVideo: VIDEOS.rghCelPreparo,
       setupAlert: {
-        type: "success",
-        title: "No RGH é só plugar e ligar",
-        text: "Ao ligar o Xbox 360 RGH com esse pendrive conectado, ele já lê o arquivo launch.ini e abre direto na Aurora — pronto para receber jogos pelo cabo OTG ou pelo Wi-Fi."
+        type: "warn",
+        title: "Não use o HD ou pendrive que já tem seus jogos",
+        text: "O celular pode pedir para <strong>formatar</strong> o dispositivo, e isso <strong>apaga tudo</strong> o que está nele. Use um pendrive vazio. Se esse aviso aparecer em um HD ou pendrive com jogos, <strong>não aceite</strong> e tire do celular. Com a Aurora pronta no pendrive, é só plugar no Xbox RGH e ligar."
       },
       extraSection: {
         pill: "Próximo passo · Colocar jogos",
