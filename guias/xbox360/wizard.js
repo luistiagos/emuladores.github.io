@@ -544,7 +544,15 @@
       '<div class="pc-inline-note" role="note">' +
         "<strong>PC ou Celular:</strong> escolha abaixo como o seu Xbox liga — nas próximas etapas você escolhe se vai fazer pelo <strong>computador Windows</strong> ou direto pelo <strong>celular Android</strong>." +
       "</div>" +
+      '<div class="alert alert-warn req-box" role="note">' +
+        "<strong>Antes do teste:</strong> " +
+        "Xbox desligado, sem CD na bandeja e sem pendrive ou HD externo ligado." +
+      "</div>" +
       renderVideoCard(VIDEOS.identificar, true) +
+      '<div class="alert alert-warn" role="note">' +
+        "<strong>Ficou tela preta?</strong> " +
+        "Veja se não ficou um CD dentro e repita o teste. Continuou preta sem CD: toque em <strong>RGH / JTAG</strong>." +
+      "</div>" +
       '<h2 class="choice-prompt">Assistiu ao vídeo? Agora toque no que aconteceu no seu Xbox:</h2>' +
       '<div class="choices">' +
         '<button type="button" class="choice-btn" data-action="go" data-step="lt-dispositivo">' +
