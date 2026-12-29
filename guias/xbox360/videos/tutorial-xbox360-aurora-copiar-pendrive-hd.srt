@@ -1,0 +1,120 @@
+1
+00:00:00,422 --> 00:00:05,538
+Olá! Veja como copiar um jogo do pendrive direto para o HD interno
+
+2
+00:00:05,538 --> 00:00:12,079
+do Xbox 360 pela própria Aurora, sem PC, sem celular e sem internet.
+
+3
+00:00:13,155 --> 00:00:20,120
+Com o pendrive espetado e a Aurora aberta, aperte Back para abrir System.
+
+4
+00:00:20,120 --> 00:00:24,981
+Depois, em File Manager (gerenciador de arquivos), aperte A.
+
+5
+00:00:26,022 --> 00:00:30,876
+Na lista de discos, desça até Usb0 (seu pendrive)
+
+6
+00:00:30,876 --> 00:00:32,182
+e aperte A para abrir.
+
+7
+00:00:33,122 --> 00:00:40,999
+Entre em games (ou Content > 0000000000000000), destaque a pasta do jogo
+
+8
+00:00:40,999 --> 00:00:43,463
+e aperte o botão azul X para marcar.
+
+9
+00:00:44,422 --> 00:00:51,320
+Aperte a seta para a esquerda, escolha o ícone de Copiar (duas folhas)
+
+10
+00:00:51,320 --> 00:00:55,688
+e aperte A. Vai aparecer o aviso confirmando a cópia.
+
+11
+00:00:56,622 --> 00:01:00,892
+Aperte RB para mudar para a aba da direita.
+
+12
+00:01:00,892 --> 00:01:07,185
+Confira o espaço livre em Hdd1 (HD interno) e aperte A.
+
+13
+00:01:08,022 --> 00:01:11,875
+Dentro de Hdd1, abra a pasta Games.
+
+14
+00:01:11,875 --> 00:01:16,606
+(Se veio de Content, abra Content > 0000000000000000.)
+
+15
+00:01:17,622 --> 00:01:27,087
+Não tem a pasta Games? Seta para a esquerda, 1º ícone (Nova Pasta),
+
+16
+00:01:27,087 --> 00:01:28,784
+digite Games e confirme.
+
+17
+00:01:29,622 --> 00:01:37,733
+Na pasta de destino, seta para a esquerda, ícone de Colar (prancheta) e A.
+
+18
+00:01:37,733 --> 00:01:41,396
+Na confirmação, mude para Yes e aperte A.
+
+19
+00:01:42,389 --> 00:01:49,120
+Aguarde chegar em 100% sem desligar o Xbox nem tirar o pendrive.
+
+20
+00:01:49,120 --> 00:01:53,616
+Quando aparecer o aviso de conclusão embaixo, a cópia terminou.
+
+21
+00:01:54,722 --> 00:01:58,849
+Aperte B para voltar à tela inicial da Aurora.
+
+22
+00:01:58,849 --> 00:02:02,967
+Aperte Start e entre em Content para abrir Manage Paths.
+
+23
+00:02:04,022 --> 00:02:13,016
+Se Hdd1\Games não estiver na lista: Add > Change > Hdd1 > Games
+
+24
+00:02:13,016 --> 00:02:15,976
+e aperte o botão amarelo Y para selecionar.
+
+25
+00:02:17,022 --> 00:02:22,266
+Confira o caminho em Hdd1\Games, mantenha Depth em 2
+
+26
+00:02:22,266 --> 00:02:24,171
+e aperte A em Save para salvar.
+
+27
+00:02:25,222 --> 00:02:29,844
+Por fim, aperte A em Scan Now para atualizar a lista.
+
+28
+00:02:29,844 --> 00:02:35,681
+Em instantes o jogo aparece pronto na Aurora!
+
+29
+00:02:36,822 --> 00:02:43,071
+Tudo pronto! Agora o jogo roda direto do HD interno.
+
+30
+00:02:43,071 --> 00:02:53,479
+Bloqueado/LT: mantenha o pendrive só p/ abrir a Aurora. Bom jogo!
+
