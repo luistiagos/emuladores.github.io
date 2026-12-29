@@ -111,6 +111,14 @@
       duration: "1:56 min",
       aria: "Reproduzir vídeo: Trocar Jogos enviados pela rede via FTP",
       alt: "Miniatura do vídeo Trocar Jogos enviados pela rede via FTP"
+    },
+    copiarPendriveHd: {
+      src: "videos/tutorial-xbox360-aurora-copiar-pendrive-hd.mp4",
+      poster: "videos/tutorial-xbox360-aurora-copiar-pendrive-hd.jpg",
+      header: "Copiar jogos do Pendrive para o HD Interno direto na Aurora",
+      duration: "2:54 min",
+      aria: "Reproduzir vídeo: Copiar jogos do pendrive para o HD interno do Xbox 360 direto na Aurora",
+      alt: "Miniatura do vídeo Copiar jogos do Pendrive para o HD Interno direto na Aurora"
     }
   };
 
@@ -140,6 +148,7 @@
       editDesc: "Só precisa assistir este vídeo <strong>depois</strong>, quando o espaço encher e você quiser apagar um jogo para colocar outro — sem precisar formatar nem refazer a configuração.",
       editVideo: VIDEOS.trocarPendrive,
       editNote: "Requer o pendrive ou HD externo já preparado no vídeo de configuração inicial acima.",
+      showCopyToHddTip: true,
       backStep: "lt-destino"
     },
     "lt-ftp": {
@@ -223,6 +232,7 @@
       editVideo: VIDEOS.trocarPendrive,
       editNote: "Requer o pendrive/HD já preparado no vídeo acima. Obs. para RGH: ao terminar, basta espetar o pendrive no Xbox e ligar normalmente (não precisa desligar a internet).",
       showFtpTip: true,
+      showCopyToHddTip: true,
       backStep: "rgh-preparo-dispositivo"
     },
     "rgh-celular-preparo": {
@@ -333,6 +343,7 @@
       editDesc: "Quando o pendrive encher, veja como apagar apenas o jogo antigo pelo ZArchiver (sem tocar nas pastas Aurora/BadUpdatePayload) e colocar outro.",
       editVideo: VIDEOS.celTrocar,
       editNote: "Use só quando precisar liberar espaço no pendrive para colocar um jogo novo.",
+      showCopyToHddTip: true,
       backStep: "lt-celular-destino"
     },
     "rgh-celular-ftp": {
@@ -394,6 +405,7 @@
       editDesc: "Quando o espaço encher, veja como apagar um jogo antigo direto pelo ZArchiver mantendo sua Aurora intacta.",
       editVideo: VIDEOS.celTrocar,
       editNote: "Use só quando o pendrive encher e você quiser trocar algum jogo.",
+      showCopyToHddTip: true,
       backStep: "rgh-metodo"
     },
     "trocar-celular": {
@@ -433,6 +445,19 @@
       video: VIDEOS.trocarFtp,
       note: "Este vídeo é para quem já tem a Aurora funcionando na rede. Se ainda não configurou, clique em \"Fazer configuração inicial\" abaixo.",
       backStep: "troca-metodo"
+    },
+    "copiar-pendrive-hd": {
+      id: "copiar-pendrive-hd",
+      label: "Copiar do Pendrive para o HD Interno (Aurora)",
+      chips: ["Já tem Aurora", "Direto na TV (Sem PC / Sem Celular)"],
+      badge: "Copiar para o HD Interno · Direto na Aurora",
+      title: "Copiar jogos do Pendrive para o HD Interno pela Aurora",
+      sub: "Com o pendrive espetado e a Aurora aberta na TV, copie qualquer jogo para o HD interno usando só o controle — sem computador, sem celular e 100% offline.",
+      isQuickSwap: true,
+      noDownload: true,
+      video: VIDEOS.copiarPendriveHd,
+      note: "Aguarde a cópia chegar em 100% sem desligar o Xbox nem tirar o pendrive. No Bloqueado/LT (BadAvatar), continue usando o pendrive apenas ao ligar (offline) para abrir a Aurora — mas você já pode apagar esse jogo do pendrive para liberar espaço.",
+      backStep: "start"
     }
   };
 
@@ -573,6 +598,9 @@
       '<div class="shortcut-wrap">' +
         '<button type="button" class="shortcut-btn" data-action="go" data-step="troca-metodo">' +
           "Já fiz a configuração antes — só quero trocar de jogo &rarr;" +
+        "</button>" +
+        '<button type="button" class="shortcut-btn" style="margin-top:10px;" data-action="result" data-flow="copiar-pendrive-hd">' +
+          "Já tenho jogos no pendrive — copiar para o HD interno pela Aurora &rarr;" +
         "</button>" +
       "</div>"
     );
@@ -787,6 +815,10 @@
     if (!flow) return renderStart();
 
     if (flow.isQuickSwap) {
+      var quickNavHtml = flow.backStep === "start"
+        ? '<button type="button" class="nav-btn" data-action="go" data-step="start">&larr; Voltar ao início</button>'
+        : '<button type="button" class="nav-btn" data-action="go" data-step="troca-metodo">&larr; Voltar</button>' +
+          '<button type="button" class="nav-btn" data-action="go" data-step="start">Fazer configuração inicial</button>';
       return (
         '<span class="stage-badge">' + flow.badge + "</span>" +
         '<h1 class="stage-title">' + flow.title + "</h1>" +
@@ -797,10 +829,9 @@
           "<strong>Atenção</strong>" +
           flow.note +
         "</div>" +
-        (flow.isMobile ? "" : renderDownloadSection(true)) +
+        (flow.isMobile || flow.noDownload ? "" : renderDownloadSection(true)) +
         '<div class="nav-row">' +
-          '<button type="button" class="nav-btn" data-action="go" data-step="troca-metodo">&larr; Voltar</button>' +
-          '<button type="button" class="nav-btn" data-action="go" data-step="start">Fazer configuração inicial</button>' +
+          quickNavHtml +
         "</div>"
       );
     }
@@ -862,6 +893,14 @@
         "</div>"
       : "";
 
+    var copyToHddTipHtml = flow.showCopyToHddTip
+      ? '<div class="alert alert-info" role="note">' +
+          "<strong>Quer copiar um jogo do pendrive para o HD interno do Xbox?</strong>" +
+          "Você pode copiar qualquer jogo do pendrive direto para o HD interno pela própria Aurora na TV, usando só o controle — sem computador, sem celular e sem internet." +
+          '<div><button type="button" class="tip-action-btn" data-action="result" data-flow="copiar-pendrive-hd">Ver vídeo copiando do pendrive para o HD interno &rarr;</button></div>' +
+        "</div>"
+      : "";
+
     var downloadHtml = renderDownloadSection(false, flow.downloadType);
     var setupBadgeNum = flow.downloadType === "catalog-only" ? "1º Passo" : "2º Passo";
     var backStep = flow.id === "rgh-pendrive" && state.rghBackToMetodo ? "rgh-metodo" : flow.backStep;
@@ -907,6 +946,7 @@
 
       ftpTipHtml +
       celOtgTipHtml +
+      copyToHddTipHtml +
 
       '<div class="nav-row">' +
         '<button type="button" class="nav-btn" data-action="go" data-step="' + backStep + '">&larr; Voltar uma etapa</button>' +
