@@ -528,11 +528,11 @@
         '<section id="download-badavatar" class="video-section" aria-labelledby="titulo-download-ba">' +
           '<span class="video-step-pill">1º Passo · Pacote BadAvatar no Celular</span>' +
           '<h2 id="titulo-download-ba" class="video-section-title">Baixar o pacote BadAvatar 1.3</h2>' +
-          '<p class="video-section-desc">Este é o pacote único (~349 MB) que prepara o pendrive com o desbloqueio, a Aurora e <strong>Street Fighter II</strong> pronto para testar.</p>' +
+          '<p class="video-section-desc">Este é o pacote único (~301 MB) que prepara o pendrive com o desbloqueio, a Aurora e <strong>Street Fighter II</strong> pronto para testar.</p>' +
           '<a class="btn" href="' + BADAVATAR_URL + '" target="_blank" rel="noopener">' +
             "&#11015; Baixar pacote BadAvatar 1.3 (badavatar-1.3.zip)" +
           "</a>" +
-          '<p class="download-meta">Arquivo oficial (~349 MB) · Baixe no celular e extraia na raiz do pendrive seguindo o vídeo abaixo.</p>' +
+          '<p class="download-meta">Arquivo oficial (~301 MB) · Baixe no celular e extraia na raiz do pendrive seguindo o vídeo abaixo.</p>' +
         "</section>"
       );
     }
