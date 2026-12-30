@@ -1,0 +1,200 @@
+1
+00:00:00,422 --> 00:00:04,169
+Aprenda passo a passo a instalar e usar o Retro Game System
+
+2
+00:00:04,169 --> 00:00:11,987
+no seu celular Android — tudo pronto em um único aplicativo!
+
+3
+00:00:12,922 --> 00:00:17,450
+Passo 1 — Na página do Sistema Multigames,
+
+4
+00:00:17,450 --> 00:00:19,733
+toque em Celular ou Tablet Android.
+
+5
+00:00:20,205 --> 00:00:24,944
+Toque no botão verde BAIXAR RETRO GAME SYSTEM (.APK).
+
+6
+00:00:24,944 --> 00:00:30,638
+Se der 'app não instalado', use a opção de 32 bits logo abaixo.
+
+7
+00:00:31,105 --> 00:00:39,763
+Aviso do navegador? É normal e seguro (fora da Play Store).
+
+8
+00:00:39,763 --> 00:00:43,178
+Toque em Fazer o download mesmo assim e depois em Abrir.
+
+9
+00:00:43,755 --> 00:00:47,893
+Se pedir permissão: toque em Configurações
+
+10
+00:00:47,893 --> 00:00:50,383
+e ative a chave Permitir desta fonte.
+
+11
+00:00:53,205 --> 00:00:56,301
+Toque em Instalar, aguarde concluir
+
+12
+00:00:56,301 --> 00:00:58,870
+e toque em Abrir para iniciar o aplicativo.
+
+13
+00:01:02,822 --> 00:01:07,194
+Passo 2 — Login (só na 1ª vez): digite o e-mail e a senha
+
+14
+00:01:07,194 --> 00:01:12,044
+da Área de Membros para liberar o aplicativo.
+
+15
+00:01:14,372 --> 00:01:21,380
+Toque em Entrar. Se precisar, use Esqueci minha senha.
+
+16
+00:01:22,022 --> 00:01:30,081
+Passo 3 — Barra de baixo: Início (recentes e sugestões)
+
+17
+00:01:30,081 --> 00:01:31,634
+e Favoritos (ícone de coração).
+
+18
+00:01:32,072 --> 00:01:39,376
+Sistemas (controle): todos os consoles · Jogos salvos (disco):
+
+19
+00:01:39,376 --> 00:01:46,320
+jogos baixados · Buscar (lupa): pesquise pelo nome.
+
+20
+00:01:46,889 --> 00:01:49,360
+Dica: vire o celular na horizontal para ver o app mais amplo,
+
+21
+00:01:49,360 --> 00:02:00,290
+com o menu na lateral esquerda e o carrossel de consoles na tela!
+
+22
+00:02:00,922 --> 00:02:08,109
+Passo 4 — Os jogos ficam na nuvem e só baixam quando escolher.
+
+23
+00:02:08,109 --> 00:02:12,448
+Toque em Buscar e digite o nome (ex.: Super Mario World).
+
+24
+00:02:19,005 --> 00:02:24,668
+Toque na capa → Salvar (se houver versões, prefira PT/USA).
+
+25
+00:02:24,668 --> 00:02:31,417
+Acompanhe na fila de Salvamentos — baixa em segundo plano!
+
+26
+00:02:31,905 --> 00:02:38,145
+Download Concluído? Toque em Jogar para abrir na hora!
+
+27
+00:02:38,789 --> 00:02:42,523
+Passo 5 — Vire o celular de lado para jogar em tela cheia!
+
+28
+00:02:42,523 --> 00:02:52,138
+Para pausar, segure o botão Menu (≡) no canto inferior direito.
+
+29
+00:02:52,605 --> 00:03:00,352
+Menu do jogo → Salvar: grave o ponto exato da fase.
+
+30
+00:03:00,352 --> 00:03:04,821
+Em Carregar, toque na imagem salva para voltar na hora.
+
+31
+00:03:08,205 --> 00:03:18,413
+Acelerar agiliza partes lentas · Editar Controles ajusta os botões.
+
+32
+00:03:18,413 --> 00:03:22,531
+Ao tocar em Sair, o salvamento automático guarda seu progresso.
+
+33
+00:03:23,155 --> 00:03:29,389
+Passo 6 — Jogos baixados ficam na aba Jogos salvos (disco)
+
+34
+00:03:29,389 --> 00:03:35,892
+e nos Recentes em Início — abrem na hora, até offline!
+
+35
+00:03:36,372 --> 00:03:41,057
+Segure o dedo na capa para Adicionar aos Favoritos
+
+36
+00:03:41,057 --> 00:03:44,433
+ou Fixar na tela inicial do celular.
+
+37
+00:03:44,905 --> 00:03:52,704
+Quer liberar espaço? Segure na capa → Excluir ROM baixada.
+
+38
+00:03:52,704 --> 00:03:56,575
+O jogo continua no catálogo para baixar de novo quando quiser.
+
+39
+00:03:57,222 --> 00:04:05,867
+Passo 7 — Configurações (engrenagem): Proporção da tela e Modo HD.
+
+40
+00:04:05,867 --> 00:04:14,139
+Controle Bluetooth/USB funciona na hora (ajuste em Dispositivos externos).
+
+41
+00:04:14,655 --> 00:04:18,962
+Quer melhorar o gráfico? Ligue o Modo HD
+
+42
+00:04:18,962 --> 00:04:23,497
+e ajuste a barra de Qualidade do modo HD.
+
+43
+00:04:23,972 --> 00:04:29,516
+Quer tela cheia (fullscreen)? Toque em Proporção da tela
+
+44
+00:04:29,516 --> 00:04:31,395
+e escolha Esticar para preencher.
+
+45
+00:04:36,422 --> 00:04:40,859
+Resultado na prática: jogo em tela cheia (fullscreen)
+
+46
+00:04:40,859 --> 00:04:44,860
+na horizontal com gráficos suavizados em Modo HD!
+
+47
+00:04:45,489 --> 00:04:53,236
+Use Verificar atualizações sem perder jogos nem saves.
+
+48
+00:04:53,236 --> 00:04:56,312
+No final da página ficam os dados da sua Conta.
+
+49
+00:04:57,155 --> 00:05:09,055
+Tudo pronto! Escolha seus clássicos e jogue no celular.
+
+50
+00:05:09,055 --> 00:05:14,684
+PS2 usa o app separado RetroSystem PS2 · Dúvidas? Suporte no WhatsApp!
+
